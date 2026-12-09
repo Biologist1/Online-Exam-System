@@ -226,3 +226,14 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Karar:** V1 tarihsel temel sürümü ayrı etiketle sabitlenecek; yeni geliştirmeler ayrı `develop` dalında yürütülecek. Kaynak kopyası canlı sisteme dağıtılmayacak.
 
 **Durum:** Kaynak aktarımı doğrulandı. Sürüm etiketi ve geliştirme dalı henüz oluşturulmadı. Üretim uygulaması değiştirilmedi.
+
+## LOG-023 — 2026-12-09
+**Konu:** V1 sürüm etiketleme ve V2 geliştirme dalının oluşturulması.
+
+**Gerçekleşen:** `7628402` commit'i için açıklamalı `v1.0.0-baseline` etiketi yerel ortamda oluşturuldu ve `git push origin v1.0.0-baseline` ile uzak depoya gönderildi. ChatGPT, etiket üzerinden V1 README dosyasını okuyarak erişimi doğruladı ve `main` dalından `develop` dalını oluşturdu.
+
+**Karar:** V1 tarihsel referans olarak korunacak; V2 değişiklikleri `develop` dalında geliştirilecek. Bu etiket çalıştırılabilir veya test edilmiş bir üretim sürümü anlamına gelmez.
+
+**Sonraki işlem:** Yerel depoya uzak dalı almak, `develop` dalına geçmek ve güncel `main` kayıtlarını fast-forward ile eşitlemek. Ardından ayrı test ortamı ve V2 gereksinimleri üzerinde çalışılacak.
+
+**Durum:** Uzak etiket ve geliştirme dalı oluşturuldu. Yerel dal geçişi ve V2 işlevsel testleri henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
