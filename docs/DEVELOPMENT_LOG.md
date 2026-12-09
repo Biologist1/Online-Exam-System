@@ -384,3 +384,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınırlılık:** İlk CREATED yürütme günlüğü paylaşılmadı; ilk oluşturma zamanı metadata ile doğrulandı. Aynı veriyle tekrar güncelleme gözlendi; değişen veriyle içerik yenilenmesi, eşzamanlı talepler ve kesinti sonrası uzlaştırma henüz test edilmedi. Bu deney genel amaçlı V2 rapor servisi veya üretim testi değildir.
 
 **Sonraki adım:** Sentetik TEST-003 kaydını tutarlı olarak değiştirip aynı raporun güncellenmesi ve içerik değişikliğinin doğrulanması. Üretim sistemi değiştirilmedi.
+
+## LOG-039 — 2026-12-10
+**Konu:** Deney 003 — Değişen verinin Excel raporuna yansıması.
+
+**Gerçekleşen:** testDevReport 00:08:47–00:08:51 arasında tamamlandı. UPDATED, matchingFiles=1 ve rows=3 çıktıları alındı. Önceki dosya kimliği korundu. Drive klasöründe tek dosya bulundu; XLSX boyutu 5401 bayttan 5400 bayta, MD5 özeti de önceki sürüme göre farklı bir değere değişti. Son değiştirme zamanı 00:08:49.418 (yerel saat).
+
+**İçerik doğrulaması:** TEST-003 kaydının doğru/yanlış/boş değerleri 12/5/3 yerine 13/4/3 olarak Excel'e yansıdı. Puan 60 olarak kaldı; kaynak Sonuclar!E4:H4 aralığı da [13,4,3,60] döndürdü. Rapor kaynak verisini doğru aktardı ancak test verisindeki puan alanı 65 olarak güncellenmemişti. Ortalama 75 olarak kaldı.
+
+**Sonuç:** Aynı dosyaya değişen içeriğin yazılması ve dosya tekilliği doğrulandı. Planlanan puan ve ortalama kabul kriterleri henüz sağlanmadı (2/4 kriter). Puanlama doğrulaması bu raporlama prototipinin sorumluluğunda değildir; ayrı puanlama modülünde ele alınacaktır.
+
+**Sonraki adım:** Sentetik H4 hücresini 65 olarak düzeltmek, testDevReport fonksiyonunu tekrar çalıştırmak ve dosya kimliği, tekillik, puan ve ortalamayı doğrulamak. Üretim sistemi değiştirilmedi.
