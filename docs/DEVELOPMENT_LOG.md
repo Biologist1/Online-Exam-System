@@ -32,3 +32,14 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Doğrulama ölçütü:** Yeni PowerShell oturumunda `node -v` ve `npm -v` komutlarının sürüm numarası döndürmesi.
 
 **Durum:** Doğrulama bekleniyor. Üretim uygulamasında değişiklik yapılmadı.
+
+## LOG-003 — 2026-12-09
+**Konu:** Node.js kurulumu ve PATH tanılama.
+
+**Gerçekleşen:** Winget kurulum çıktısında yükleyici özeti doğrulandı ve kurulumun başarılı olduğu bildirildi. Mevcut PowerShell oturumunda `node -v` komutu hâlâ CommandNotFoundException hatası verdi.
+
+**Tanı:** Terminalin güncel PATH bilgisini almamış olması olasıdır; kesin neden henüz doğrulanmadı.
+
+**Önerilen işlem:** Yeni PowerShell oturumu açmak, node ve npm.cmd sürümlerini kontrol etmek; gerekirse node.exe dosyasının varlığını kontrol etmek ve mevcut oturumun PATH bilgisini sistem ve kullanıcı değişkenlerinden yenilemek.
+
+**Durum:** Kurulum aracı başarı bildirdi; çalıştırma doğrulaması bekleniyor. Üretim sınav sistemine müdahale edilmedi.
