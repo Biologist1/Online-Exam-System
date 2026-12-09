@@ -159,3 +159,14 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Durum:** Kurulum ve doğrulama bekleniyor. V1 kaynak aktarımı yapılmadı; üretim sistemi değişmedi.
 
 **Dokümantasyon standardı:** Bundan sonraki geliştirme günlüğü kayıtlarında nesnel teknik anlatım, commit mesajlarında Conventional Commits biçimi kullanılacak. Akademik raporun anlatımı ders kılavuzuna uygun olacak. Yapay zekâ katkısı açıkça belirtilecek.
+
+## LOG-016 — 2026-12-09
+**Konu:** Git kurulumu ve PATH tanılama.
+
+**Gerçekleşen:** Winget, yükleyici özetinin doğrulandığını ve Git kurulumunun başarıyla tamamlandığını bildirdi. Mevcut PowerShell oturumunda `git --version` komutu CommandNotFoundException hatası vermeye devam etti.
+
+**Olası neden:** Terminal oturumunun güncellenen PATH değişkenini henüz almamış olması.
+
+**Çözüm planı:** Sistem ve kullanıcı PATH değişkenlerini mevcut terminalde yeniden yüklemek, sürüm kontrolünü tekrarlamak ve gerekirse varsayılan kurulum konumundaki git.exe dosyasını doğrudan çalıştırmak.
+
+**Durum:** Yükleyici başarılı; Git çalıştırma doğrulaması bekleniyor. Üretim sisteminde ve V1 kaynak kodunda değişiklik yapılmadı.
