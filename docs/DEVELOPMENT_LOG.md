@@ -281,3 +281,14 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Karar:** V1 tarihsel kaynaklarına dokunulmayacak. Geliştirme testleri ve sonraki günlük kayıtları develop dalında tutulacak; main dalı bu deneyle değiştirilmedi. Deneysel tek satır değişikliği henüz V2 uygulama kodu değildir. AT-02 gerçek DEV ortamında ayrıca doğrulanmalıdır. AT-09 rapor tekilliği henüz test edilmedi.
 
 **Sonraki adım:** Geliştiricinin testi yerel ortamda yeniden çalıştırması, ardından global çağrının kaldırıldığı ayrı V2 uygulama yolunun ve kontrollü rapor üretiminin tasarlanması. Üretim sistemi değiştirilmedi.
+
+## LOG-028 — 2026-12-09
+**Konu:** Deney 001 yerel tekrarlanabilirlik doğrulaması.
+
+**Yöntem:** Geliştirici Windows PowerShell ortamında `node --test tests/unit/report-side-effects.test.cjs` komutunu çalıştırdı.
+
+**Sonuç:** 2 test başarılı, 0 başarısız. V1: 100 rapor, 100 geçici e-tablo ve 100 bekleme çağrısı; deneysel koşul: üç ölçütte de 0. V1 test süresi 44.8181 ms, deneysel koşul 38.7938 ms, toplam test süresi 184.1257 ms. Önceki deneyle sayaç sonuçları eşleşti.
+
+**Sınırlılık:** Sayaçlar taklit servis çağrılarını ölçmektedir; gerçek Drive dosyası veya Apps Script gecikmesi ölçülmedi. Sonuçlar kalıcı V2 düzeltmesi veya AT-09 tekil rapor doğrulaması değildir.
+
+**Sonraki adım:** Geliştiricinin ayrı DEV Apps Script projesi ve sentetik test e-tablosunu oluşturması. Üretim sistemi ve tarihsel V1 kaynağı değiştirilmedi.
