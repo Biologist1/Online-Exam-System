@@ -337,3 +337,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonraki işlem:** DEV Apps Script editöründe `testDevConnection` fonksiyonunu çalıştırmak. Beklenen sonuç: DEV ortamı, Sonuclar sekmesi, 8 sütun ve 3 sentetik kayıt. İlk çalıştırmada gerekli Google servis izinleri verilecek.
 
 **Durum:** Hedef kimlik kontrolü ve kaynak aktarımı doğrulandı. Veri bağlantısı testi henüz çalıştırılmadı. Üretim sistemi değiştirilmedi. Bu işlem web uygulaması dağıtımı değildir.
+
+## LOG-034 — 2026-12-09
+**Konu:** DEV Apps Script ile Google Sheets bağlantısının doğrulanması.
+
+**Gerçekleşen:** Geliştirici Apps Script editöründe `testDevConnection` fonksiyonunu çalıştırdı. Yürütme 23:55:14'te başladı; 23:55:15'te `{"environment":"DEV","sheet":"Sonuclar","columns":8,"rows":3}` çıktısı alındı ve 23:55:16'da işlem tamamlandı.
+
+**Doğrulama:** Ortam, e-tablo başlığı, sekme şeması ve üç sentetik sonuç kaydına erişim doğrulandı. Bu test salt okunur bağlantı kontrolüdür; rapor oluşturma, performans veya yetkilendirme testi değildir.
+
+**Sonraki işlem:** Raporlama işlemlerini bağımsız bir DEV Drive klasörüne sınırlandırmak; kontrollü rapor oluşturma ve aynı dosyanın güncellenmesi için entegrasyon testi hazırlamak. Üretim sistemi değiştirilmedi.
