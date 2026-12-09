@@ -375,3 +375,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonraki işlem:** DEV Apps Script projesinde Advanced Drive Service v3 (Drive) etkinleştirilecek ve `testDevReport` iki kez çalıştırılacak. İlk çalıştırmada CREATED, ikinci çalıştırmada UPDATED, her iki çalıştırmada matchingFiles=1 ve aynı fileId beklenmektedir. Üç sentetik kayıt korunmalıdır.
 
 **Durum:** Kaynak aktarımı terminal çıktısıyla doğrulandı. Drive servisinin etkinleştirilmesi, yetkilendirme, Excel içeriği ve dosya tekilliği henüz doğrulanmadı. Servis etkinleştirildikten sonra manifestin yerel kopyası senkronize edilecek. Üretim sistemi değiştirilmedi.
+
+## LOG-038 — 2026-12-10
+**Konu:** Deney 002 — DEV Excel raporu güncelleme ve tekillik kontrolü.
+
+**Gerçekleşen:** `testDevReport` yürütmesi 00:05:07–00:05:11 arasında başarıyla tamamlandı. Çıktı: environment=DEV, action=UPDATED, matchingFiles=1, rows=3. Drive metadata kontrolünde aynı dosya kimliğiyle DEV-TEST-001.xlsx dosyasının doğru DEV klasöründe bulunduğu, XLSX MIME türünde ve 5401 bayt boyutunda olduğu doğrulandı. Oluşturma zamanı 00:04:46.287, son değiştirme zamanı 00:05:09.985 (yerel saat). Klasör sorgusunda tek dosya bulundu. Dosyanın okunabilir içerik çıktısında sekiz veri alanı ve üç sentetik kayıt (75, 90, 60 puan) doğrulandı.
+
+**Sınırlılık:** İlk CREATED yürütme günlüğü paylaşılmadı; ilk oluşturma zamanı metadata ile doğrulandı. Aynı veriyle tekrar güncelleme gözlendi; değişen veriyle içerik yenilenmesi, eşzamanlı talepler ve kesinti sonrası uzlaştırma henüz test edilmedi. Bu deney genel amaçlı V2 rapor servisi veya üretim testi değildir.
+
+**Sonraki adım:** Sentetik TEST-003 kaydını tutarlı olarak değiştirip aynı raporun güncellenmesi ve içerik değişikliğinin doğrulanması. Üretim sistemi değiştirilmedi.
