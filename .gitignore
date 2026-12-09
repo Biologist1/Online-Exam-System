@@ -1,0 +1,25 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.clasp.json
+.clasprc.json
+credentials.json
+client_secret*.json
+*.pem
+*.key
+
+# Personal data and production-only material
+private/
+exports/
+backups/
+data/real/
+*.xlsx
+*.csv
+*.zip
+
+# Local build and tooling
+node_modules/
+coverage/
+.DS_Store
+Thumbs.db
