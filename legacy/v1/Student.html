@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <base target="_top">
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f6f8;
+      color: #202124;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    h1,
+    h2 {
+      margin-top: 0;
+    }
+
+    .warning {
+      background: #fff3cd;
+      border: 1px solid #ffe69c;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0 20px;
+      line-height: 1.5;
+    }
+
+    .status {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+
+    .status-waiting {
+      background: #fff3cd;
+    }
+
+    .status-open {
+      background: #d1e7dd;
+    }
+
+    .status-closed {
+      background: #f8d7da;
+    }
+
+    label.field-label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    #startButton {
+      background: #1a73e8;
+      color: white;
+    }
+
+    #finishButton {
+      background: #d93025;
+      color: white;
+    }
+
+    #exam {
+      display: none;
+    }
+
+    #result {
+      display: none;
+    }
+
+    .question {
+      background: white;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .question-title {
+      font-weight: bold;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .option {
+      display: block;
+      padding: 9px;
+      margin: 5px 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      background: #f1f3f4;
+    }
+
+    .option input {
+      margin-right: 8px;
+    }
+
+    .top-info {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: white;
+      padding: 15px 20px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.12);
+    }
+
+    #answeredCount {
+      font-weight: bold;
+    }
+
+    .result-score {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .small {
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ====================================================
+     GİRİŞ EKRANI
+==================================================== -->
+
+<div
+  id="login"
+  class="box"
+>
+
+  <h1>
+    Bilişim Teknolojileri Sınavı
+  </h1>
+
+
+  <div
+    id="examStatusBox"
+    class="status status-waiting"
+  >
+
+    Sınav durumu kontrol ediliyor...
+
+  </div>
+
+
+  <div class="warning">
+
+    Bu sınavda sınav ekranından ayrılma,
+    başka sekme veya pencereye geçme,
+    kopyalama, yapıştırma, kesme,
+    sağ tık ve bazı klavye kısayolları
+    sınav güvenliği amacıyla kayıt altına alınır.
+
+  </div>
+
+
+  <label
+    class="field-label"
+    for="name"
+  >
+    Ad Soyad
+  </label>
+
+  <input
+    type="text"
+    id="name"
+    autocomplete="name"
+  >
+
+
+  <label
+    class="field-label"
+    for="email"
+  >
+    E-posta
+  </label>
+
+  <input
+    type="email"
+    id="email"
+    autocomplete="email"
+  >
+
+
+  <button
+    id="startButton"
+    onclick="startExam()"
+    disabled
+  >
+    Sınav Henüz Başlamadı
+  </button>
+
+</div>
+
+
+
+<!-- ====================================================
+     SINAV EKRANI
+==================================================== -->
+
+<div id="exam">
+
+  <div class="top-info">
+
+    <h2>
+      Bilişim Teknolojileri Sınavı
+    </h2>
+
+    <div>
+      20 soru — 100 puan
+    </div>
+
+    <div style="margin-top:8px;">
+      Cevaplanan:
+      <span id="answeredCount">
+        0
+      </span>
+      / 20
+    </div>
+
+  </div>
+
+
+  <div id="questions"></div>
+
+
+  <div class="box">
+
+    <button
+      id="finishButton"
+      onclick="finishExam(false)"
+    >
+      Sınavı Bitir
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<!-- ====================================================
+     SONUÇ EKRANI
+==================================================== -->
+
+<div
+  id="result"
+  class="box"
+></div>
+
+
+
+<script>
+
+// =====================================================
+// TEMEL DEĞİŞKENLER
+// =====================================================
+
+let examStarted = false;
+let examFinished = false;
+let submitting = false;
+
+let studentName = "";
+let studentEmail = "";
+
+let questions = [];
+
+let recentEvents = {};
+
+let lastExamStatus = null;
+
+
+// =====================================================
+// OTURUM ID
+//
+// Sayfa yenilense bile aynı tarayıcı sekmesinde
+// aynı oturum korunur.
+// =====================================================
+
+let sessionId =
+  sessionStorage.getItem(
+    "sinavSessionId"
+  );
+
+
+if (!sessionId) {
+
+  sessionId =
+    (
+      window.crypto &&
+      crypto.randomUUID
+    )
+      ?
+      crypto.randomUUID()
+      :
+      Date.now().toString(36)
+      +
+      "-"
+      +
+      Math.random()
+        .toString(36)
+        .substring(2);
+
+
+  sessionStorage.setItem(
+    "sinavSessionId",
+    sessionId
+  );
+
+}
+
+
+
+// =====================================================
+// ÖNCEKİ AD / E-POSTAYI GERİ GETİR
+// =====================================================
+
+window.addEventListener(
+  "DOMContentLoaded",
+  function() {
+
+    const savedName =
+      sessionStorage.getItem(
+        "sinavName"
+      );
+
+    const savedEmail =
+      sessionStorage.getItem(
+        "sinavEmail"
+      );
+
+
+    if (savedName) {
+
+      document
+        .getElementById("name")
+        .value =
+        savedName;
+
+    }
+
+
+    if (savedEmail) {
+
+      document
+        .getElementById("email")
+        .value =
+        savedEmail;
+
+    }
+
+
+    checkExamStatus();
+
+  }
+);
+
+
+
+// =====================================================
+// SINAV DURUMUNU KONTROL ET
+// =====================================================
+
+function checkExamStatus() {
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(status) {
+
+        lastExamStatus =
+          status;
+
+
+        const statusBox =
+          document.getElementById(
+            "examStatusBox"
+          );
+
+
+        const startButton =
+          document.getElementById(
+            "startButton"
+          );
+
+
+        // ---------------------------------------------
+        // SINAV HENÜZ BAŞLAMADI
+        // ---------------------------------------------
+
+        if (
+          status === "NOT_STARTED"
+        ) {
+
+          if (!examStarted) {
+
+            statusBox.className =
+              "status status-waiting";
+
+
+            statusBox.textContent =
+              "Sınav henüz öğretim elemanı tarafından başlatılmadı.";
+
+
+            startButton.disabled =
+              true;
+
+
+            startButton.textContent =
+              "Sınav Henüz Başlamadı";
+
+          }
+
+        }
+
+
+        // ---------------------------------------------
+        // SINAV AÇIK
+        // ---------------------------------------------
+
+        else if (
+          status === "OPEN"
+        ) {
+
+          if (!examStarted) {
+
+            statusBox.className =
+              "status status-open";
+
+
+            statusBox.textContent =
+              "Sınav başladı. Bilgilerinizi girerek sınava başlayabilirsiniz.";
+
+
+            startButton.disabled =
+              false;
+
+
+            startButton.textContent =
+              "Sınava Başla";
+
+          }
+
+        }
+
+
+        // ---------------------------------------------
+        // SINAV KAPANDI
+        // ---------------------------------------------
+
+        else if (
+          status === "CLOSED"
+        ) {
+
+
+          // Öğrenci sınavın içindeyse
+          // cevaplarını otomatik gönder.
+          if (
+            examStarted &&
+            !examFinished &&
+            !submitting
+          ) {
+
+            finishExam(true);
+
+          }
+
+
+          // Öğrenci henüz başlamadıysa
+          // sınava artık giremesin.
+          else if (
+            !examStarted
+          ) {
+
+            document
+              .getElementById("login")
+              .innerHTML = `
+
+                <h1>
+                  Sınav Sona Erdi
+                </h1>
+
+                <p>
+                  Bu sınav artık yanıt kabul etmemektedir.
+                </p>
+
+              `;
+
+          }
+
+        }
+
+      }
+    )
+
+    .withFailureHandler(
+      function(error) {
+
+        console.log(
+          "Sınav durumu alınamadı:",
+          error
+        );
+
+      }
+    )
+
+    .getExamStatus();
+
+}
+
+
+
+// =====================================================
+// 2 SANİYEDE BİR SINAV DURUMUNU KONTROL ET
+// =====================================================
+
+setInterval(
+  function() {
+
+    if (!examFinished) {
+
+      checkExamStatus();
+
+    }
+
+  },
+  2000
+);
+
+
+
+// =====================================================
+// SINAVI BAŞLAT
+// =====================================================
+
+function startExam() {
+
+  if (
+    lastExamStatus !== "OPEN"
+  ) {
+
+    alert(
+      "Sınav henüz açık değil."
+    );
+
+    return;
+
+  }
+
+
+  studentName =
+    document
+      .getElementById("name")
+      .value
+      .trim();
+
+
+  studentEmail =
+    document
+      .getElementById("email")
+      .value
+      .trim();
+
+
+  if (!studentName) {
+
+    alert(
+      "Lütfen ad soyad bilgilerinizi giriniz."
+    );
+
+    return;
+
+  }
+
+
+  if (!studentEmail) {
+
+    alert(
+      "Lütfen e-posta adresinizi giriniz."
+    );
+
+    return;
+
+  }
+
+
+  const button =
+    document.getElementById(
+      "startButton"
+    );
+
+
+  button.disabled = true;
+
+  button.textContent =
+    "Kontrol ediliyor...";
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(result) {
+
+        if (!result.ok) {
+
+          button.disabled =
+            false;
+
+          button.textContent =
+            "Sınava Başla";
+
+
+          alert(
+            result.message
+          );
+
+          return;
+
+        }
+
+
+        examStarted =
+          true;
+
+
+        sessionStorage.setItem(
+          "sinavName",
+          studentName
+        );
+
+
+        sessionStorage.setItem(
+          "sinavEmail",
+          studentEmail
+        );
+
+
+        document
+          .getElementById("login")
+          .style.display =
+          "none";
+
+
+        document
+          .getElementById("exam")
+          .style.display =
+          "block";
+
+
+        renderQuestions(
+          result.questions
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      function(error) {
+
+        button.disabled =
+          false;
+
+        button.textContent =
+          "Sınava Başla";
+
+
+        alert(
+          "Sınav başlatılırken bir hata oluştu."
+        );
+
+
+        console.log(error);
+
+      }
+    )
+
+    .startExamRequest({
+
+      name:
+        studentName,
+
+      email:
+        studentEmail,
+
+      sessionId:
+        sessionId
+
+    });
+
+}
+
+
+
+// =====================================================
+// SORULARI EKRANA YAZ
+// =====================================================
+
+function renderQuestions(data) {
+
+  questions =
+    data || [];
+
+
+  const container =
+    document.getElementById(
+      "questions"
+    );
+
+
+  container.innerHTML = "";
+
+
+  const savedAnswers =
+    getSavedAnswers();
+
+
+  questions.forEach(
+    function(question, index) {
+
+      const div =
+        document.createElement(
+          "div"
+        );
+
+
+      div.className =
+        "question";
+
+
+      const title =
+        document.createElement(
+          "div"
+        );
+
+
+      title.className =
+        "question-title";
+
+
+      title.textContent =
+        (index + 1)
+        +
+        ". "
+        +
+        question.q;
+
+
+      div.appendChild(
+        title
+      );
+
+
+      question.options.forEach(
+        function(
+          option,
+          optionIndex
+        ) {
+
+          const label =
+            document.createElement(
+              "label"
+            );
+
+
+          label.className =
+            "option";
+
+
+          const input =
+            document.createElement(
+              "input"
+            );
+
+
+          input.type =
+            "radio";
+
+
+          input.name =
+            "q" + index;
+
+
+          input.value =
+            optionIndex;
+
+
+          if (
+            savedAnswers[index]
+            !== undefined &&
+            savedAnswers[index]
+            !== null &&
+            Number(
+              savedAnswers[index]
+            )
+            === optionIndex
+          ) {
+
+            input.checked =
+              true;
+
+          }
+
+
+          input.addEventListener(
+            "change",
+            function() {
+
+              saveAnswers();
+
+              updateAnsweredCount();
+
+            }
+          );
+
+
+          const letter =
+            String.fromCharCode(
+              65 + optionIndex
+            );
+
+
+          label.appendChild(
+            input
+          );
+
+
+          label.appendChild(
+            document.createTextNode(
+              " "
+              +
+              letter
+              +
+              ") "
+              +
+              option
+            )
+          );
+
+
+          div.appendChild(
+            label
+          );
+
+        }
+      );
+
+
+      container.appendChild(
+        div
+      );
+
+    }
+  );
+
+
+  updateAnsweredCount();
+
+}
+
+
+
+// =====================================================
+// CEVAPLARI TARAYICIDA GEÇİCİ SAKLA
+// =====================================================
+
+function saveAnswers() {
+
+  const answers = [];
+
+
+  questions.forEach(
+    function(question, index) {
+
+      const selected =
+        document.querySelector(
+          'input[name="q'
+          +
+          index
+          +
+          '"]:checked'
+        );
+
+
+      answers[index] =
+        selected
+          ?
+          Number(selected.value)
+          :
+          null;
+
+    }
+  );
+
+
+  sessionStorage.setItem(
+    "sinavAnswers",
+    JSON.stringify(
+      answers
+    )
+  );
+
+}
+
+
+
+function getSavedAnswers() {
+
+  try {
+
+    const data =
+      sessionStorage.getItem(
+        "sinavAnswers"
+      );
+
+
+    if (!data) {
+
+      return [];
+
+    }
+
+
+    return JSON.parse(
+      data
+    );
+
+  } catch (e) {
+
+    return [];
+
+  }
+
+}
+
+
+
+// =====================================================
+// CEVAPLANAN SORU SAYISI
+// =====================================================
+
+function updateAnsweredCount() {
+
+  let count = 0;
+
+
+  questions.forEach(
+    function(question, index) {
+
+      const selected =
+        document.querySelector(
+          'input[name="q'
+          +
+          index
+          +
+          '"]:checked'
+        );
+
+
+      if (selected) {
+
+        count++;
+
+      }
+
+    }
+  );
+
+
+  document
+    .getElementById(
+      "answeredCount"
+    )
+    .textContent =
+    count;
+
+}
+
+
+
+// =====================================================
+// OLAY KAYDI GÖNDER
+// =====================================================
+
+function sendEvent(
+  type,
+  detail
+) {
+
+  if (
+    !examStarted ||
+    examFinished
+  ) {
+
+    return;
+
+  }
+
+
+  const now =
+    Date.now();
+
+
+  // Aynı olayın çok kısa aralıkta
+  // tekrar tekrar kaydolmasını azaltır.
+  if (
+    recentEvents[type] &&
+    now -
+    recentEvents[type]
+    <
+    800
+  ) {
+
+    return;
+
+  }
+
+
+  recentEvents[type] =
+    now;
+
+
+  google.script.run
+
+    .withFailureHandler(
+      function(error) {
+
+        console.log(
+          "Olay kaydedilemedi:",
+          error
+        );
+
+      }
+    )
+
+    .logEvent({
+
+      sessionId:
+        sessionId,
+
+      name:
+        studentName,
+
+      email:
+        studentEmail,
+
+      type:
+        type,
+
+      detail:
+        detail
+
+    });
+
+}
+
+
+
+// =====================================================
+// SEKME / PENCERE / UYGULAMA DEĞİŞİMİ
+// =====================================================
+
+document.addEventListener(
+  "visibilitychange",
+  function() {
+
+    if (
+      !examStarted ||
+      examFinished
+    ) {
+
+      return;
+
+    }
+
+
+    if (
+      document.visibilityState
+      ===
+      "hidden"
+    ) {
+
+      sendEvent(
+
+        "SINAV_EKRANINDAN_AYRILDI",
+
+        "Sınav sayfası görünürlüğünü kaybetti. Sekme değişimi, pencere küçültme veya başka uygulamaya geçme olabilir."
+
+      );
+
+    }
+
+    else {
+
+      sendEvent(
+
+        "SINAVA_DONDU",
+
+        "Öğrenci sınav ekranına geri döndü."
+
+      );
+
+    }
+
+  }
+);
+
+
+
+// =====================================================
+// PENCERE ODAK KAYBI
+// =====================================================
+
+window.addEventListener(
+  "blur",
+  function() {
+
+    sendEvent(
+
+      "ODAK_KAYBI",
+
+      "Sınav penceresi odağını kaybetti."
+
+    );
+
+  }
+);
+
+
+
+// =====================================================
+// KOPYALAMA
+// =====================================================
+
+document.addEventListener(
+  "copy",
+  function(e) {
+
+    if (
+      !examStarted ||
+      examFinished
+    ) {
+
+      return;
+
+    }
+
+
+    sendEvent(
+
+      "KOPYALAMA",
+
+      "Kopyalama işlemi algılandı."
+
+    );
+
+
+    e.preventDefault();
+
+  }
+);
+
+
+
+// =====================================================
+// YAPIŞTIRMA
+// =====================================================
+
+document.addEventListener(
+  "paste",
+  function(e) {
+
+    if (
+      !examStarted ||
+      examFinished
+    ) {
+
+      return;
+
+    }
+
+
+    sendEvent(
+
+      "YAPISTIRMA",
+
+      "Yapıştırma işlemi algılandı."
+
+    );
+
+
+    e.preventDefault();
+
+  }
+);
+
+
+
+// =====================================================
+// KESME
+// =====================================================
+
+document.addEventListener(
+  "cut",
+  function(e) {
+
+    if (
+      !examStarted ||
+      examFinished
+    ) {
+
+      return;
+
+    }
+
+
+    sendEvent(
+
+      "KESME",
+
+      "Kesme işlemi algılandı."
+
+    );
+
+
+    e.preventDefault();
+
+  }
+);
+
+
+
+// =====================================================
+// SAĞ TIK
+// =====================================================
+
+document.addEventListener(
+  "contextmenu",
+  function(e) {
+
+    if (
+      !examStarted ||
+      examFinished
+    ) {
+
+      return;
+
+    }
+
+
+    sendEvent(
+
+      "SAG_TIK",
+
+      "Sağ tık menüsü açılmaya çalışıldı."
+
+    );
+
+
+    e.preventDefault();
+
+  }
+);
+
+
+
+// =====================================================
+// BAZI KLAVYE KISAYOLLARI
+// =====================================================
+
+document.addEventListener(
+  "keydown",
+  function(e) {
+
+    if (
+      !examStarted ||
+      examFinished
+    ) {
+
+      return;
+
+    }
+
+
+    const key =
+      String(
+        e.key || ""
+      )
+      .toLowerCase();
+
+
+    // Yazdırma
+    if (
+      (
+        e.ctrlKey ||
+        e.metaKey
+      )
+      &&
+      key === "p"
+    ) {
+
+      sendEvent(
+
+        "YAZDIRMA_GIRISIMI",
+
+        "Ctrl/Cmd + P kullanıldı."
+
+      );
+
+
+      e.preventDefault();
+
+    }
+
+
+    // Kaynak kodunu görüntüleme
+    if (
+      (
+        e.ctrlKey ||
+        e.metaKey
+      )
+      &&
+      key === "u"
+    ) {
+
+      sendEvent(
+
+        "KAYNAK_KOD_GIRISIMI",
+
+        "Ctrl/Cmd + U kullanıldı."
+
+      );
+
+
+      e.preventDefault();
+
+    }
+
+
+    // F12
+    if (
+      e.key === "F12"
+    ) {
+
+      sendEvent(
+
+        "F12_GIRISIMI",
+
+        "F12 tuşuna basıldı."
+
+      );
+
+
+      e.preventDefault();
+
+    }
+
+
+    // Developer tools
+    if (
+      (
+        e.ctrlKey ||
+        e.metaKey
+      )
+      &&
+      e.shiftKey
+      &&
+      (
+        key === "i" ||
+        key === "j" ||
+        key === "c"
+      )
+    ) {
+
+      sendEvent(
+
+        "GELISTIRICI_ARACI_GIRISIMI",
+
+        "Geliştirici araçları klavye kısayolu kullanıldı."
+
+      );
+
+
+      e.preventDefault();
+
+    }
+
+  }
+);
+
+
+
+// =====================================================
+// METİN SEÇİMİ
+//
+// Sınav başladıktan sonra soru metninin
+// fare ile seçilmesini engeller.
+// =====================================================
+
+document.addEventListener(
+  "selectstart",
+  function(e) {
+
+    if (
+      examStarted &&
+      !examFinished
+    ) {
+
+      e.preventDefault();
+
+    }
+
+  }
+);
+
+
+
+// =====================================================
+// SINAVI BİTİR
+// =====================================================
+
+function finishExam(
+  autoSubmit
+) {
+
+  if (
+    examFinished ||
+    submitting
+  ) {
+
+    return;
+
+  }
+
+
+  if (!autoSubmit) {
+
+    const confirmed =
+      confirm(
+        "Sınavı bitirmek istediğinize emin misiniz?"
+      );
+
+
+    if (!confirmed) {
+
+      return;
+
+    }
+
+  }
+
+
+  submitting =
+    true;
+
+
+  const answers = [];
+
+
+  questions.forEach(
+    function(question, index) {
+
+      const selected =
+        document.querySelector(
+          'input[name="q'
+          +
+          index
+          +
+          '"]:checked'
+        );
+
+
+      answers.push(
+
+        selected
+          ?
+          Number(selected.value)
+          :
+          null
+
+      );
+
+    }
+  );
+
+
+  const finishButton =
+    document.getElementById(
+      "finishButton"
+    );
+
+
+  if (finishButton) {
+
+    finishButton.disabled =
+      true;
+
+
+    finishButton.textContent =
+      autoSubmit
+        ?
+        "Sınav kapatıldı, cevaplar gönderiliyor..."
+        :
+        "Cevaplar gönderiliyor...";
+
+  }
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(result) {
+
+
+        if (!result.ok) {
+
+          submitting =
+            false;
+
+
+          if (finishButton) {
+
+            finishButton.disabled =
+              false;
+
+            finishButton.textContent =
+              "Sınavı Bitir";
+
+          }
+
+
+          alert(
+            result.message
+          );
+
+          return;
+
+        }
+
+
+        examFinished =
+          true;
+
+        submitting =
+          false;
+
+
+        sessionStorage.removeItem(
+          "sinavAnswers"
+        );
+
+
+        document
+          .getElementById("exam")
+          .style.display =
+          "none";
+
+
+        const resultBox =
+          document.getElementById(
+            "result"
+          );
+
+
+        resultBox.style.display =
+          "block";
+
+
+        resultBox.innerHTML = `
+
+          <h1>
+            Sınav Tamamlandı
+          </h1>
+
+          ${
+            autoSubmit
+              ?
+              "<p>Sınav öğretim elemanı tarafından sona erdirildi ve mevcut cevaplarınız otomatik olarak gönderildi.</p>"
+              :
+              ""
+          }
+
+          <p class="result-score">
+            ${result.score} / 100
+          </p>
+
+          <p>
+            Doğru:
+            <strong>
+              ${result.correct}
+            </strong>
+          </p>
+
+          <p>
+            Yanlış:
+            <strong>
+              ${result.wrong}
+            </strong>
+          </p>
+
+          <p>
+            Boş:
+            <strong>
+              ${result.blank}
+            </strong>
+          </p>
+
+          <p class="small">
+            Sınav kaydınız başarıyla alınmıştır.
+          </p>
+
+        `;
+
+      }
+    )
+
+    .withFailureHandler(
+      function(error) {
+
+        submitting =
+          false;
+
+
+        if (finishButton) {
+
+          finishButton.disabled =
+            false;
+
+          finishButton.textContent =
+            "Sınavı Bitir";
+
+        }
+
+
+        alert(
+          "Cevaplar gönderilirken bağlantı hatası oluştu. Lütfen sayfayı kapatmayın ve tekrar deneyin."
+        );
+
+
+        console.log(
+          error
+        );
+
+      }
+    )
+
+    .submitExam({
+
+      sessionId:
+        sessionId,
+
+      name:
+        studentName,
+
+      email:
+        studentEmail,
+
+      answers:
+        answers
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

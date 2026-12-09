@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <base target="_top">
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f5f6f8;
+      color: #202124;
+    }
+
+    .panel {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    h1,
+    h2 {
+      margin-top: 0;
+    }
+
+    .status-box {
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .not-started {
+      background: #fff3cd;
+    }
+
+    .open {
+      background: #d1e7dd;
+    }
+
+    .closed {
+      background: #f8d7da;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-right: 10px;
+      margin-top: 5px;
+    }
+
+    #startButton {
+      background: #188038;
+      color: white;
+    }
+
+    #endButton {
+      background: #d93025;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #202124;
+      color: white;
+    }
+
+    .critical {
+      background: #ffe2e2;
+    }
+
+    .warning {
+      background: #fff4c2;
+    }
+
+    .normal {
+      background: #e8f5e9;
+    }
+
+    .summary {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .summary-card {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      min-width: 140px;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 24px;
+      margin-top: 5px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+<div class="panel">
+
+  <h1>
+    Canlı Sınav Takip Paneli
+  </h1>
+
+  <div
+    id="examStatusBox"
+    class="status-box not-started"
+  >
+    Sınav durumu yükleniyor...
+  </div>
+
+  <button
+    id="startButton"
+    onclick="startExam()"
+  >
+    SINAVI BAŞLAT
+  </button>
+
+  <button
+    id="endButton"
+    onclick="endExam()"
+  >
+    SINAVI BİTİR
+  </button>
+
+</div>
+
+
+<div class="panel">
+
+  <h2>
+    Sınav Özeti
+  </h2>
+
+  <div class="summary">
+
+    <div class="summary-card">
+      Toplam Katılımcı
+      <strong id="totalCount">
+        0
+      </strong>
+    </div>
+
+    <div class="summary-card">
+      Aktif
+      <strong id="activeCount">
+        0
+      </strong>
+    </div>
+
+    <div class="summary-card">
+      Tamamlayan
+      <strong id="completedCount">
+        0
+      </strong>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="panel">
+
+  <h2>
+    Canlı Olaylar
+  </h2>
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>
+          Saat
+        </th>
+
+        <th>
+          Öğrenci
+        </th>
+
+        <th>
+          E-posta
+        </th>
+
+        <th>
+          Olay
+        </th>
+
+        <th>
+          Açıklama
+        </th>
+
+      </tr>
+
+    </thead>
+
+    <tbody id="events">
+
+    </tbody>
+
+  </table>
+
+</div>
+
+
+<script>
+
+let lastRow = 1;
+
+
+// =====================================================
+// SINAV DURUMUNU YÜKLE
+// =====================================================
+
+function loadStatus() {
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(status) {
+
+        showStatus(status);
+
+      }
+    )
+
+    .getExamStatus();
+
+}
+
+
+// =====================================================
+// DURUMU EKRANDA GÖSTER
+// =====================================================
+
+function showStatus(status) {
+
+  const box =
+    document.getElementById(
+      "examStatusBox"
+    );
+
+  const startButton =
+    document.getElementById(
+      "startButton"
+    );
+
+  const endButton =
+    document.getElementById(
+      "endButton"
+    );
+
+
+  if (
+    status === "OPEN"
+  ) {
+
+    box.className =
+      "status-box open";
+
+    box.textContent =
+      "SINAV AÇIK";
+
+    startButton.disabled =
+      true;
+
+    endButton.disabled =
+      false;
+
+  }
+
+  else if (
+    status === "CLOSED"
+  ) {
+
+    box.className =
+      "status-box closed";
+
+    box.textContent =
+      "SINAV SONA ERDİ";
+
+    startButton.disabled =
+      true;
+
+    endButton.disabled =
+      true;
+
+  }
+
+  else {
+
+    box.className =
+      "status-box not-started";
+
+    box.textContent =
+      "SINAV HENÜZ BAŞLAMADI";
+
+    startButton.disabled =
+      false;
+
+    endButton.disabled =
+      true;
+
+  }
+
+}
+
+
+// =====================================================
+// SINAVI BAŞLAT
+// =====================================================
+
+function startExam() {
+
+  const confirmed =
+    confirm(
+      "Sınavı şimdi başlatmak istediğinize emin misiniz?"
+    );
+
+  if (!confirmed) {
+    return;
+  }
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(result) {
+
+        showStatus(
+          result.status
+        );
+
+        alert(
+          "Sınav başlatıldı."
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      function(error) {
+
+        alert(
+          "Sınav başlatılırken hata oluştu."
+        );
+
+        console.log(error);
+
+      }
+    )
+
+    .sinaviBaslat();
+
+}
+
+
+// =====================================================
+// SINAVI BİTİR
+// =====================================================
+
+function endExam() {
+
+  const confirmed =
+    confirm(
+      "Sınavı bitirmek istediğinize emin misiniz? Aktif öğrencilerin mevcut cevapları otomatik gönderilecektir."
+    );
+
+  if (!confirmed) {
+    return;
+  }
+
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(result) {
+
+        showStatus(
+          result.status
+        );
+
+        alert(
+          "Sınav sona erdirildi."
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      function(error) {
+
+        alert(
+          "Sınav bitirilirken hata oluştu."
+        );
+
+        console.log(error);
+
+      }
+    )
+
+    .sinaviBitir();
+
+}
+
+
+// =====================================================
+// ÖZETİ YÜKLE
+// =====================================================
+
+function loadSummary() {
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(summary) {
+
+        document
+          .getElementById(
+            "totalCount"
+          )
+          .textContent =
+          summary.total;
+
+        document
+          .getElementById(
+            "activeCount"
+          )
+          .textContent =
+          summary.active;
+
+        document
+          .getElementById(
+            "completedCount"
+          )
+          .textContent =
+          summary.completed;
+
+        showStatus(
+          summary.examStatus
+        );
+
+      }
+    )
+
+    .getExamSummary();
+
+}
+
+
+// =====================================================
+// YENİ OLAYLARI GETİR
+// =====================================================
+
+function refreshEvents() {
+
+  google.script.run
+
+    .withSuccessHandler(
+      function(data) {
+
+        if (!data) {
+          return;
+        }
+
+        lastRow =
+          data.lastRow;
+
+        data.events.forEach(
+          addEvent
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      function(error) {
+
+        console.log(
+          "Olaylar alınamadı:",
+          error
+        );
+
+      }
+    )
+
+    .getEvents(
+      lastRow
+    );
+
+}
+
+
+// =====================================================
+// OLAYI TABLOYA EKLE
+// =====================================================
+
+function addEvent(event) {
+
+  const tbody =
+    document.getElementById(
+      "events"
+    );
+
+  const row =
+    document.createElement(
+      "tr"
+    );
+
+
+  const criticalEvents = [
+
+    "SINAV_EKRANINDAN_AYRILDI",
+
+    "KOPYALAMA",
+
+    "YAPISTIRMA",
+
+    "KESME",
+
+    "YAZDIRMA_GIRISIMI",
+
+    "KAYNAK_KOD_GIRISIMI",
+
+    "F12_GIRISIMI",
+
+    "GELISTIRICI_ARACI_GIRISIMI"
+
+  ];
+
+
+  if (
+    criticalEvents.includes(
+      event.type
+    )
+  ) {
+
+    row.className =
+      "critical";
+
+  }
+
+  else if (
+    event.type ===
+    "ODAK_KAYBI"
+  ) {
+
+    row.className =
+      "warning";
+
+  }
+
+  else {
+
+    row.className =
+      "normal";
+
+  }
+
+
+  row.innerHTML =
+
+    "<td>"
+    +
+    safe(event.time)
+    +
+    "</td>"
+
+    +
+
+    "<td><strong>"
+    +
+    safe(event.name)
+    +
+    "</strong></td>"
+
+    +
+
+    "<td>"
+    +
+    safe(event.email)
+    +
+    "</td>"
+
+    +
+
+    "<td>"
+    +
+    safe(event.type)
+    +
+    "</td>"
+
+    +
+
+    "<td>"
+    +
+    safe(event.detail)
+    +
+    "</td>";
+
+
+  tbody.prepend(
+    row
+  );
+
+}
+
+
+// =====================================================
+// HTML GÜVENLİĞİ
+// =====================================================
+
+function safe(value) {
+
+  const div =
+    document.createElement(
+      "div"
+    );
+
+  div.textContent =
+    value || "";
+
+  return div.innerHTML;
+
+}
+
+
+// =====================================================
+// OTOMATİK YENİLEME
+// =====================================================
+
+loadStatus();
+
+loadSummary();
+
+refreshEvents();
+
+
+setInterval(
+  function() {
+
+    loadSummary();
+
+    refreshEvents();
+
+  },
+  2000
+);
+
+</script>
+
+</body>
+
+</html>
