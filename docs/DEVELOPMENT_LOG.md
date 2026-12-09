@@ -366,3 +366,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Test planı:** DEV hedefi doğrulandıktan sonra kaynak aktarımı, Advanced Drive v3 servisinin etkinleştirilmesi, testDevReport fonksiyonunun iki kez çalıştırılması; CREATED/UPDATED çıktılarının aynı fileId ve matchingFiles=1 değerleriyle karşılaştırılması. XLSX içeriği ve güncelleme etkisi ayrıca doğrulanacak.
 
 **Durum:** Prototip kaynak dosyası depoda. Çalıştırma, servis izinleri ve gerçek Excel üretimi henüz doğrulanmadı. Sabit sentetik veri kümesine özgü deneysel kod, genel amaçlı rapor servisi değildir. Üretim sistemi değiştirilmedi.
+
+## LOG-037 — 2026-12-10
+**Konu:** Raporlama prototipinin DEV ortamına aktarılması.
+
+**Gerçekleşen:** Geliştiricinin terminal çıktısına göre `clasp.cmd push` işlemi 00:01:02'de tamamlandı. appsscript.json, Config.js, DevChecks.js ve ReportService.js dosyaları aktarıldı.
+
+**Sonraki işlem:** DEV Apps Script projesinde Advanced Drive Service v3 (Drive) etkinleştirilecek ve `testDevReport` iki kez çalıştırılacak. İlk çalıştırmada CREATED, ikinci çalıştırmada UPDATED, her iki çalıştırmada matchingFiles=1 ve aynı fileId beklenmektedir. Üç sentetik kayıt korunmalıdır.
+
+**Durum:** Kaynak aktarımı terminal çıktısıyla doğrulandı. Drive servisinin etkinleştirilmesi, yetkilendirme, Excel içeriği ve dosya tekilliği henüz doğrulanmadı. Servis etkinleştirildikten sonra manifestin yerel kopyası senkronize edilecek. Üretim sistemi değiştirilmedi.
