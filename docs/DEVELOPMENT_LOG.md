@@ -310,3 +310,12 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Karar:** DEV yapılandırması Apps Script Script Properties üzerinden APP_ENV=DEV ve SPREADSHEET_ID özellikleriyle tanımlanacak. E-tablo ve Script kimlikleri depoya eklenmeyecek. İlk bağlantı testi yalnızca okuma işlemi gerçekleştirecek.
 
 **Durum:** Sentetik veri deposu doğrulandı. Script Properties ayarlarının kaydedilmesi ve Apps Script üzerinden bağlantı testi henüz doğrulanmadı. Üretim sistemi ve test e-tablosu içeriği bu işlemde değiştirilmedi.
+
+## LOG-031 — 2026-12-09
+**Konu:** DEV yapılandırması ve salt okunur bağlantı testi.
+
+**Gerçekleşen:** Geliştirici Script Properties ayarlarını kaydettiğini bildirdi. `src/v2/Config.js` ve `src/v2/DevChecks.js` dosyalarında AI destekli küçük yapılandırma ve bağlantı testi örnekleri hazırlandı; develop dalında iki commit oluşturuldu ve dosyalar uzak depodan okunarak doğrulandı. Yapılandırma DEV dışındaki ortamı reddeder, e-tablo kimliğinin biçimini kontrol eder. Bağlantı kontrolü e-tablo adını ve Sonuclar sekmesinin sekiz sütun başlığını doğrular; yalnızca ortam, sekme adı ve satır/sütun sayısını kaydeder.
+
+**Sınırlılık:** Ortam ve başlık denetimleri tek başına yetkilendirme veya üretim izolasyonu garantisi değildir. Script Properties değerleri doğrudan doğrulanmadı; kod DEV projesine henüz aktarılmadı ve çalıştırılmadı. Test örneği geliştirici tarafından incelenip yürütülecektir.
+
+**Sonraki adım:** develop dalını yerelde güncellemek, iki dosyayı ayrı DEV klasörüne kopyalamak, .clasp.json içindeki hedef proje kimliğini kontrol ederek yalnızca DEV'e push etmek, Apps Script editöründen testDevConnection fonksiyonunu çalıştırmak. Üretim sistemi değiştirilmedi.
