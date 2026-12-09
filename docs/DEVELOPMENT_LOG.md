@@ -355,3 +355,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Karar:** REPORT_FOLDER_ID özelliği DEV Script Properties üzerinden tanımlanacak. İlk rapor deneyinde sadece sentetik veriler ve bu klasör kullanılacak. Aynı raporun tekrar istenmesi durumunda mevcut dosya kimliği korunması hedefleniyor.
 
 **Durum:** Klasör oluşturuldu; özellik ayarı, rapor modülü ve Excel oluşturma/güncelleme testleri henüz doğrulanmadı. Üretim verileri değiştirilmedi.
+
+## LOG-036 — 2026-12-09
+**Konu:** DEV raporlama prototipi ve dosya tekilliği algoritması.
+
+**Gerçekleşen:** REPORT_FOLDER_ID ayarının kaydedildiği bildirildi. `src/v2/ReportService.js` dosyası develop dalına eklendi (`21c8b061b2db06c8ea2bdf06663c981bcad706de`). Uzak dosya erişimi doğrulandı. Prototip yalnızca DEV ortamını, tek Sonuclar sekmesini ve üç belirli sentetik kayıt kimliğini kabul eder. Script lock altında belirlenen rapor adı ve kayıtlı dosya kimliği kontrol edilir. İlk talepte XLSX oluşturulur; tekrar talepte Drive API v3 files.update kullanılarak aynı dosyanın içeriği güncellenir. Çift dosya veya kayıtlı kimlik uyuşmazlığında işlem durdurulur. Global çağrı, geçici e-tablo ve bekleme çağrısı eklenmedi.
+
+**Teknik referans:** Google Drive API files.update ve Apps Script Advanced Drive Service resmi belgeleri. https://developers.google.com/workspace/drive/api/reference/rest/v3/files/update ; https://developers.google.com/apps-script/advanced/drive
+
+**Test planı:** DEV hedefi doğrulandıktan sonra kaynak aktarımı, Advanced Drive v3 servisinin etkinleştirilmesi, testDevReport fonksiyonunun iki kez çalıştırılması; CREATED/UPDATED çıktılarının aynı fileId ve matchingFiles=1 değerleriyle karşılaştırılması. XLSX içeriği ve güncelleme etkisi ayrıca doğrulanacak.
+
+**Durum:** Prototip kaynak dosyası depoda. Çalıştırma, servis izinleri ve gerçek Excel üretimi henüz doğrulanmadı. Sabit sentetik veri kümesine özgü deneysel kod, genel amaçlı rapor servisi değildir. Üretim sistemi değiştirilmedi.
