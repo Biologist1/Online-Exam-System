@@ -237,3 +237,12 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Sonraki işlem:** Yerel depoya uzak dalı almak, `develop` dalına geçmek ve güncel `main` kayıtlarını fast-forward ile eşitlemek. Ardından ayrı test ortamı ve V2 gereksinimleri üzerinde çalışılacak.
 
 **Durum:** Uzak etiket ve geliştirme dalı oluşturuldu. Yerel dal geçişi ve V2 işlevsel testleri henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-024 — 2026-12-09
+**Konu:** V2 gereksinim analizi ve kabul testlerinin taslağı.
+
+**Gerçekleşen:** V1 denetim raporu ve depo açıklamaları yeniden incelendi. ChatGPT desteğiyle `docs/V2_REQUIREMENTS.md` belgesinde 13 işlevsel gereksinim ve 10 önerilen kabul testi tanımlandı; V1 bulguları ile yeni gereksinimler ilişkilendirildi.
+
+**Karar:** Gereksinim taslağında raporlama yan etkisinin giderilmesi, yetkilendirme, süre ve sonuç bütünlüğü kritik öncelik olarak belirlendi. İlk geliştirme aşamasında mevcut Apps Script ve Sheets altyapısının korunması önerildi. Kimlik doğrulama ve rapor politikası dahil açık kararlar mimari aşamaya bırakıldı.
+
+**Durum:** Gereksinim taslağı GitHub'a kaydedildi; kabul kriterleri henüz test edilmedi, yerel dal geçişi doğrulanmadı ve V2 kodlaması başlamadı. Üretim sistemi değiştirilmedi. Sonraki adım mimari tasarım ve ayrı test ortamının hazırlanması.
