@@ -301,3 +301,12 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Karar:** İlk entegrasyon deneyi için ayrı bir Google Sheets dosyasında V1 raporlama şemasıyla uyumlu Sonuclar sekmesi ve üç sentetik sonuç satırı kullanılacak. Nihai 12 sekmeli V2 veri modeli henüz uygulanmayacak. DEV proje ve veri deposu kimlikleri Git dışında tutulacak.
 
 **Durum:** DEV proje oluşturma işlemi terminal çıktısıyla doğrulandı; test e-tablosu, yapılandırma, rapor modülü ve gerçek entegrasyon testi henüz tamamlanmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-030 — 2026-12-09
+**Konu:** Sentetik test veri deposunun doğrulanması.
+
+**Gerçekleşen:** Geliştirici ayrı DEV e-tablosunu oluşturdu. Google Drive bağlantısı üzerinden Sonuclar!A1:H4 aralığı okundu. Sekiz sütun başlığı ve üç sentetik sonuç satırı doğrulandı. Test puanları 75, 90 ve 60; ortalama 75.
+
+**Karar:** DEV yapılandırması Apps Script Script Properties üzerinden APP_ENV=DEV ve SPREADSHEET_ID özellikleriyle tanımlanacak. E-tablo ve Script kimlikleri depoya eklenmeyecek. İlk bağlantı testi yalnızca okuma işlemi gerçekleştirecek.
+
+**Durum:** Sentetik veri deposu doğrulandı. Script Properties ayarlarının kaydedilmesi ve Apps Script üzerinden bağlantı testi henüz doğrulanmadı. Üretim sistemi ve test e-tablosu içeriği bu işlemde değiştirilmedi.
