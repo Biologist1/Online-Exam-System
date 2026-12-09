@@ -43,3 +43,12 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Önerilen işlem:** Yeni PowerShell oturumu açmak, node ve npm.cmd sürümlerini kontrol etmek; gerekirse node.exe dosyasının varlığını kontrol etmek ve mevcut oturumun PATH bilgisini sistem ve kullanıcı değişkenlerinden yenilemek.
 
 **Durum:** Kurulum aracı başarı bildirdi; çalıştırma doğrulaması bekleniyor. Üretim sınav sistemine müdahale edilmedi.
+
+## LOG-004 — 2026-12-09
+**Konu:** Node.js çalıştırma doğrulaması.
+
+**Gerçekleşen:** Geliştirici sürüm çıktısını `v26.14.0` olarak bildirdi. Node.js komutunun çalıştığı doğrulandı.
+
+**Sonraki kontrol:** `npm.cmd -v` ile paket yöneticisinin çalıştığını doğrulamak. Ardından clasp kurulumu yapılacak.
+
+**Durum:** Node.js kontrolü başarılı; npm ve clasp henüz doğrulanmadı. Üretim uygulaması değiştirilmedi.
