@@ -170,3 +170,12 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Çözüm planı:** Sistem ve kullanıcı PATH değişkenlerini mevcut terminalde yeniden yüklemek, sürüm kontrolünü tekrarlamak ve gerekirse varsayılan kurulum konumundaki git.exe dosyasını doğrudan çalıştırmak.
 
 **Durum:** Yükleyici başarılı; Git çalıştırma doğrulaması bekleniyor. Üretim sisteminde ve V1 kaynak kodunda değişiklik yapılmadı.
+
+## LOG-017 — 2026-12-09
+**Konu:** Git çalıştırma doğrulaması ve yerel depo bağlantısı hazırlığı.
+
+**Gerçekleşen:** PowerShell sürüm çıktısı `git version 2.56.1.windows.2` olarak bildirildi. Git çalıştırma kontrolü başarılı.
+
+**Sonraki işlem:** OnlineExamProject dizini altında özel GitHub deposunun ayrı bir çalışma klasörüne klonlanması ve `git status` ile kontrol edilmesi.
+
+**Durum:** Git kurulumu doğrulandı. Yerel klonlama henüz doğrulanmadı. Orijinal V1 yedeği ve üretim sistemi değiştirilmedi.
