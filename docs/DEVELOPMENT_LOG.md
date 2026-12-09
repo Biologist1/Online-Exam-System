@@ -1,18 +1,18 @@
 # Mühendislik geliştirme günlüğü
 
-Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye dönük olarak açıkça belirtilir. Her önemli adımda amaç, yapılan işlem, kanıt, test durumu ve sonraki adım kaydedilir.
+Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarımı geriye dönük olarak açıkça belirtiyorum. Her önemli adımda amacımı, yaptığım işlemleri, kanıtları, test durumunu ve sonraki adımı kaydediyorum. ChatGPT'nin doğrudan gerçekleştirdiği inceleme ve GitHub işlemlerini ayrıca belirtiyorum.
 
 ## LOG-001 — 2026-12-09
 **Konu:** Mevcut V1 sisteminin incelenmesi ve sürüm kontrolünün başlatılması.
 
-**Geriye dönük bağlam:** İlk sürüm bir üniversite bilişim dersinde uygulanmış, sınav sonuçları elektronik olarak kaydedilmiştir. Geliştirme başlangıcının kesin tarihi bu depo tarafından doğrulanmamaktadır.
+**Geriye dönük bağlam:** İlk sürümü üniversitede verdiğim bilişim dersinde uyguladım ve sınav sonuçlarını elektronik ortamda kaydettim. Geliştirmeye başladığım kesin tarih bu depo tarafından doğrulanmamaktadır.
 
 **Bugün gerçekleştirilen işlemler:**
-- Mevcut sunucu kaynak kodu ve Apps Script proje dosyalarının ekran görüntüsü incelendi.
-- Öğrenci arayüzü, öğretmen paneli, ana sunucu kodu, posta ve raporlama modüllerinin varlığı tespit edildi.
-- Tekrarlanan rapor dosyalarının üretilmesi ve veri bütünlüğü açısından iyileştirme gereksinimleri belirlendi.
-- V2 için modüler mimari, güvenli oturum yönetimi ve sonuç kaydından ayrılmış raporlama yaklaşımı tasarlandı.
-- GitHub deposu geliştirici tarafından oluşturuldu, README dosyası yapay zekâ desteğiyle hazırlandı ve commit edildi.
+- Mevcut sunucu kaynak kodumu ve Apps Script proje dosyalarımın ekran görüntüsünü ChatGPT ile inceledim.
+- Öğrenci arayüzü, öğretmen paneli, ana sunucu kodu, posta ve raporlama modüllerimi belirledim.
+- Tekrarlanan rapor dosyalarının üretimi ve veri bütünlüğü için iyileştirme gereksinimlerini ChatGPT desteğiyle belirledim.
+- V2 için modüler mimari, güvenli oturum yönetimi ve sonuç kaydından ayrılmış raporlama yaklaşımını ChatGPT ile tasarladım.
+- GitHub depomu oluşturdum; README dosyasını ChatGPT hazırlayıp commit etti.
 
 **Karar:** Üretimdeki V1 sürümü değiştirilmeden önce güvenli bir yerel yedek alınacak. Açık depoya yalnızca anonimleştirilmiş kaynaklar ve güvenli belgeler aktarılacak.
 
@@ -20,12 +20,12 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 
 **Sonraki adım:** Kaynak dosyalarının güvenli yerel yedeğini almak, yapılandırma bilgilerini ayırmak ve V1 temel sürümünü hazırlamak.
 
-**Yapay zekâ katkısı:** Kaynak kodu incelemesi, mimari öneriler, dokümantasyon taslağı ve GitHub işlemleri için ChatGPT kullanıldı. Geliştiricinin gözden geçirmesi ve doğrulaması gereklidir.
+**Yapay zekâ katkısı:** Kaynak kodu incelemesi, mimari öneriler, dokümantasyon taslağı ve GitHub işlemleri için ChatGPT kullanıldı. Bu çıktıları gözden geçirmem ve doğrulamam gerekiyor.
 
 ## LOG-002 — 2026-12-09
 **Konu:** Yerel geliştirme ortamının ön koşul kontrolü.
 
-**Gerçekleşen:** Geliştirici Windows PowerShell üzerinde `node -v` komutunu çalıştırdı. Komut `CommandNotFoundException` hatası verdi. Node.js çalıştırılabilir dosyası mevcut terminalin PATH ortamında bulunamadı.
+**Gerçekleşen:** Windows PowerShell üzerinde `node -v` komutunu çalıştırdım. Komut `CommandNotFoundException` hatası verdi. Node.js çalıştırılabilir dosyası mevcut terminalin PATH ortamında bulunamadı.
 
 **Karar:** Apps Script kaynaklarının yerel kopyasını almadan önce Node.js LTS kurulumu veya mevcut kurulumun PATH düzeltmesi yapılacak. Kurulum için `winget install --id OpenJS.NodeJS.LTS -e` önerildi.
 
@@ -47,7 +47,7 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 ## LOG-004 — 2026-12-09
 **Konu:** Node.js çalıştırma doğrulaması.
 
-**Gerçekleşen:** Geliştirici sürüm çıktısını `v26.14.0` olarak bildirdi. Node.js komutunun çalıştığı doğrulandı.
+**Gerçekleşen:** `node -v` komutuyla `v26.14.0` çıktısını aldım ve Node.js'in çalıştığını doğruladım.
 
 **Sonraki kontrol:** `npm.cmd -v` ile paket yöneticisinin çalıştığını doğrulamak. Ardından clasp kurulumu yapılacak.
 
@@ -56,7 +56,7 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 ## LOG-005 — 2026-12-09
 **Konu:** npm doğrulaması ve Clasp kurulum hazırlığı.
 
-**Gerçekleşen:** Geliştirici npm sürüm çıktısını `11.21.3` olarak bildirdi. Node.js ve npm çalıştırma kontrolleri başarılı.
+**Gerçekleşen:** npm sürümünü `11.21.3` olarak doğruladım. Node.js ve npm çalıştırma kontrollerim başarılı oldu.
 
 **Sonraki işlem:** `npm.cmd install -g @google/clasp` ile Clasp kurulumu ve `clasp.cmd --version` ile sürüm doğrulaması.
 
@@ -65,7 +65,7 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 ## LOG-006 — 2026-12-09
 **Konu:** Clasp kurulumu ve Google hesabı yetkilendirme hazırlığı.
 
-**Gerçekleşen:** Geliştirici Clasp sürümünü `3.4.1` olarak bildirdi. Node.js, npm ve Clasp çalıştırma kontrolleri başarılı.
+**Gerçekleşen:** Clasp sürümünü `3.4.1` olarak doğruladım. Node.js, npm ve Clasp çalıştırma kontrolleri başarılı.
 
 **Sonraki işlem:** `clasp.cmd login` ile ilgili Google hesabının yetkilendirilmesi. Kimlik bilgileri, OAuth anahtarları ve üretim verileri GitHub'a aktarılmayacak.
 
@@ -74,7 +74,7 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 ## LOG-007 — 2026-12-09
 **Konu:** Clasp OAuth yetkilendirme hatası.
 
-**Gerçekleşen:** Geliştirici `No credentials found.` hatasını bildirdi. Google hesabı bağlantısı ve kaynak kodu yedeklemesi henüz doğrulanmadı.
+**Gerçekleşen:** `No credentials found.` hatasıyla karşılaştım. Google hesabı bağlantısı ve kaynak kodu yedeklemesi henüz doğrulanmadı.
 
 **Çözüm planı:** `clasp.cmd login` ile yetkilendirme işlemini yeniden tamamlamak ve `clasp.cmd show-authorized-user` ile doğrulamak.
 
@@ -83,7 +83,7 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 ## LOG-008 — 2026-12-09
 **Konu:** Clasp OAuth yetkilendirmesinin doğrulanması.
 
-**Gerçekleşen:** Geliştirici `clasp.cmd show-authorized-user` komutunun başarılı giriş çıktısını bildirdi. Önceki `No credentials found.` hatası giderildi.
+**Gerçekleşen:** `clasp.cmd show-authorized-user` komutuyla Google hesabıma başarılı giriş yaptığımı doğruladım. Önceki `No credentials found.` hatası giderildi.
 
 **Sonraki işlem:** Ayrı yerel V1 yedek klasörü oluşturmak, `clasp.cmd list-scripts` ile kaynak projeyi belirlemek ve doğru Script ID üzerinden kaynak dosyalarını indirmek.
 
@@ -92,7 +92,7 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 ## LOG-009 — 2026-12-09
 **Konu:** V1 kaynak projesinin belirlenmesi.
 
-**Gerçekleşen:** `clasp.cmd list-scripts` komutu başarıyla üç proje listeledi. Bunların arasından Bilişim Online Sınav projesi adıyla eşleşen kaynak proje belirlendi. Google hesabı ve proje listeleme erişimi doğrulandı.
+**Gerçekleşen:** `clasp.cmd list-scripts` komutuyla üç projemi listeledim. Bunların arasından Bilişim Online Sınav projemi belirledim. Google hesabı ve proje listeleme erişimi doğrulandı.
 
 **Sonraki işlem:** Ayrı V1_Backup klasöründe `clasp.cmd clone-script` ile kaynak dosyalarını indirmek ve `Get-ChildItem -Force` ile dosya listesini doğrulamak.
 
@@ -101,19 +101,26 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 ## LOG-010 — 2026-12-09
 **Konu:** V1 kaynak kodunun yerel ortamda yedeklenmesi.
 
-**Gerçekleşen:** Geliştiricinin PowerShell dosya listesi, Clasp ile kaynakların ayrı V1_Backup klasörüne indirildiğini gösterdi. 22:48 yerel saatli yedi dosya listelendi: Kod.js (24696 bayt), Student.html (23881 bayt), Dashboard.html (9049 bayt), rapor.js (3059 bayt), Mail.js (922 bayt), appsscript.json (207 bayt), .clasp.json (276 bayt). Toplam 62090 bayt (yaklaşık 60,6 KiB).
+**Gerçekleşen:** Clasp ile kaynak dosyalarımı ayrı V1_Backup klasörüne indirdim ve PowerShell üzerinden dosya listesini kontrol ettim. 22:48 yerel saatli yedi dosya listelendi: Kod.js (24696 bayt), Student.html (23881 bayt), Dashboard.html (9049 bayt), rapor.js (3059 bayt), Mail.js (922 bayt), appsscript.json (207 bayt), .clasp.json (276 bayt). Toplam 62090 bayt (yaklaşık 60,6 KiB).
 
 **Karar:** V1 yedeği değiştirilmeden korunacak. Kaynak dosyalarının SHA-256 özetleri alınacak; inceleme için ayrı ZIP hazırlanacak. Açık depoya üretim kimlikleri, şifreler, gerçek sınav soruları ve öğrenci verileri aktarılmayacak.
 
-**Doğrulama:** Yerel dosya listesi geliştirici tarafından bildirildi. Dosya içerikleri, hash çıktıları ve yayımlanmış sürümle birebir eşleşme henüz doğrulanmadı.
+**Doğrulama:** Yerel dosya listemi kontrol için ChatGPT ile paylaştım. Dosya içerikleri, hash çıktıları ve yayımlanmış sürümle birebir eşleşme henüz doğrulanmadı.
 
 **Sonraki adım:** Kaynak dosyalarının güvenlik denetimi ve anonimleştirilmiş V1 temel sürümünün hazırlanması. Üretim uygulamasında değişiklik yapılmadı.
 
 ## LOG-011 — 2026-12-09
 **Konu:** V1 kaynak arşivinin bütünlük ve statik kod denetimi.
 
-**Gerçekleşen:** Yüklenen ZIP dosyası açıldı; yedi dosya ve toplam 62090 bayt doğrulandı. CRC kontrolü başarılı, SHA-256 özetleri hesaplandı. Node.js 22.16.0 üzerinde beş JavaScript sözdizimi kontrolü başarılı. Raporlama, erişim kontrolü, süre yönetimi, veri bütünlüğü, performans ve hata toleransı bakımından kaynak kodu incelendi. Açık depoya uygun özet `docs/V1_REVIEW.md` dosyasına işlendi.
+**Gerçekleşen:** Kaynak kodlarımı ZIP olarak hazırlayıp ChatGPT ile paylaştım. Önceki inceleme kaydına göre ChatGPT, yedi dosyayı ve toplam 62090 baytı, CRC kontrolünü, SHA-256 özetlerini ve Node.js 22.16.0 üzerinde beş başarılı JavaScript sözdizimi kontrolünü raporladı. Raporlama, erişim kontrolü, süre yönetimi, veri bütünlüğü, performans ve hata toleransı bakımından kaynak kodumu ChatGPT desteğiyle değerlendirdim. ChatGPT, açık depoya uygun özeti `docs/V1_REVIEW.md` dosyasına kaydetti.
 
 **Karar:** Üretim kodu ve verileri açık depoya aktarılmayacak. Önce üretim erişimi güvenli hale getirilecek, ardından ayrı geliştirme ortamında sentetik verilerle temel sürüm hazırlanacak.
 
-**Sınırlılık:** Canlı dağıtım sürümüyle eşleşme, kullanıcının yerel SHA-256 listesi ve işlevsel testler henüz doğrulanmadı. Üretim uygulaması değiştirilmedi. Statik inceleme ChatGPT desteğiyle yapıldı.
+**Sınırlılık:** Canlı dağıtım sürümüyle eşleşme, yerel SHA-256 listem ve işlevsel testler henüz doğrulanmadı. Üretim uygulaması değiştirilmedi. Statik inceleme ChatGPT desteğiyle gerçekleştirildi; sonuçları kendi ortamımda yeniden doğrulamam gerekiyor.
+
+## LOG-012 — 2026-12-09
+**Konu:** Geliştirme günlüğümün anlatım dilini düzenleme.
+
+**Gerçekleşen:** Günlüğümün birinci tekil kişiyle yazılmasını istedim. ChatGPT önceki kayıtları bu anlatıma uyarladı; kendi yaptığım işlemler ile yapay zekâ tarafından gerçekleştirilen işlemlerin ayrımını korudu.
+
+**Karar:** Bundan sonraki kayıtlarımı ben diliyle hazırlayacağım. Yapay zekâ katkısını, doğrulanmamış testleri ve bekleyen işleri açıkça belirteceğim. Bu düzenleme uygulama kodunu değiştirmedi.
