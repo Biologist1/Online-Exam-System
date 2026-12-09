@@ -146,3 +146,16 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Karar:** Bu kopyayı yalnızca tarihsel karşılaştırma için saklayacağım; bilinen V1 kusurları korunmuştur. Canlı sisteme dağıtmayacağım. V2 ayrı geliştirme ortamında oluşturulacak.
 
 **Durum:** Güvenli ZIP hazırlandı; kaynak dosyalarının GitHub'a aktarılması ve GitHub kopyasının doğrulanması henüz tamamlanmadı. Üretim sistemi değiştirilmedi. Sonraki adım yerel Git kurulumunu kontrol etmek ve kaynak paketini tek bir temel sürüm commit'iyle kaydetmek.
+
+## LOG-015 — 2026-12-09
+**Konu:** Yerel Git altyapısının kontrolü.
+
+**Bulgular:** PowerShell üzerinde `git --version` komutu CommandNotFoundException hatası verdi. Git kurulumu veya PATH yapılandırması henüz doğrulanamadı.
+
+**Çözüm planı:** `winget install --id Git.Git -e` komutuyla Git kurulumu, yeni PowerShell oturumunda sürüm kontrolü.
+
+**Doğrulama ölçütü:** `git --version` komutunun geçerli sürüm numarası döndürmesi.
+
+**Durum:** Kurulum ve doğrulama bekleniyor. V1 kaynak aktarımı yapılmadı; üretim sistemi değişmedi.
+
+**Dokümantasyon standardı:** Bundan sonraki geliştirme günlüğü kayıtlarında nesnel teknik anlatım, commit mesajlarında Conventional Commits biçimi kullanılacak. Akademik raporun anlatımı ders kılavuzuna uygun olacak. Yapay zekâ katkısı açıkça belirtilecek.
