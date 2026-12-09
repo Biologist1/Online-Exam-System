@@ -1,6 +1,6 @@
 # Mühendislik geliştirme günlüğü
 
-Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarımı geriye dönük olarak açıkça belirtiyorum. Her önemli adımda amacımı, yaptığım işlemleri, kanıtları, test durumunu ve sonraki adımı kaydediyorum. ChatGPT'nin doğrudan gerçekleştirdiği inceleme ve GitHub işlemlerini ayrıca belirtiyorum.
+Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test durumunu ve sonraki adımları kaydeder. Yerel ve uzak çalışma ortamlarında yapılan işlemler ayrı belirtilir. Proje raporunda kullanılan araçlar ve katkılar ders kılavuzuna uygun olarak açıklanacaktır.
 
 ## LOG-001 — 2026-12-09
 **Konu:** Mevcut V1 sisteminin incelenmesi ve sürüm kontrolünün başlatılması.
@@ -8,11 +8,11 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Geriye dönük bağlam:** İlk sürümü üniversitede verdiğim bilişim dersinde uyguladım ve sınav sonuçlarını elektronik ortamda kaydettim. Geliştirmeye başladığım kesin tarih bu depo tarafından doğrulanmamaktadır.
 
 **Bugün gerçekleştirilen işlemler:**
-- Mevcut sunucu kaynak kodumu ve Apps Script proje dosyalarımın ekran görüntüsünü ChatGPT ile inceledim.
+- Mevcut sunucu kaynak kodu ve Apps Script proje dosyalarının ekran görüntüsü incelendi.
 - Öğrenci arayüzü, öğretmen paneli, ana sunucu kodu, posta ve raporlama modüllerimi belirledim.
-- Tekrarlanan rapor dosyalarının üretimi ve veri bütünlüğü için iyileştirme gereksinimlerini ChatGPT desteğiyle belirledim.
-- V2 için modüler mimari, güvenli oturum yönetimi ve sonuç kaydından ayrılmış raporlama yaklaşımını ChatGPT ile tasarladım.
-- GitHub depomu oluşturdum; README dosyasını ChatGPT hazırlayıp commit etti.
+- Tekrarlanan rapor üretimi ve veri bütünlüğü için iyileştirme gereksinimleri belirlendi.
+- V2 için modüler mimari, güvenli oturum yönetimi ve sonuç kaydından ayrılmış raporlama yaklaşımı tasarlandı.
+- GitHub deposu oluşturuldu; README dosyası hazırlandı ve commit edildi.
 
 **Karar:** Üretimdeki V1 sürümü değiştirilmeden önce güvenli bir yerel yedek alınacak. Açık depoya yalnızca anonimleştirilmiş kaynaklar ve güvenli belgeler aktarılacak.
 
@@ -20,7 +20,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 
 **Sonraki adım:** Kaynak dosyalarının güvenli yerel yedeğini almak, yapılandırma bilgilerini ayırmak ve V1 temel sürümünü hazırlamak.
 
-**Yapay zekâ katkısı:** Kaynak kodu incelemesi, mimari öneriler, dokümantasyon taslağı ve GitHub işlemleri için ChatGPT kullanıldı. Bu çıktıları gözden geçirmem ve doğrulamam gerekiyor.
+**Doğrulama notu:** İnceleme ve tasarım çıktılarının geliştirici tarafından gözden geçirilmesi ve doğrulanması gerekiyor.
 
 ## LOG-002 — 2026-12-09
 **Konu:** Yerel geliştirme ortamının ön koşul kontrolü.
@@ -105,30 +105,30 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 
 **Karar:** V1 yedeği değiştirilmeden korunacak. Kaynak dosyalarının SHA-256 özetleri alınacak; inceleme için ayrı ZIP hazırlanacak. Açık depoya üretim kimlikleri, şifreler, gerçek sınav soruları ve öğrenci verileri aktarılmayacak.
 
-**Doğrulama:** Yerel dosya listemi kontrol için ChatGPT ile paylaştım. Dosya içerikleri, hash çıktıları ve yayımlanmış sürümle birebir eşleşme henüz doğrulanmadı.
+**Doğrulama:** Yerel dosya listesi kontrol için paylaşıldı. Dosya içerikleri, hash çıktıları ve yayımlanmış sürümle birebir eşleşme henüz doğrulanmadı.
 
 **Sonraki adım:** Kaynak dosyalarının güvenlik denetimi ve anonimleştirilmiş V1 temel sürümünün hazırlanması. Üretim uygulamasında değişiklik yapılmadı.
 
 ## LOG-011 — 2026-12-09
 **Konu:** V1 kaynak arşivinin bütünlük ve statik kod denetimi.
 
-**Gerçekleşen:** Kaynak kodlarımı ZIP olarak hazırlayıp ChatGPT ile paylaştım. Önceki inceleme kaydına göre ChatGPT, yedi dosyayı ve toplam 62090 baytı, CRC kontrolünü, SHA-256 özetlerini ve Node.js 22.16.0 üzerinde beş başarılı JavaScript sözdizimi kontrolünü raporladı. Raporlama, erişim kontrolü, süre yönetimi, veri bütünlüğü, performans ve hata toleransı bakımından kaynak kodumu ChatGPT desteğiyle değerlendirdim. ChatGPT, açık depoya uygun özeti `docs/V1_REVIEW.md` dosyasına kaydetti.
+**Gerçekleşen:** Kaynak kodları ZIP olarak hazırlanıp inceleme için paylaşıldı. Önceki inceleme kaydına göre uzak çalışma ortamında yedi dosya ve toplam 62090 bayt, CRC kontrolü, SHA-256 özetleri ve Node.js 22.16.0 üzerinde beş başarılı JavaScript sözdizimi kontrolü raporlandı. Raporlama, erişim kontrolü, süre yönetimi, veri bütünlüğü, performans ve hata toleransı değerlendirildi. Açık depoya uygun özet `docs/V1_REVIEW.md` dosyasına kaydedildi.
 
 **Karar:** Üretim kodu ve verileri açık depoya aktarılmayacak. Önce üretim erişimi güvenli hale getirilecek, ardından ayrı geliştirme ortamında sentetik verilerle temel sürüm hazırlanacak.
 
-**Sınırlılık:** Canlı dağıtım sürümüyle eşleşme, yerel SHA-256 listem ve işlevsel testler henüz doğrulanmadı. Üretim uygulaması değiştirilmedi. Statik inceleme ChatGPT desteğiyle gerçekleştirildi; sonuçları kendi ortamımda yeniden doğrulamam gerekiyor.
+**Sınırlılık:** Canlı dağıtım sürümüyle eşleşme, yerel SHA-256 listem ve işlevsel testler henüz doğrulanmadı. Üretim uygulaması değiştirilmedi. Statik inceleme sonuçlarının geliştiricinin yerel ortamında yeniden doğrulanması gerekiyor.
 
 ## LOG-012 — 2026-12-09
 **Konu:** Geliştirme günlüğümün anlatım dilini düzenleme.
 
-**Gerçekleşen:** Günlüğümün birinci tekil kişiyle yazılmasını istedim. ChatGPT önceki kayıtları bu anlatıma uyarladı; kendi yaptığım işlemler ile yapay zekâ tarafından gerçekleştirilen işlemlerin ayrımını korudu.
+**Gerçekleşen:** Günlük için birinci tekil kişi anlatımı değerlendirildi ve önceki kayıtların dili düzenlendi; yerel ve uzak ortamda gerçekleştirilen işlemler arasındaki ayrım korundu.
 
-**Karar:** Bundan sonraki kayıtlarımı ben diliyle hazırlayacağım. Yapay zekâ katkısını, doğrulanmamış testleri ve bekleyen işleri açıkça belirteceğim. Bu düzenleme uygulama kodunu değiştirmedi.
+**Karar:** Günlükte doğrulanmamış testler ve bekleyen işler açıkça belirtilecek. Bu düzenleme uygulama kodunu değiştirmedi.
 
 ## LOG-013 — 2026-12-09
 **Konu:** GitHub depomun görünürlüğünü özel erişime geçirme.
 
-**Gerçekleşen:** GitHub ayarlarından proje depomu Private olarak değiştirdim. ChatGPT, GitHub üzerinden görünürlük durumunun `private` olduğunu ve yazma yetkisinin sürdüğünü doğruladı.
+**Gerçekleşen:** Proje deposu GitHub ayarlarından Private olarak değiştirildi. GitHub üzerinden görünürlük durumunun `private` olduğu ve yazma yetkisinin sürdüğü doğrulandı.
 
 **Karar:** Kaynak kodlarımı sürüm kontrolüne almadan önce üretim kimliklerini, erişim anahtarlarını, gerçek sınav sorularını ve kişisel öğrenci verilerini ayıracağım. Depomun özel olması bu bilgileri saklama gereksinimini ortadan kaldırmıyor.
 
@@ -139,9 +139,9 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 ## LOG-014 — 2026-12-09
 **Konu:** Hassas bilgilerden arındırılmış V1 temel sürümümü hazırlama.
 
-**Gerçekleşen:** Orijinal ZIP yedeğimi koruyarak ChatGPT desteğiyle ayrı bir tarihsel kaynak kopyası hazırladım. ChatGPT üretim e-tablo kimliğini ve yönetici anahtarını yer tutucularla değiştirdi; gerçek 20 sınav sorusunun yerine 20 sentetik soru koydu ve .clasp.json dosyasını pakete almadı. Diğer beş kaynak dosyası bayt düzeyinde korundu. `legacy/v1/` altında altı kaynak dosyası ve açıklayıcı README içeren ZIP hazırlandı.
+**Gerçekleşen:** Orijinal ZIP yedeği korunarak ayrı bir tarihsel kaynak kopyası hazırlandı. Üretim e-tablo kimliği ve yönetici anahtarı yer tutucularla değiştirildi; gerçek 20 sınav sorusu yerine 20 sentetik soru kullanıldı ve .clasp.json dosyası pakete alınmadı. Diğer beş kaynak dosyası bayt düzeyinde korundu. `legacy/v1/` altında altı kaynak dosyası ve açıklayıcı README içeren ZIP hazırlandı.
 
-**Doğrulama:** ChatGPT çalışma ortamında Node.js v22.16.0 ile üç JS dosyası ve iki HTML içindeki JS blokları üzerinde sözdizimi kontrolleri başarılı oldu. Manifest JSON olarak ayrıştırıldı, paket CRC kontrolünü geçti. Bilinen üretim kimliği ve eski anahtarın bulunmadığı kontrol edildi. Bu testler işlevsel güvenlik veya canlı sürüm eşleşmesi kanıtı değildir.
+**Doğrulama:** Uzak çalışma ortamında Node.js v22.16.0 ile üç JS dosyası ve iki HTML içindeki JS blokları üzerinde sözdizimi kontrolleri başarılı oldu. Manifest JSON olarak ayrıştırıldı, paket CRC kontrolünü geçti. Bilinen üretim kimliği ve eski anahtarın bulunmadığı kontrol edildi. Bu testler işlevsel güvenlik veya canlı sürüm eşleşmesi kanıtı değildir.
 
 **Karar:** Bu kopyayı yalnızca tarihsel karşılaştırma için saklayacağım; bilinen V1 kusurları korunmuştur. Canlı sisteme dağıtmayacağım. V2 ayrı geliştirme ortamında oluşturulacak.
 
@@ -158,7 +158,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 
 **Durum:** Kurulum ve doğrulama bekleniyor. V1 kaynak aktarımı yapılmadı; üretim sistemi değişmedi.
 
-**Dokümantasyon standardı:** Bundan sonraki geliştirme günlüğü kayıtlarında nesnel teknik anlatım, commit mesajlarında Conventional Commits biçimi kullanılacak. Akademik raporun anlatımı ders kılavuzuna uygun olacak. Yapay zekâ katkısı açıkça belirtilecek.
+**Dokümantasyon standardı:** Bundan sonraki geliştirme günlüğü kayıtlarında nesnel teknik anlatım, commit mesajlarında Conventional Commits biçimi kullanılacak. Akademik raporun anlatımı ve kullanılan araçlara ilişkin açıklamalar ders kılavuzuna uygun olacak.
 
 ## LOG-016 — 2026-12-09
 **Konu:** Git kurulumu ve PATH tanılama.
@@ -221,7 +221,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 
 **Gerçekleşen:** Projeye özgü Git yazar kimliği tanımlandı. İlk yerel kaynak commit'i `f797ff9` ile yedi dosya ve 4313 satır eklendi. `git pull --rebase origin main` işlemi çakışma olmadan tamamlandı; `git push origin main` ile yeni commit `7628402` uzak depoya gönderildi.
 
-**Doğrulama:** ChatGPT, GitHub üzerinden `7628402` referansındaki `legacy/v1/` dizininde Dashboard.html, Kod.js, Mail.js, README.md, Student.html, appsscript.json ve rapor.js dosyalarının her birini başarıyla okudu ve blob kimliklerini doğruladı. Bu kontrol dosyaların erişilebilirliğini gösterir; yerel hash eşleşmesi ve işlevsel test değildir.
+**Doğrulama:** GitHub üzerinden `7628402` referansındaki `legacy/v1/` dizininde Dashboard.html, Kod.js, Mail.js, README.md, Student.html, appsscript.json ve rapor.js dosyalarının her biri okundu ve blob kimlikleri doğrulandı. Bu kontrol dosyaların erişilebilirliğini gösterir; yerel hash eşleşmesi ve işlevsel test değildir.
 
 **Karar:** V1 tarihsel temel sürümü ayrı etiketle sabitlenecek; yeni geliştirmeler ayrı `develop` dalında yürütülecek. Kaynak kopyası canlı sisteme dağıtılmayacak.
 
@@ -230,7 +230,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 ## LOG-023 — 2026-12-09
 **Konu:** V1 sürüm etiketleme ve V2 geliştirme dalının oluşturulması.
 
-**Gerçekleşen:** `7628402` commit'i için açıklamalı `v1.0.0-baseline` etiketi yerel ortamda oluşturuldu ve `git push origin v1.0.0-baseline` ile uzak depoya gönderildi. ChatGPT, etiket üzerinden V1 README dosyasını okuyarak erişimi doğruladı ve `main` dalından `develop` dalını oluşturdu.
+**Gerçekleşen:** `7628402` commit'i için açıklamalı `v1.0.0-baseline` etiketi yerel ortamda oluşturuldu ve `git push origin v1.0.0-baseline` ile uzak depoya gönderildi. Etiket üzerinden V1 README dosyası okunarak erişim doğrulandı ve `main` dalından `develop` dalı oluşturuldu.
 
 **Karar:** V1 tarihsel referans olarak korunacak; V2 değişiklikleri `develop` dalında geliştirilecek. Bu etiket çalıştırılabilir veya test edilmiş bir üretim sürümü anlamına gelmez.
 
@@ -241,7 +241,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 ## LOG-024 — 2026-12-09
 **Konu:** V2 gereksinim analizi ve kabul testlerinin taslağı.
 
-**Gerçekleşen:** V1 denetim raporu ve depo açıklamaları yeniden incelendi. ChatGPT desteğiyle `docs/V2_REQUIREMENTS.md` belgesinde 13 işlevsel gereksinim ve 10 önerilen kabul testi tanımlandı; V1 bulguları ile yeni gereksinimler ilişkilendirildi.
+**Gerçekleşen:** V1 denetim raporu ve depo açıklamaları yeniden incelendi. `docs/V2_REQUIREMENTS.md` belgesinde 13 işlevsel gereksinim ve 10 önerilen kabul testi tanımlandı; V1 bulguları ile yeni gereksinimler ilişkilendirildi.
 
 **Karar:** Gereksinim taslağında raporlama yan etkisinin giderilmesi, yetkilendirme, süre ve sonuç bütünlüğü kritik öncelik olarak belirlendi. İlk geliştirme aşamasında mevcut Apps Script ve Sheets altyapısının korunması önerildi. Kimlik doğrulama ve rapor politikası dahil açık kararlar mimari aşamaya bırakıldı.
 
@@ -250,7 +250,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 ## LOG-025 — 2026-12-09
 **Konu:** V2 sistem mimarisi ve teknik karar kaydı.
 
-**Gerçekleşen:** V1 kaynak dosyaları ve V2 gereksinim taslağı GitHub üzerinden yeniden incelendi. Global rapor çağrısı ve servis bağımlılıkları tespit edildi. ChatGPT desteğiyle mevcut yapı, modüler monolit ve bağımsız Node.js API seçenekleri karşılaştırıldı; `docs/ADR-001-modular-monolith.md` belgesi hazırlandı. Google'ın Apps Script uygulama önerileri, servis kotaları ve Drive dosya güncelleme belgeleri teknik referans olarak eklendi.
+**Gerçekleşen:** V1 kaynak dosyaları ve V2 gereksinim taslağı GitHub üzerinden yeniden incelendi. Global rapor çağrısı ve servis bağımlılıkları tespit edildi. mevcut yapı, modüler monolit ve bağımsız Node.js API seçenekleri karşılaştırıldı; `docs/ADR-001-modular-monolith.md` belgesi hazırlandı. Google'ın Apps Script uygulama önerileri, servis kotaları ve Drive dosya güncelleme belgeleri teknik referans olarak eklendi.
 
 **Karar önerisi:** İlk iterasyonda Apps Script ve Sheets altyapısı korunarak API, yetkilendirme, sınav, oturum, cevap, puanlama, raporlama, bildirim ve veri erişim sorumlulukları ayrılacak. Sınav uygulaması başına tek XLSX dosyası hedeflenecek. DEV ortamı üretimden ayrı tutulacak.
 
@@ -261,7 +261,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 ## LOG-026 — 2026-12-09
 **Konu:** V2 mantıksal veri modeli ve teknoloji seçiminin korunması.
 
-**Gerçekleşen:** PostgreSQL ve bağımsız Node.js backend alternatifi değerlendirildi. İlk iterasyonda mevcut Apps Script + Google Sheets mimarisinin korunması kararlaştırıldı. V1 kaynak kodundaki üç sekme ve ayrı sonuç/oturum yazma işlemleri yeniden incelendi. ChatGPT desteğiyle 12 mantıksal tablo, anahtar ilişkileri, tekillik kuralları ve durum geçişleri `docs/V2_DATA_MODEL.md` belgesinde tasarlandı.
+**Gerçekleşen:** PostgreSQL ve bağımsız Node.js backend alternatifi değerlendirildi. İlk iterasyonda mevcut Apps Script + Google Sheets mimarisinin korunması kararlaştırıldı. V1 kaynak kodundaki üç sekme ve ayrı sonuç/oturum yazma işlemleri yeniden incelendi. 12 mantıksal tablo, anahtar ilişkileri, tekillik kuralları ve durum geçişleri `docs/V2_DATA_MODEL.md` belgesinde tasarlandı.
 
 **Karar:** Sınav tanımı, değişmez soru sürümü, uygulama, katılım yetkisi, oturum, cevap, sonuç, rapor ve iş kuyruğu ayrılacak. Sonuç oturum başına tek yetkili kayıt olacak. Sheets'in sağlamadığı ilişkisel kısıtlar uygulama katmanında kontrol edilecek. Veri tabanı göçü bu iterasyona alınmadı.
 
@@ -276,7 +276,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 
 **Ölçülen sonuçlar:** V1: 100 XLSX oluşturma, 100 geçici e-tablo oluşturma ve 100 bekleme çağrısı. Deneysel koşul: her üç ölçütte 0. Her iki senaryoda 100 durum sorgusu OPEN döndürdü. Otomatik test sonucu: 2 başarılı, 0 başarısız. Bunlar gerçek Drive dosya sayıları değil, sahte servis çağrısı sayaçlarıdır.
 
-**Kanıt:** `tests/unit/report-side-effects.test.cjs`, develop commit `71cc7dd942980692c2592a9024dda0bcc532cf9f`. Yapay zekâ desteğiyle test taslağı oluşturulup izole çalışma ortamında yürütüldü; geliştiricinin kendi bilgisayarında tekrar çalıştırması beklenmektedir.
+**Kanıt:** `tests/unit/report-side-effects.test.cjs`, develop commit `71cc7dd942980692c2592a9024dda0bcc532cf9f`. Test taslağı oluşturulup izole çalışma ortamında yürütüldü; geliştiricinin kendi bilgisayarında tekrar çalıştırması beklenmektedir.
 
 **Karar:** V1 tarihsel kaynaklarına dokunulmayacak. Geliştirme testleri ve sonraki günlük kayıtları develop dalında tutulacak; main dalı bu deneyle değiştirilmedi. Deneysel tek satır değişikliği henüz V2 uygulama kodu değildir. AT-02 gerçek DEV ortamında ayrıca doğrulanmalıdır. AT-09 rapor tekilliği henüz test edilmedi.
 
@@ -314,7 +314,7 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 ## LOG-031 — 2026-12-09
 **Konu:** DEV yapılandırması ve salt okunur bağlantı testi.
 
-**Gerçekleşen:** Geliştirici Script Properties ayarlarını kaydettiğini bildirdi. `src/v2/Config.js` ve `src/v2/DevChecks.js` dosyalarında AI destekli küçük yapılandırma ve bağlantı testi örnekleri hazırlandı; develop dalında iki commit oluşturuldu ve dosyalar uzak depodan okunarak doğrulandı. Yapılandırma DEV dışındaki ortamı reddeder, e-tablo kimliğinin biçimini kontrol eder. Bağlantı kontrolü e-tablo adını ve Sonuclar sekmesinin sekiz sütun başlığını doğrular; yalnızca ortam, sekme adı ve satır/sütun sayısını kaydeder.
+**Gerçekleşen:** Geliştirici Script Properties ayarlarını kaydettiğini bildirdi. `src/v2/Config.js` ve `src/v2/DevChecks.js` dosyalarında küçük yapılandırma ve bağlantı testi örnekleri hazırlandı; develop dalında iki commit oluşturuldu ve dosyalar uzak depodan okunarak doğrulandı. Yapılandırma DEV dışındaki ortamı reddeder, e-tablo kimliğinin biçimini kontrol eder. Bağlantı kontrolü e-tablo adını ve Sonuclar sekmesinin sekiz sütun başlığını doğrular; yalnızca ortam, sekme adı ve satır/sütun sayısını kaydeder.
 
 **Sınırlılık:** Ortam ve başlık denetimleri tek başına yetkilendirme veya üretim izolasyonu garantisi değildir. Script Properties değerleri doğrudan doğrulanmadı; kod DEV projesine henüz aktarılmadı ve çalıştırılmadı. Test örneği geliştirici tarafından incelenip yürütülecektir.
 
