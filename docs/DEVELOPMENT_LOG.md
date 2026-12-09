@@ -135,3 +135,14 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Sonraki adım:** Orijinal V1 yedeğimi değiştirmeden, hassas bilgilerden arındırılmış bir temel sürüm hazırlamak ve doğrulamak.
 
 **Durum:** Depo gizliliği doğrulandı. Kaynak aktarımı ve üretim uygulamasındaki güvenlik düzeltmeleri henüz yapılmadı.
+
+## LOG-014 — 2026-12-09
+**Konu:** Hassas bilgilerden arındırılmış V1 temel sürümümü hazırlama.
+
+**Gerçekleşen:** Orijinal ZIP yedeğimi koruyarak ChatGPT desteğiyle ayrı bir tarihsel kaynak kopyası hazırladım. ChatGPT üretim e-tablo kimliğini ve yönetici anahtarını yer tutucularla değiştirdi; gerçek 20 sınav sorusunun yerine 20 sentetik soru koydu ve .clasp.json dosyasını pakete almadı. Diğer beş kaynak dosyası bayt düzeyinde korundu. `legacy/v1/` altında altı kaynak dosyası ve açıklayıcı README içeren ZIP hazırlandı.
+
+**Doğrulama:** ChatGPT çalışma ortamında Node.js v22.16.0 ile üç JS dosyası ve iki HTML içindeki JS blokları üzerinde sözdizimi kontrolleri başarılı oldu. Manifest JSON olarak ayrıştırıldı, paket CRC kontrolünü geçti. Bilinen üretim kimliği ve eski anahtarın bulunmadığı kontrol edildi. Bu testler işlevsel güvenlik veya canlı sürüm eşleşmesi kanıtı değildir.
+
+**Karar:** Bu kopyayı yalnızca tarihsel karşılaştırma için saklayacağım; bilinen V1 kusurları korunmuştur. Canlı sisteme dağıtmayacağım. V2 ayrı geliştirme ortamında oluşturulacak.
+
+**Durum:** Güvenli ZIP hazırlandı; kaynak dosyalarının GitHub'a aktarılması ve GitHub kopyasının doğrulanması henüz tamamlanmadı. Üretim sistemi değiştirilmedi. Sonraki adım yerel Git kurulumunu kontrol etmek ve kaynak paketini tek bir temel sürüm commit'iyle kaydetmek.
