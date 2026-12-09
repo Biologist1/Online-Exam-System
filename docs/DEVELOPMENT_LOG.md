@@ -268,3 +268,16 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Doğrulama:** Veri modeli taslağı depoya kaydedildi. Gerçek sekmeler, V2 kodu ve testler henüz oluşturulmadı. Kimlik sağlayıcı, süre dolumu politikası ve saklama süreleri açık kararlar olarak kayıtlıdır. Üretim sistemi değiştirilmedi.
 
 **Sonraki adım:** Ayrı DEV ortamı hazırlamak ve AT-02 için raporlama yan etkisini ölçen regresyon testini kurmak.
+
+## LOG-027 — 2026-12-09
+**Konu:** Deney 001 — AT-02 raporlama yan etkisinin izole regresyon testi.
+
+**Yöntem:** `v1.0.0-baseline` kaynaklarıyla yerel ZIP içindeki Kod.js ve rapor.js blob kimliklerinin eşleştiği doğrulandı. Node.js v22.16.0, node:test ve vm kullanılarak, sentetik sonuç satırı bulunan sahte Apps Script servisleriyle iki koşulda 100'er ayrı çalışma bağlamı oluşturuldu. İlk koşul V1 kodunu değiştirmeden, ikinci koşul yalnızca global `excelRaporunuDriveaKaydet();` satırını bellek içindeki kopyadan çıkararak çalıştırıldı.
+
+**Ölçülen sonuçlar:** V1: 100 XLSX oluşturma, 100 geçici e-tablo oluşturma ve 100 bekleme çağrısı. Deneysel koşul: her üç ölçütte 0. Her iki senaryoda 100 durum sorgusu OPEN döndürdü. Otomatik test sonucu: 2 başarılı, 0 başarısız. Bunlar gerçek Drive dosya sayıları değil, sahte servis çağrısı sayaçlarıdır.
+
+**Kanıt:** `tests/unit/report-side-effects.test.cjs`, develop commit `71cc7dd942980692c2592a9024dda0bcc532cf9f`. Yapay zekâ desteğiyle test taslağı oluşturulup izole çalışma ortamında yürütüldü; geliştiricinin kendi bilgisayarında tekrar çalıştırması beklenmektedir.
+
+**Karar:** V1 tarihsel kaynaklarına dokunulmayacak. Geliştirme testleri ve sonraki günlük kayıtları develop dalında tutulacak; main dalı bu deneyle değiştirilmedi. Deneysel tek satır değişikliği henüz V2 uygulama kodu değildir. AT-02 gerçek DEV ortamında ayrıca doğrulanmalıdır. AT-09 rapor tekilliği henüz test edilmedi.
+
+**Sonraki adım:** Geliştiricinin testi yerel ortamda yeniden çalıştırması, ardından global çağrının kaldırıldığı ayrı V2 uygulama yolunun ve kontrollü rapor üretiminin tasarlanması. Üretim sistemi değiştirilmedi.
