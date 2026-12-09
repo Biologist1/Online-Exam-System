@@ -215,3 +215,14 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Çözüm planı:** `git config user.name` ve `git config user.email` ile yalnızca proje deposuna özgü yazar kimliğinin tanımlanması ve commit komutunun yeniden çalıştırılması. E-posta gizliliği için GitHub noreply adresi kullanılabilir.
 
 **Durum:** Yedi dosyanın stage durumu doğrulandı. Kimlik yapılandırması, kaynak commit'i ve push henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-022 — 2026-12-09
+**Konu:** V1 temel kaynak sürümünün GitHub'a aktarılması.
+
+**Gerçekleşen:** Projeye özgü Git yazar kimliği tanımlandı. İlk yerel kaynak commit'i `f797ff9` ile yedi dosya ve 4313 satır eklendi. `git pull --rebase origin main` işlemi çakışma olmadan tamamlandı; `git push origin main` ile yeni commit `7628402` uzak depoya gönderildi.
+
+**Doğrulama:** ChatGPT, GitHub üzerinden `7628402` referansındaki `legacy/v1/` dizininde Dashboard.html, Kod.js, Mail.js, README.md, Student.html, appsscript.json ve rapor.js dosyalarının her birini başarıyla okudu ve blob kimliklerini doğruladı. Bu kontrol dosyaların erişilebilirliğini gösterir; yerel hash eşleşmesi ve işlevsel test değildir.
+
+**Karar:** V1 tarihsel temel sürümü ayrı etiketle sabitlenecek; yeni geliştirmeler ayrı `develop` dalında yürütülecek. Kaynak kopyası canlı sisteme dağıtılmayacak.
+
+**Durum:** Kaynak aktarımı doğrulandı. Sürüm etiketi ve geliştirme dalı henüz oluşturulmadı. Üretim uygulaması değiştirilmedi.
