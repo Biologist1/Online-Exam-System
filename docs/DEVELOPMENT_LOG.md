@@ -61,3 +61,12 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Sonraki işlem:** `npm.cmd install -g @google/clasp` ile Clasp kurulumu ve `clasp.cmd --version` ile sürüm doğrulaması.
 
 **Durum:** Node.js ve npm hazır. Clasp kurulumu henüz doğrulanmadı. Üretim sınav sistemi değiştirilmedi.
+
+## LOG-006 — 2026-12-09
+**Konu:** Clasp kurulumu ve Google hesabı yetkilendirme hazırlığı.
+
+**Gerçekleşen:** Geliştirici Clasp sürümünü `3.4.1` olarak bildirdi. Node.js, npm ve Clasp çalıştırma kontrolleri başarılı.
+
+**Sonraki işlem:** `clasp.cmd login` ile ilgili Google hesabının yetkilendirilmesi. Kimlik bilgileri, OAuth anahtarları ve üretim verileri GitHub'a aktarılmayacak.
+
+**Durum:** Clasp kurulumu doğrulandı; Google hesabı yetkilendirmesi ve V1 kaynak kodu yedeklemesi bekleniyor. Üretim uygulaması değiştirilmedi.
