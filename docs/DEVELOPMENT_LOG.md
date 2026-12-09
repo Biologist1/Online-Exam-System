@@ -206,3 +206,12 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Çözüm:** `git status` komutunu tek başına çalıştırarak çalışma ağacını ve stage durumunu kontrol etmek.
 
 **Durum:** Kontrol çıktısı bekleniyor; kaynak commit'i ve push henüz doğrulanmadı.
+
+## LOG-021 — 2026-12-09
+**Konu:** İlk kaynak commit'i öncesinde Git yazar kimliği yapılandırması.
+
+**Gerçekleşen:** `git status` çıktısında beklenen yedi V1 dosyasının stage edildiği doğrulandı. Commit girişimi, Git yazar e-posta adresini otomatik belirleyemediği için başarısız oldu.
+
+**Çözüm planı:** `git config user.name` ve `git config user.email` ile yalnızca proje deposuna özgü yazar kimliğinin tanımlanması ve commit komutunun yeniden çalıştırılması. E-posta gizliliği için GitHub noreply adresi kullanılabilir.
+
+**Durum:** Yedi dosyanın stage durumu doğrulandı. Kimlik yapılandırması, kaynak commit'i ve push henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
