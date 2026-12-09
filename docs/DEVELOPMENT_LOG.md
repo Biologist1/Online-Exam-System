@@ -257,3 +257,14 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Doğrulama:** Mimari belge GitHub'a kaydedildi. Bu aşama tasarımdır; modüller, gerçek Drive entegrasyonu, performans ve güvenlik testleri henüz uygulanmadı. Kimlik sağlayıcı, saklama süresi ve diğer açık kararlar ayrıca ele alınacak.
 
 **Sonraki adım:** Veri modeli tasarımı ve ayrı test ortamı kurulumu; ardından AT-02 regresyon testi ile raporlama yan etkisinin giderilmesi.
+
+## LOG-026 — 2026-12-09
+**Konu:** V2 mantıksal veri modeli ve teknoloji seçiminin korunması.
+
+**Gerçekleşen:** PostgreSQL ve bağımsız Node.js backend alternatifi değerlendirildi. İlk iterasyonda mevcut Apps Script + Google Sheets mimarisinin korunması kararlaştırıldı. V1 kaynak kodundaki üç sekme ve ayrı sonuç/oturum yazma işlemleri yeniden incelendi. ChatGPT desteğiyle 12 mantıksal tablo, anahtar ilişkileri, tekillik kuralları ve durum geçişleri `docs/V2_DATA_MODEL.md` belgesinde tasarlandı.
+
+**Karar:** Sınav tanımı, değişmez soru sürümü, uygulama, katılım yetkisi, oturum, cevap, sonuç, rapor ve iş kuyruğu ayrılacak. Sonuç oturum başına tek yetkili kayıt olacak. Sheets'in sağlamadığı ilişkisel kısıtlar uygulama katmanında kontrol edilecek. Veri tabanı göçü bu iterasyona alınmadı.
+
+**Doğrulama:** Veri modeli taslağı depoya kaydedildi. Gerçek sekmeler, V2 kodu ve testler henüz oluşturulmadı. Kimlik sağlayıcı, süre dolumu politikası ve saklama süreleri açık kararlar olarak kayıtlıdır. Üretim sistemi değiştirilmedi.
+
+**Sonraki adım:** Ayrı DEV ortamı hazırlamak ve AT-02 için raporlama yan etkisini ölçen regresyon testini kurmak.
