@@ -292,3 +292,12 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Sınırlılık:** Sayaçlar taklit servis çağrılarını ölçmektedir; gerçek Drive dosyası veya Apps Script gecikmesi ölçülmedi. Sonuçlar kalıcı V2 düzeltmesi veya AT-09 tekil rapor doğrulaması değildir.
 
 **Sonraki adım:** Geliştiricinin ayrı DEV Apps Script projesi ve sentetik test e-tablosunu oluşturması. Üretim sistemi ve tarihsel V1 kaynağı değiştirilmedi.
+
+## LOG-029 — 2026-12-09
+**Konu:** Bağımsız DEV Apps Script ortamının oluşturulması.
+
+**Gerçekleşen:** Windows PowerShell ortamında OnlineExamProject/DEV dizini oluşturuldu. `clasp.cmd create-script --title "Online Exam System V2 - DEV" --type standalone` komutu yeni bir bağımsız Apps Script projesi oluşturdu ve appsscript.json dosyasını klonladı. Başarılı oluşturma çıktısı geliştirici tarafından paylaşıldı.
+
+**Karar:** İlk entegrasyon deneyi için ayrı bir Google Sheets dosyasında V1 raporlama şemasıyla uyumlu Sonuclar sekmesi ve üç sentetik sonuç satırı kullanılacak. Nihai 12 sekmeli V2 veri modeli henüz uygulanmayacak. DEV proje ve veri deposu kimlikleri Git dışında tutulacak.
+
+**Durum:** DEV proje oluşturma işlemi terminal çıktısıyla doğrulandı; test e-tablosu, yapılandırma, rapor modülü ve gerçek entegrasyon testi henüz tamamlanmadı. Üretim sistemi değiştirilmedi.
