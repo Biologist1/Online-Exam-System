@@ -179,3 +179,12 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Sonraki işlem:** OnlineExamProject dizini altında özel GitHub deposunun ayrı bir çalışma klasörüne klonlanması ve `git status` ile kontrol edilmesi.
 
 **Durum:** Git kurulumu doğrulandı. Yerel klonlama henüz doğrulanmadı. Orijinal V1 yedeği ve üretim sistemi değiştirilmedi.
+
+## LOG-018 — 2026-12-09
+**Konu:** Yerel GitHub depo bağlantısının doğrulanması.
+
+**Gerçekleşen:** Paylaşılan `git status` çıktısı yerel `main` dalının `origin/main` ile eşleştiğini ve çalışma ağacının temiz olduğunu gösterdi. Yerel klonlama ve depo erişimi doğrulandı.
+
+**Sonraki işlem:** Güncel uzak depo değişikliklerini `git pull --ff-only` ile almak, hassas bilgilerden arındırılmış V1 ZIP paketini çalışma klasörüne çıkarmak, yalnızca `legacy/v1/` dizinini stage etmek ve `git status` ile kontrol etmek.
+
+**Durum:** Yerel Git bağlantısı başarılı. Kaynak dosyalarının stage edilmesi, commit ve push henüz doğrulanmadı. Orijinal V1 yedeği ve üretim sistemi değiştirilmedi.
