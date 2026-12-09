@@ -79,3 +79,12 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Çözüm planı:** `clasp.cmd login` ile yetkilendirme işlemini yeniden tamamlamak ve `clasp.cmd show-authorized-user` ile doğrulamak.
 
 **Durum:** Yetkilendirme kontrolü bekleniyor. Üretim uygulaması değiştirilmedi. Hassas kimlik bilgileri depoya kaydedilmedi.
+
+## LOG-008 — 2026-12-09
+**Konu:** Clasp OAuth yetkilendirmesinin doğrulanması.
+
+**Gerçekleşen:** Geliştirici `clasp.cmd show-authorized-user` komutunun başarılı giriş çıktısını bildirdi. Önceki `No credentials found.` hatası giderildi.
+
+**Sonraki işlem:** Ayrı yerel V1 yedek klasörü oluşturmak, `clasp.cmd list-scripts` ile kaynak projeyi belirlemek ve doğru Script ID üzerinden kaynak dosyalarını indirmek.
+
+**Güvenlik:** E-posta adresi, OAuth yapılandırması ve erişim bilgileri günlüğe eklenmedi. Üretim uygulamasında değişiklik yapılmadı. Kaynak kodunun indirilmesi henüz doğrulanmadı.
