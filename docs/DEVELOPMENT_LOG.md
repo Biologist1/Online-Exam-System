@@ -88,3 +88,12 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Sonraki işlem:** Ayrı yerel V1 yedek klasörü oluşturmak, `clasp.cmd list-scripts` ile kaynak projeyi belirlemek ve doğru Script ID üzerinden kaynak dosyalarını indirmek.
 
 **Güvenlik:** E-posta adresi, OAuth yapılandırması ve erişim bilgileri günlüğe eklenmedi. Üretim uygulamasında değişiklik yapılmadı. Kaynak kodunun indirilmesi henüz doğrulanmadı.
+
+## LOG-009 — 2026-12-09
+**Konu:** V1 kaynak projesinin belirlenmesi.
+
+**Gerçekleşen:** `clasp.cmd list-scripts` komutu başarıyla üç proje listeledi. Bunların arasından Bilişim Online Sınav projesi adıyla eşleşen kaynak proje belirlendi. Google hesabı ve proje listeleme erişimi doğrulandı.
+
+**Sonraki işlem:** Ayrı V1_Backup klasöründe `clasp.cmd clone-script` ile kaynak dosyalarını indirmek ve `Get-ChildItem -Force` ile dosya listesini doğrulamak.
+
+**Güvenlik:** Üretim proje kimliği ve erişim bilgileri açık GitHub deposuna yazılmadı. Kaynak kodu aktarımı henüz doğrulanmadı. Üretim uygulaması değiştirilmedi.
