@@ -197,3 +197,12 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Teknik değerlendirme:** Uyarılar Git'in Windows çalışma kopyasındaki satır sonu dönüşümüyle ilgilidir. Stage içeriğinin kesin kontrolü için `git diff --cached --name-only` önerildi.
 
 **Durum:** Stage işlemi başlatıldı; tam `git status` çıktısı henüz paylaşılmadı. Kaynak commit'i ve push işlemi doğrulanmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-020 — 2026-12-09
+**Konu:** Git komut giriş hatası.
+
+**Bulgular:** Git, `statusgit` komutunun geçersiz olduğunu bildirdi. Muhtemel neden iki komutun birleşik girilmesidir.
+
+**Çözüm:** `git status` komutunu tek başına çalıştırarak çalışma ağacını ve stage durumunu kontrol etmek.
+
+**Durum:** Kontrol çıktısı bekleniyor; kaynak commit'i ve push henüz doğrulanmadı.
