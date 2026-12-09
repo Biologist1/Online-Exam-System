@@ -319,3 +319,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınırlılık:** Ortam ve başlık denetimleri tek başına yetkilendirme veya üretim izolasyonu garantisi değildir. Script Properties değerleri doğrudan doğrulanmadı; kod DEV projesine henüz aktarılmadı ve çalıştırılmadı. Test örneği geliştirici tarafından incelenip yürütülecektir.
 
 **Sonraki adım:** develop dalını yerelde güncellemek, iki dosyayı ayrı DEV klasörüne kopyalamak, .clasp.json içindeki hedef proje kimliğini kontrol ederek yalnızca DEV'e push etmek, Apps Script editöründen testDevConnection fonksiyonunu çalıştırmak. Üretim sistemi değiştirilmedi.
+
+## LOG-032 — 2026-12-09
+**Konu:** DEV kaynak dosyalarının aktarım öncesi kontrolü.
+
+**Gerçekleşen:** `clasp.cmd status` çıktısında DevChecks.js, Config.js ve appsscript.json dosyalarının aktarılacak dosyalar arasında bulunduğu, .clasp.json dosyasının aktarım dışında kaldığı görüldü.
+
+**Güvenlik kontrolü:** Push öncesinde yerel .clasp.json içindeki Script ID'nin bağımsız DEV projesinin kimliğiyle eşleşmesi kontrol edilecek. Proje kimliği depoya yazılmadı.
+
+**Durum:** Dosya listesi doğrulandı. Hedef kimlik kontrolü, push işlemi ve salt okunur bağlantı testi henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
