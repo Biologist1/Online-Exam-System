@@ -70,3 +70,12 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Sonraki işlem:** `clasp.cmd login` ile ilgili Google hesabının yetkilendirilmesi. Kimlik bilgileri, OAuth anahtarları ve üretim verileri GitHub'a aktarılmayacak.
 
 **Durum:** Clasp kurulumu doğrulandı; Google hesabı yetkilendirmesi ve V1 kaynak kodu yedeklemesi bekleniyor. Üretim uygulaması değiştirilmedi.
+
+## LOG-007 — 2026-12-09
+**Konu:** Clasp OAuth yetkilendirme hatası.
+
+**Gerçekleşen:** Geliştirici `No credentials found.` hatasını bildirdi. Google hesabı bağlantısı ve kaynak kodu yedeklemesi henüz doğrulanmadı.
+
+**Çözüm planı:** `clasp.cmd login` ile yetkilendirme işlemini yeniden tamamlamak ve `clasp.cmd show-authorized-user` ile doğrulamak.
+
+**Durum:** Yetkilendirme kontrolü bekleniyor. Üretim uygulaması değiştirilmedi. Hassas kimlik bilgileri depoya kaydedilmedi.
