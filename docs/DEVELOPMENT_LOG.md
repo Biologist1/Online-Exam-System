@@ -328,3 +328,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Güvenlik kontrolü:** Push öncesinde yerel .clasp.json içindeki Script ID'nin bağımsız DEV projesinin kimliğiyle eşleşmesi kontrol edilecek. Proje kimliği depoya yazılmadı.
 
 **Durum:** Dosya listesi doğrulandı. Hedef kimlik kontrolü, push işlemi ve salt okunur bağlantı testi henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-033 — 2026-12-09
+**Konu:** İlk V2 kaynak dosyalarının DEV ortamına aktarılması.
+
+**Gerçekleşen:** Yerel .clasp.json dosyasındaki Script ID ile bağımsız DEV proje kimliğinin eşleştiği `True` çıktısıyla doğrulandı. `clasp.cmd push` işlemi saat 23:53:31'de başarıyla tamamlandı. Aktarılan dosyalar: appsscript.json, Config.js ve DevChecks.js.
+
+**Sonraki işlem:** DEV Apps Script editöründe `testDevConnection` fonksiyonunu çalıştırmak. Beklenen sonuç: DEV ortamı, Sonuclar sekmesi, 8 sütun ve 3 sentetik kayıt. İlk çalıştırmada gerekli Google servis izinleri verilecek.
+
+**Durum:** Hedef kimlik kontrolü ve kaynak aktarımı doğrulandı. Veri bağlantısı testi henüz çalıştırılmadı. Üretim sistemi değiştirilmedi. Bu işlem web uygulaması dağıtımı değildir.
