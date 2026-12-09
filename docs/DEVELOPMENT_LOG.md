@@ -246,3 +246,14 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Karar:** Gereksinim taslağında raporlama yan etkisinin giderilmesi, yetkilendirme, süre ve sonuç bütünlüğü kritik öncelik olarak belirlendi. İlk geliştirme aşamasında mevcut Apps Script ve Sheets altyapısının korunması önerildi. Kimlik doğrulama ve rapor politikası dahil açık kararlar mimari aşamaya bırakıldı.
 
 **Durum:** Gereksinim taslağı GitHub'a kaydedildi; kabul kriterleri henüz test edilmedi, yerel dal geçişi doğrulanmadı ve V2 kodlaması başlamadı. Üretim sistemi değiştirilmedi. Sonraki adım mimari tasarım ve ayrı test ortamının hazırlanması.
+
+## LOG-025 — 2026-12-09
+**Konu:** V2 sistem mimarisi ve teknik karar kaydı.
+
+**Gerçekleşen:** V1 kaynak dosyaları ve V2 gereksinim taslağı GitHub üzerinden yeniden incelendi. Global rapor çağrısı ve servis bağımlılıkları tespit edildi. ChatGPT desteğiyle mevcut yapı, modüler monolit ve bağımsız Node.js API seçenekleri karşılaştırıldı; `docs/ADR-001-modular-monolith.md` belgesi hazırlandı. Google'ın Apps Script uygulama önerileri, servis kotaları ve Drive dosya güncelleme belgeleri teknik referans olarak eklendi.
+
+**Karar önerisi:** İlk iterasyonda Apps Script ve Sheets altyapısı korunarak API, yetkilendirme, sınav, oturum, cevap, puanlama, raporlama, bildirim ve veri erişim sorumlulukları ayrılacak. Sınav uygulaması başına tek XLSX dosyası hedeflenecek. DEV ortamı üretimden ayrı tutulacak.
+
+**Doğrulama:** Mimari belge GitHub'a kaydedildi. Bu aşama tasarımdır; modüller, gerçek Drive entegrasyonu, performans ve güvenlik testleri henüz uygulanmadı. Kimlik sağlayıcı, saklama süresi ve diğer açık kararlar ayrıca ele alınacak.
+
+**Sonraki adım:** Veri modeli tasarımı ve ayrı test ortamı kurulumu; ardından AT-02 regresyon testi ile raporlama yan etkisinin giderilmesi.
