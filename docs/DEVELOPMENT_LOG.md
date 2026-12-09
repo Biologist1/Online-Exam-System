@@ -97,3 +97,14 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Sonraki işlem:** Ayrı V1_Backup klasöründe `clasp.cmd clone-script` ile kaynak dosyalarını indirmek ve `Get-ChildItem -Force` ile dosya listesini doğrulamak.
 
 **Güvenlik:** Üretim proje kimliği ve erişim bilgileri açık GitHub deposuna yazılmadı. Kaynak kodu aktarımı henüz doğrulanmadı. Üretim uygulaması değiştirilmedi.
+
+## LOG-010 — 2026-12-09
+**Konu:** V1 kaynak kodunun yerel ortamda yedeklenmesi.
+
+**Gerçekleşen:** Geliştiricinin PowerShell dosya listesi, Clasp ile kaynakların ayrı V1_Backup klasörüne indirildiğini gösterdi. 22:48 yerel saatli yedi dosya listelendi: Kod.js (24696 bayt), Student.html (23881 bayt), Dashboard.html (9049 bayt), rapor.js (3059 bayt), Mail.js (922 bayt), appsscript.json (207 bayt), .clasp.json (276 bayt). Toplam 62090 bayt (yaklaşık 60,6 KiB).
+
+**Karar:** V1 yedeği değiştirilmeden korunacak. Kaynak dosyalarının SHA-256 özetleri alınacak; inceleme için ayrı ZIP hazırlanacak. Açık depoya üretim kimlikleri, şifreler, gerçek sınav soruları ve öğrenci verileri aktarılmayacak.
+
+**Doğrulama:** Yerel dosya listesi geliştirici tarafından bildirildi. Dosya içerikleri, hash çıktıları ve yayımlanmış sürümle birebir eşleşme henüz doğrulanmadı.
+
+**Sonraki adım:** Kaynak dosyalarının güvenlik denetimi ve anonimleştirilmiş V1 temel sürümünün hazırlanması. Üretim uygulamasında değişiklik yapılmadı.
