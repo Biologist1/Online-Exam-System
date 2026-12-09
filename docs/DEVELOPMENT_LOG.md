@@ -21,3 +21,14 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Sonraki adım:** Kaynak dosyalarının güvenli yerel yedeğini almak, yapılandırma bilgilerini ayırmak ve V1 temel sürümünü hazırlamak.
 
 **Yapay zekâ katkısı:** Kaynak kodu incelemesi, mimari öneriler, dokümantasyon taslağı ve GitHub işlemleri için ChatGPT kullanıldı. Geliştiricinin gözden geçirmesi ve doğrulaması gereklidir.
+
+## LOG-002 — 2026-12-09
+**Konu:** Yerel geliştirme ortamının ön koşul kontrolü.
+
+**Gerçekleşen:** Geliştirici Windows PowerShell üzerinde `node -v` komutunu çalıştırdı. Komut `CommandNotFoundException` hatası verdi. Node.js çalıştırılabilir dosyası mevcut terminalin PATH ortamında bulunamadı.
+
+**Karar:** Apps Script kaynaklarının yerel kopyasını almadan önce Node.js LTS kurulumu veya mevcut kurulumun PATH düzeltmesi yapılacak. Kurulum için `winget install --id OpenJS.NodeJS.LTS -e` önerildi.
+
+**Doğrulama ölçütü:** Yeni PowerShell oturumunda `node -v` ve `npm -v` komutlarının sürüm numarası döndürmesi.
+
+**Durum:** Doğrulama bekleniyor. Üretim uygulamasında değişiklik yapılmadı.
