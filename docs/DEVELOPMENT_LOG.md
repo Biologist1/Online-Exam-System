@@ -52,3 +52,12 @@ Bu günlük gerçek işlem tarihlerini kullanır; önceki çalışmalar geriye d
 **Sonraki kontrol:** `npm.cmd -v` ile paket yöneticisinin çalıştığını doğrulamak. Ardından clasp kurulumu yapılacak.
 
 **Durum:** Node.js kontrolü başarılı; npm ve clasp henüz doğrulanmadı. Üretim uygulaması değiştirilmedi.
+
+## LOG-005 — 2026-12-09
+**Konu:** npm doğrulaması ve Clasp kurulum hazırlığı.
+
+**Gerçekleşen:** Geliştirici npm sürüm çıktısını `11.21.3` olarak bildirdi. Node.js ve npm çalıştırma kontrolleri başarılı.
+
+**Sonraki işlem:** `npm.cmd install -g @google/clasp` ile Clasp kurulumu ve `clasp.cmd --version` ile sürüm doğrulaması.
+
+**Durum:** Node.js ve npm hazır. Clasp kurulumu henüz doğrulanmadı. Üretim sınav sistemi değiştirilmedi.
