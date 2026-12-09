@@ -124,3 +124,14 @@ Bu günlükte gerçek işlem tarihlerini kullanıyorum; önceki çalışmalarım
 **Gerçekleşen:** Günlüğümün birinci tekil kişiyle yazılmasını istedim. ChatGPT önceki kayıtları bu anlatıma uyarladı; kendi yaptığım işlemler ile yapay zekâ tarafından gerçekleştirilen işlemlerin ayrımını korudu.
 
 **Karar:** Bundan sonraki kayıtlarımı ben diliyle hazırlayacağım. Yapay zekâ katkısını, doğrulanmamış testleri ve bekleyen işleri açıkça belirteceğim. Bu düzenleme uygulama kodunu değiştirmedi.
+
+## LOG-013 — 2026-12-09
+**Konu:** GitHub depomun görünürlüğünü özel erişime geçirme.
+
+**Gerçekleşen:** GitHub ayarlarından proje depomu Private olarak değiştirdim. ChatGPT, GitHub üzerinden görünürlük durumunun `private` olduğunu ve yazma yetkisinin sürdüğünü doğruladı.
+
+**Karar:** Kaynak kodlarımı sürüm kontrolüne almadan önce üretim kimliklerini, erişim anahtarlarını, gerçek sınav sorularını ve kişisel öğrenci verilerini ayıracağım. Depomun özel olması bu bilgileri saklama gereksinimini ortadan kaldırmıyor.
+
+**Sonraki adım:** Orijinal V1 yedeğimi değiştirmeden, hassas bilgilerden arındırılmış bir temel sürüm hazırlamak ve doğrulamak.
+
+**Durum:** Depo gizliliği doğrulandı. Kaynak aktarımı ve üretim uygulamasındaki güvenlik düzeltmeleri henüz yapılmadı.
