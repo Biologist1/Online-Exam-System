@@ -346,3 +346,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Doğrulama:** Ortam, e-tablo başlığı, sekme şeması ve üç sentetik sonuç kaydına erişim doğrulandı. Bu test salt okunur bağlantı kontrolüdür; rapor oluşturma, performans veya yetkilendirme testi değildir.
 
 **Sonraki işlem:** Raporlama işlemlerini bağımsız bir DEV Drive klasörüne sınırlandırmak; kontrollü rapor oluşturma ve aynı dosyanın güncellenmesi için entegrasyon testi hazırlamak. Üretim sistemi değiştirilmedi.
+
+## LOG-035 — 2026-12-09
+**Konu:** DEV rapor klasörünün oluşturulması.
+
+**Gerçekleşen:** Google Drive üzerinde Online Exam System V2 - DEV Reports adlı ayrı bir klasör oluşturuldu; klasör türü ve adı metadata üzerinden doğrulandı. Klasör kimliği depoya kaydedilmedi.
+
+**Karar:** REPORT_FOLDER_ID özelliği DEV Script Properties üzerinden tanımlanacak. İlk rapor deneyinde sadece sentetik veriler ve bu klasör kullanılacak. Aynı raporun tekrar istenmesi durumunda mevcut dosya kimliği korunması hedefleniyor.
+
+**Durum:** Klasör oluşturuldu; özellik ayarı, rapor modülü ve Excel oluşturma/güncelleme testleri henüz doğrulanmadı. Üretim verileri değiştirilmedi.
