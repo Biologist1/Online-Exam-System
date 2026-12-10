@@ -6,7 +6,21 @@ function testDevReport() {
   return runDevReport_(Utilities.getUuid());
 }
 
-function runDevReport_(requestId) {
+function getDevReportTarget_(reportKey) {
+  const key = reportKey === undefined ? 'DEV-TEST-001' : reportKey;
+  if (key !== 'DEV-TEST-001' &&
+      (typeof key !== 'string' || !/^DEV-CREATE-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(key))) {
+    throw new Error('Unexpected DEV report key.');
+  }
+  return {
+    reportKey: key,
+    name: key + '.xlsx',
+    propertyKey: key === 'DEV-TEST-001' ? 'DEV_REPORT_FILE_ID' : 'DEV_REPORT_FILE_ID_' + key
+  };
+}
+
+function runDevReport_(requestId, reportKey) {
+  const target = getDevReportTarget_(reportKey);
   const config = getDevConfig_();
   const properties = PropertiesService.getScriptProperties();
   const folderId = (properties.getProperty('REPORT_FOLDER_ID') || '').trim();
@@ -48,12 +62,12 @@ function runDevReport_(requestId) {
         folder.getName() !== 'Online Exam System V2 - DEV Reports') {
       throw new Error('Unexpected DEV report folder.');
     }
-    const name = 'DEV-TEST-001.xlsx';
+    const name = target.name;
     const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
     const matches = folder.getFilesByName(name);
     const existing = matches.hasNext() ? matches.next() : null;
     if (matches.hasNext()) throw new Error('Duplicate reports; manual reconciliation required.');
-    const savedId = properties.getProperty('DEV_REPORT_FILE_ID');
+    const savedId = properties.getProperty(target.propertyKey);
     if (savedId && (!existing || existing.getId() !== savedId)) {
       throw new Error('Stored file ID does not match folder; manual reconciliation required.');
     }
@@ -89,12 +103,13 @@ function runDevReport_(requestId) {
       fileId = folder.createFile(blob).getId();
       action = 'CREATED';
     }
-    properties.setProperty('DEV_REPORT_FILE_ID', fileId);
+    properties.setProperty(target.propertyKey, fileId);
     const after = folder.getFilesByName(name);
     let count = 0;
     while (after.hasNext()) { after.next(); count++; }
     if (count !== 1) throw new Error('Expected exactly one matching report.');
-    const result = { environment: 'DEV', action, fileId, matchingFiles: count, rows: check.rows };
+    const result = { environment: 'DEV', requestId, reportKey: target.reportKey,
+      action, fileId, matchingFiles: count, rows: check.rows };
     console.log(JSON.stringify(result));
     return result;
   } finally {
