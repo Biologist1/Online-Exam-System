@@ -713,3 +713,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** Test edilen yerel doğrulama davranışları başarılı. 77.2376 ms toplam yerel test süresidir; Sheets yazma veya ağ performansı değildir. Test edilen kaynak henüz uzak depoya commit edilmedi; uzak kaynakla eşleşme daha sonra doğrulanacak. Formül kontrolleri sınanan girdiler için geçerlidir; tüm dışa aktarma güvenliği, PK/UQ tekilliği, yazma, kilit rekabeti ve yetkilendirme henüz doğrulanmadı.
 
 **Sonraki adım:** Yalnız DataRepository.js değişikliğini commit etmek, develop ile rebase ederek göndermek, uzak kaynak doğrulaması ve ardından Users için kilitli INSERT uygulamasına geçmek.
+
+## LOG-074 — 2026-12-10
+**Konu:** Users doğrulama kaynak kodu aktarımı ve INSERT geliştirmesi.
+
+**Gerçekleşen:** Yerel b9c7e33 commit'i oluşturuldu; develop dalı a1f4e84 ile rebase edildi ve 4e73c55 commit'i uzak develop dalına aktarıldı. DataRepository.js uzak içeriği yeniden okundu; doğrulama fonksiyonu mevcut ve önceki inceleme/test sözleşmesiyle uyumlu. Yerel 20/20 test sonucu LOG-073'te kayıtlıdır.
+
+**Karar:** Users INSERT için tablo kapsamı ve kayıt doğrulaması, ScriptLock, mevcut PK/UQ kontrolü, tek satır yazımı, flush ve tip/değer geri okuması. Metin alanları düz metin biçiminde, active boolean olarak saklanacak. Başlangıç apostrofu ilk DEV iterasyonunda reddedilecek; veri dönüşümü olasılığı gerçek yazma testinde gözlenecek. Google Apps Script Range.setValues ve Lock.releaseLock resmi belgeleri incelendi (https://developers.google.com/apps-script/reference/spreadsheet/range, https://developers.google.com/apps-script/reference/lock/lock).
+
+**Durum:** INSERT kaynak kodu henüz uzak depoya eklenmedi. Geliştirici yerel iskelette PK ve UQ kontrolünü tamamlayacak; henüz yazma testi yok. Otomatik geri alma, eşzamanlı insert ve yetkilendirme ayrıca ele alınacak.
