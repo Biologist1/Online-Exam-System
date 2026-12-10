@@ -612,3 +612,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Karar:** Sonuclar sekmesi ve mevcut raporlama prototipi korunacak; 12 tabloluk V2 fiziksel şema ayrı DEV e-tablosunda kurulacak. Mevcut SPREADSHEET_ID değişmeyecek; yeni veri katmanı için ayrı V2_DATABASE_ID yapılandırması kullanılacak. Böylece prototipin tek sekme önkoşulu bozulmayacak. docs/V2_DATA_MODEL.md ve ADR-001 yeniden incelendi. İlk iterasyonda Questions sürüme bağlıdır; bağımsız soru bankası kapsam dışıdır.
 
 **Sonraki adım:** Boş özel DEV V2 veri tablosu oluşturmak, bağlantıyı ayrı yapılandırmak, 12 sekmenin başlıklarını veri modeline göre kurmak ve şema doğrulaması yapmak. Henüz fiziksel şema, veri erişim kodu veya uygulama düzeyi kısıtlar uygulanmadı.
+
+## LOG-063 — 2026-12-10
+**Konu:** V2 Core Database ve şema tanımı.
+
+**Gerçekleşen:** Yeni özel Google Sheets dosyası Online Exam System V2 - DEV Core Database olarak doğrulandı. Eski veri tabanından farklı kimlikli; tek Sayfa1 sekmesi, 1000x26 grid, tr_TR locale, Etc/GMT zaman dilimi. A1:L5 aralığı boş; bütün sekmenin boşluğu DEV bağlantı kontrolünde getLastRow/getLastColumn ile doğrulanacak. Kimlik Git dışında V2_DATABASE_ID Script Property olarak tutulacak.
+
+**Kod:** src/v2/Schema.js dosyasındaki 12 tablo ve 82 sütun doğrudan V2_DATA_MODEL.md tanımlarından türetildi. openDevCoreDatabase_ DEV ortamını, ayrı kimliği ve beklenen başlığı denetler. testDevCoreConnection ve verifyDevCoreSchema salt okunur kontrollerdir. Uzak kaynak yeniden okundu. Commitler: 2ef23e6f83693cf3094a73d15844caaa6f222d10 ve fc0d0e4a563e2b11b36d68df797d3acc0864154a.
+
+**Durum:** Fiziksel 12 tablo henüz kurulmadı; veri erişim ve bütünlük kuralları geliştirilmedi. Yeni e-tablosuna yazma yapılmadı. Eski SPREADSHEET_ID ve rapor prototipi korunuyor.
+
+**Sonraki adım:** V2_DATABASE_ID eklenmesi, Schema.js senkronizasyonu, testDevCoreConnection çıktısının doğrulanması; ardından güvenli ve yeniden çalıştırılabilir şema kurulum fonksiyonu.
