@@ -652,3 +652,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Kod:** src/v2/DataRepository.js salt okunur temel modülü eklendi (f89a07a852910321a8d59c5771417d6c513a8126); uzak kaynak yeniden okundu. getV2Table_ yalnız şemadaki tablo adlarını kabul eder ve başlık doğrular. readV2Rows_ başlığı hariç tutar, boş tabloda [] döndürür, veri formüllerini ve geçersiz/tekrarlanan birincil anahtarları reddeder, satırları alan adıyla nesneye dönüştürür. testDevRepositoryRead 12 tabloyu ve bilinmeyen tablo reddini kontrol eder; kayıt içeriği günlüğe yazılmaz.
 
 **Sınırlılıklar:** Henüz DEV ortamında çalıştırılmadı; boş olmayan tablo, PK hataları, formüller, performans, FK/UQ, yazma, yetkilendirme ve eşzamanlı veri tutarlılığı test edilmedi. İlk okuma tasarımı tablo taramasıdır; doğrudan istemciye açılmaz. Sonraki adım: DEV smoke test, geliştiricinin birincil anahtar arama fonksiyonunu yazması ve sentetik kayıtlarla doğrulaması.
+
+## LOG-067 — 2026-12-10
+**Konu:** DataRepository ilk DEV okuma testi.
+
+**Gerçekleşen:** İlk clasp push denemesinde çalışma dizini Git deposuydu; .clasp.json bulunamadı, proje kimliği kontrolü aktarımı engelledi. DEV dizinine geçildikten sonra 16:48:13–16:48:22 testDevRepositoryRead tamamlandı. REPOSITORY_READ_OK, tableCount=12, invalidTableRejected=true ve 12 tablonun her birinde rows=0 bildirildi.
+
+**Sonuç:** Boş şema okuma ve bilinmeyen tablo reddi gerçek DEV ortamında doğrulandı. Yaklaşık 9 saniye bütün şemayı tarayan smoke testin süresidir; tek kayıt sorgusunun gecikmesi değildir. Dolu tablo, anahtar arama, yazma, FK/UQ, yetkilendirme ve eşzamanlılık henüz doğrulanmadı.
+
+**Sonraki adım:** Birincil anahtarla kayıt arama fonksiyonunun geliştirici tarafından uygulanması; sentetik Users kaydı ile mevcut ve bulunmayan kimlik, tekillik ve güvenli yazma kontrolleri.
