@@ -467,3 +467,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Durum:** Hazırlık aşaması başarılı. Tetikleyicilerin teslimi, iki bağımsız yürütmenin çakışması, kilit ölçümleri, rapor tekilliği ve tetikleyicilerin temizlenmesi henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
 
 **Sonraki adım:** Yürütmeler ekranından aynı batchId değerine sahip iki devConcurrentTrigger günlüğünü almak; kilit zamanlarını karşılaştırmak ve Drive klasörünü bağımsız olarak doğrulamak.
+
+## LOG-048 — 2026-12-10
+**Konu:** Deney 004 — İki otomatik yürütmenin gözlenmesi.
+
+**Gözlem:** Geliştiricinin paylaştığı Yürütmeler tablosunda devConcurrentTrigger için 15:30:20 ve 15:30:22 başlangıçlı iki ayrı zaman odaklı yürütme Çalışıyor durumunda görüldü. Otomatik test düzeneğinin iki bağımsız yürütme başlattığı doğrulandı. Planlanan ortak başlangıç 15:32:07.567.
+
+**Durum:** Yürütmelerin eşzamanlı aktif olduğu gözlendi; aynı batchId, kritik bölgedeki kilit çakışması, rapor sonuçları ve tetikleyici temizliği henüz doğrulanmadı. Tamamlanmış iki yürütme günlüğü üzerinden ölçümler karşılaştırılacak. Üretim sistemi değiştirilmedi.
