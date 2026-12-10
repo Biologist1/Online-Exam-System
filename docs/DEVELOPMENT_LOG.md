@@ -483,3 +483,16 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Bağımsız doğrulama:** Drive sorgusunda DEV rapor klasöründe tek DEV-TEST-001.xlsx dosyası bulundu; önceki dosya kimliği korundu, boyut 5400 bayt ve son değiştirme zamanı 15:32:20.786 (yerel saat) olarak doğrulandı.
 
 **Durum:** İki otomatik yürütmenin tamamlanması ve dosya tekilliği doğrulandı. İki ayrı yürütmenin batchId/requestId, lockRequestedMs, lockAcquiredMs, lockReleaseStartedMs, waitMs ve UPDATED çıktıları henüz paylaşılmadığından kritik bölgedeki kilit çakışması kesinleştirilmedi. Tetikleyici temizliği de henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-050 — 2026-12-10
+**Konu:** Deney 004 — Eşzamanlı rapor güncellemelerinde kilit davranışının doğrulanması.
+
+**Kanıt:** Aynı batchId=335063df-2c15-4656-9cde-3b62153c296b ve startMs=1796905927567 değerlerine sahip iki farklı istek tamamlandı. A (3c6fc601-5bde-4f6e-a4c1-5fa8014bcde4): lockRequestedMs=1796905927640, lockAcquiredMs=1796905927702, lockReleaseStartedMs=1796905937154, waitMs=62. B (d6db2fe3-ce70-426b-aa72-22cad2092e21): lockRequestedMs=1796905927737, lockAcquiredMs=1796905937221, lockReleaseStartedMs=1796905942507, waitMs=9484. Her iki yürütme UPDATED, matchingFiles=1, rows=3 ve aynı rapor kimliği döndürdü. LOG-049 bağımsız Drive klasör sorgusu tek XLSX dosyası olduğunu doğruladı.
+
+**Analiz:** Kilit talepleri arasındaki fark 97 ms. B, A kilidi aldıktan 35 ms sonra kilit istedi. A kritik bölge süresi (kilit alımından bırakma başlangıcına) 9452 ms, B için 5286 ms. B kilidi A'nın bırakma başlangıcından 67 ms sonra aldı. Ölçülen kritik bölgeler çakışmadı. İkinci talebin bekleme süresi 10000 ms kilit zaman aşımı sınırının yalnızca 516 ms altında kaldı.
+
+**Sonuç:** İki eşzamanlı mevcut rapor güncellemesi senaryosunda ortak deney kimliği, gerçek kilit rekabeti, iki başarılı güncelleme, aynı dosya kimliği ve bağımsız dosya tekilliği ölçütleri sağlandı. Tetikleyici temizliği henüz doğrulanmadı.
+
+**Sınırlılıklar:** Tek deney, üç sentetik kayıt, aynı script ve mevcut tek rapor; eşzamanlı ilk dosya oluşturma, farklı kullanıcılar, yüksek yük, zaman aşımı ve kesinti sonrası uzlaştırma test edilmedi. Bulut günlüklerinin gösterim zamanları yerine kodun sayısal zaman damgaları kullanıldı. 10 saniyelik kilit bekleme sınırına yakınlık nedeniyle zaman aşımı davranışı ayrı test edilmelidir; genel eşzamanlılık güvenliği veya ölçeklenebilirlik garantisi verilmez. Üretim sistemi değiştirilmedi.
+
+**Sonraki adım:** cleanupDevConcurrencyTest fonksiyonunu bir kez çalıştırıp kalan test tetikleyicilerinin sayısını kontrol etmek; ardından kilit zaman aşımı/hata toleransı testini planlamak.
