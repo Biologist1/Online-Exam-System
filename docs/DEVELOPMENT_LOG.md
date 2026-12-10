@@ -677,3 +677,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Deney:** testDevRepositoryLookup sadece DEV ve boş Users tablosunda iki geçici sentetik kayıt oluşturur; mevcut kimlik, bulunmayan kimlik, geçersiz kimlikler, bilinmeyen tablo, okumanın veri değerlerini koruması ve yinelenen PK reddi olmak üzere altı kontrol yürütür. Script kilidi altında kendi iki test satırının içeriğini temizler; başlığı silmez. Zaman alanı metin biçiminde ayarlanır ve biçimlendirme temizlik sonrasında kalabilir. Üretim verisi kullanılmaz. Test sırasında doğrudan Sheet düzenlemesi yapılmamalıdır.
 
 **Durum:** Gerçek yürütme henüz yapılmadı. Test düzeneği doğrudan Sheets yazımı kullanır; güvenli repository insert/update, FK/UQ, yetkilendirme ve kesinti sonrası temizlik henüz doğrulanmadı. Sonraki adım: iki kaynak dosyasını DEV'e aktarmak ve testDevRepositoryLookup sonucunu incelemek.
+
+## LOG-070 — 2026-12-10
+**Konu:** DataRepository birincil anahtar arama testinin tamamlanması.
+
+**Gerçekleşen:** DEV aktarımında cd ve if komutlarının aynı satırda ayırıcı olmadan birleşmesi nedeniyle ilk deneme başarısız oldu; çalışma dizini düzeltilerek test yürütüldü. testDevRepositoryLookup 22:26:40–22:26:45 arasında tamamlandı. 22:26:44 çıktısı REPOSITORY_LOOKUP_OK, passed=6; existing_key, missing_key, invalid_key, unknown_table, read_preserves_data, duplicate_key; fixtureCleanup=true.
+
+**Sonuç:** Altı senaryonun tamamı gerçek DEV ortamında sentetik Users kayıtları ile başarılı. Test kendi geçici kayıtlarının içeriğini temizlediğini bildirdi. PK okuma kontrolü doğrulandı; yazma yolu henüz uygulanmadı. Bu tek tablo üzerindeki kontrollü testtir, genel veri bütünlüğü veya performans garantisi değildir.
+
+**Sonraki adım:** Kilit altında güvenli kayıt ekleme; şema alanları, PK tekilliği, hücre formülü riski ve veri tipi kontrolleri. İlk kapsam Users tablosu; diğer tablolar için FK, UQ ve iş kuralları ayrı doğrulanacak.
