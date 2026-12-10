@@ -767,3 +767,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınır:** Sonuç yürütme günlüğüne dayanmaktadır; bağımsız tablo kontrolü henüz yapılmadı. Gerçek eşzamanlı INSERT, kesinti sonrası uzlaştırma ve kimlik doğrulama açık kalmaktadır. Üretime geçilmedi.
 
 **Sonraki adım:** MVP kapsamında Exams ve ExamVersions kayıtlarının doğrulama sözleşmesi, owner_id yabancı anahtarı ve öğretmen rolü kontrolü; ardından taslak sınav oluşturma akışı.
+
+## LOG-080 — 2026-12-10
+**Konu:** Users entegrasyon testi sonrasında bağımsız veri kontrolü.
+
+**Gerçekleşen:** DEV Core Database metadata okumasında Users sekmesi, sheetId=0, 1000 satır/26 fiziksel sütun, 1 sabit başlık satırı doğrulandı. Ayrı Sheets bağlantısıyla Users!A1:G3 ham değerleri okundu; yalnız yedi şema başlığı döndü, testin kullandığı 2 ve 3. satırlar boş. LOG-079 fixtureCleanup sonucu bağımsız olarak desteklendi. Tüm tablo taraması yapılmadı; test alanı doğrulandı. Veri değiştirilmedi.
+
+**Karar:** Ara rapor öncesi MVP önceliği kapsamında sonraki iş taslak sınav oluşturma. Exams ve ExamVersions ayrı tutulacak; owner_id varlığı ve aktif TEACHER rolü kontrol edilecek. Sunucu tarafında güvenilir kullanıcı kimliği doğrulanana kadar bu kontroller gerçek yetkilendirme sayılmayacak. Eşzamanlılık ve kesinti sonrası uzlaştırma sistem entegrasyonu aşamasına bırakıldı.
