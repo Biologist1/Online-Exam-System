@@ -415,3 +415,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınırlılık:** Yürütme günlüğünde başlangıç 13:41:51, ilk bilgi 13:41:50 olduğundan güvenilir süre ölçümü yapılamadı. Deney yalnızca üç sentetik kayıt ve tek raporla, sıralı isteklerde yürütüldü. Eşzamanlılık, hata toleransı ve farklı sınav oturumları henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
 
 **Sonraki adım:** Advanced Drive v3 etkinleştirilmesinden sonra DEV manifestini yerel ortama çekmek ve dağıtım bağımlılığını depoda sürümlemek; ardından rapor prototipinin hata ve eşzamanlılık testlerini tasarlamak.
+
+## LOG-042 — 2026-12-10
+**Konu:** DEV manifest senkronizasyonu ve saat dilimi standardizasyonu.
+
+**Gerçekleşen:** `clasp.cmd pull` terminal çıktısına göre appsscript.json, Config.js, DevChecks.js ve ReportService.js dosyaları yerel DEV klasörüne çekildi. Manifestte Advanced Drive Service v3 (userSymbol=Drive, serviceId=drive), V8 ve STACKDRIVER ayarları görüldü. Saat dilimi America/New_York olarak tespit edildi; DEV e-tablo saat dilimi Europe/Istanbul olarak daha önce doğrulanmıştı.
+
+**Karar:** Yerel saatle yürütülen sınavlarda tarih/saat işlemlerinin tutarlılığı için manifestin hedef saat dilimi Europe/Istanbul olarak belirlendi. `src/v2/appsscript.json` dosyası develop dalına eklendi ve uzak içerik okunarak doğrulandı. Diğer manifest ayarları korundu. Bu değişiklik tek başına sınav süre yönetiminin doğruluğunu garanti etmez; mutlak zaman temelli süre denetimleri ayrıca test edilecektir.
+
+**Durum:** Manifest sürüm kontrolüne alındı. Düzeltilmiş manifestin DEV projesine aktarımı ve gerçek ortamda saat dilimi doğrulaması henüz yapılmadı. Üretim sistemi değiştirilmedi.
