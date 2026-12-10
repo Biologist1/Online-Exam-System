@@ -704,3 +704,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Test:** tests/unit/user-validation.test.cjs eklendi (50265c40f6f30e51c97e3c81454ea77294dd86e9); uzak kaynak yeniden okundu. Node test runner ve VM ile gerçek Schema.js ve yerel DataRepository.js yüklenir, Google servisleri çağrılmaz. 20 test: geçerli öğretmen ve pasif öğrenci, rol/boolean, metin, anahtar biçimleri, e-posta, UTC tarih, formül başlangıçları ve kontrol karakterleri, eksik/fazla alan, geçersiz kayıt tipleri. Sonuçlar henüz ölçülmedi.
 
 **Sonraki adım:** Yerel düzenlemeyi koruyarak git pull --ff-only origin develop, node --check ve node --test tests/unit/user-validation.test.cjs yürütmek. Testler geçmeden commit/push veya DEV aktarımı yapılmayacak. INSERT ve tekillik kontrolü henüz uygulanmadı.
+
+## LOG-073 — 2026-12-10
+**Konu:** Users kayıt doğrulaması yerel birim testleri.
+
+**Gerçekleşen:** Yerel develop dalı test dosyası ve LOG-072 ile senkronize edildi. node --check src/v2/DataRepository.js hata vermedi. Node.js test runner ile node --test tests/unit/user-validation.test.cjs yürütüldü: tests=20, pass=20, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=77.2376. Geçerli öğretmen ve pasif öğrenci, rol, boolean, boş metin, PK ve identity_subject biçimi, e-posta, geçersiz ve kanonik olmayan tarih, beş formül/kontrol karakteri senaryosu, eksik/fazla alan ve geçersiz nesne tipleri başarılı.
+
+**Sonuç:** Test edilen yerel doğrulama davranışları başarılı. 77.2376 ms toplam yerel test süresidir; Sheets yazma veya ağ performansı değildir. Test edilen kaynak henüz uzak depoya commit edilmedi; uzak kaynakla eşleşme daha sonra doğrulanacak. Formül kontrolleri sınanan girdiler için geçerlidir; tüm dışa aktarma güvenliği, PK/UQ tekilliği, yazma, kilit rekabeti ve yetkilendirme henüz doğrulanmadı.
+
+**Sonraki adım:** Yalnız DataRepository.js değişikliğini commit etmek, develop ile rebase ederek göndermek, uzak kaynak doğrulaması ve ardından Users için kilitli INSERT uygulamasına geçmek.
