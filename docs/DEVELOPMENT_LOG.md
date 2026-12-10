@@ -458,3 +458,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Düzeltme:** ConcurrencyChecks.js dosyasına iki tek seferlik zaman tetikleyicisini oluşturan scheduleDevConcurrencyTest, ortak başlangıcı kullanan devConcurrentTrigger ve yalnız bu test tetikleyicilerini temizleyen cleanupDevConcurrencyTest fonksiyonları eklendi. Tetikleyicilerin en erken çalışma zamanı yaklaşık 60 saniye sonrası, ortak başlangıç 180 saniye sonrası olarak seçildi. Geç kalan tetikleyici için zaman penceresi denetlenir. Her tetikleyici kendi kaydını finally bloğunda temizlemeye çalışır. Google zaman tetikleyicilerinin kesin teslim zamanı garanti edilmediğinden gerçek çakışma yine ölçümle kanıtlanacaktır. Referans: https://developers.google.com/apps-script/reference/script/clock-trigger-builder ve https://developers.google.com/apps-script/guides/triggers/installable .
 
 **Durum:** Kaynak değişikliği d3348c3bdc402dc9e19ac20d2d88042ba7b0b9f5 commit'inde ve uzak dosya üzerinden doğrulandı. DEV aktarımı, yetkilendirme, tetikleyici yürütmeleri ve kilit ölçümleri henüz yapılmadı. Web uygulaması dağıtımı veya üretim değişikliği yapılmadı.
+
+## LOG-047 — 2026-12-10
+**Konu:** Deney 004 — Otomatik eşzamanlılık testinin başlatılması.
+
+**Gerçekleşen:** scheduleDevConcurrencyTest yürütmesi 15:29:07–15:29:10 arasında tamamlandı. batchId=335063df-2c15-4656-9cde-3b62153c296b, triggerCount=2 ve startLocal=2026-12-10 15:32:07.567 çıktıları alındı. İki tek seferlik tetikleyicinin oluşturulduğu fonksiyon çıktısıyla doğrulandı.
+
+**Durum:** Hazırlık aşaması başarılı. Tetikleyicilerin teslimi, iki bağımsız yürütmenin çakışması, kilit ölçümleri, rapor tekilliği ve tetikleyicilerin temizlenmesi henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
+
+**Sonraki adım:** Yürütmeler ekranından aynı batchId değerine sahip iki devConcurrentTrigger günlüğünü almak; kilit zamanlarını karşılaştırmak ve Drive klasörünü bağımsız olarak doğrulamak.
