@@ -792,3 +792,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınır:** ExamService.js süre kontrolü henüz yerel değişikliktir. 108.1737 ms toplam Node test süresi, gerçek servis gecikmesi değildir. Sınav oluşturma, öğretmen FK/rol kontrolü ve gerçek kimlik doğrulaması henüz uygulanmadı.
 
 **Sonraki adım:** ExamService.js commit/push ve aktif öğretmen önkoşulu testleri.
+
+## LOG-083 — 2026-12-10
+**Konu:** Sınav girdi doğrulama kaynak aktarımı ve öğretmen önkoşulu test hazırlığı.
+
+**Gerçekleşen:** 82f5881 yerel commit rebase sonrası fc9b43e olarak uzak develop dalına gönderildi; git status --short boş. ExamService.js uzak içeriği yeniden okundu (blob 2f68de284fe7b27c535807c1b560d5dd7cfb9dee), süre kuralı mevcut. tests/unit/exam-owner.test.cjs (23d8f02) ile 8 yeni test tanımlandı: aktif öğretmen, eksik kayıt, pasif öğretmen, öğrenci, boolean olmayan active, bilinmeyen rol, geçersiz kimlik ve repository hatasının iletilmesi.
+
+**Durum:** requireV2ActiveTeacher_ henüz uygulanmadı. Öğretmen önkoşulu veri bütünlüğü kontrolüdür; güvenilir kimlik doğrulaması veya AT-03 tamamlanmış değildir. Yeni testler henüz çalıştırılmadı. Sonraki adım: sunucu içi owner kontrolü ve 56 birim testinin çalıştırılması.
