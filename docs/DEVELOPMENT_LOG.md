@@ -433,3 +433,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Kabul ölçütleri:** Hazırlık fonksiyonunda script ve e-tablo saat dilimleri Europe/Istanbul olmalı. İki ayrı istek ortak başlangıç değerini kullanmalı; ikinci kilit talebi birinci kilidin bırakılmaya başlanmasından önce gerçekleşmeli ve ikinci kilit alımı birinci bırakma başlangıcından sonra olmalı. Her iki çağrı UPDATED, matchingFiles=1 ve aynı dosya kimliği ile tamamlanmalı; bağımsız Drive sorgusu tek dosya göstermeli. Gerçek çakışma oluşmazsa deney sonuçsuz kabul edilip tekrarlanacak.
 
 **Sınırlılık:** Deney önceden var olan tek raporun iki eşzamanlı güncellemesini kapsar; boş klasörde eşzamanlı ilk oluşturma, farklı kullanıcılar, yük ve kesinti senaryoları ayrıca test edilmelidir. Kod henüz DEV'e aktarılmadı veya çalıştırılmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-044 — 2026-12-10
+**Konu:** Deney 004 test düzeneğinin DEV ortamına aktarılması.
+
+**Gerçekleşen:** Geliştiricinin terminal çıktısında `clasp.cmd push` işleminin 13:55:48'de tamamlandığı görüldü. Aktarılan dosyalar appsscript.json, ConcurrencyChecks.js, Config.js, DevChecks.js ve ReportService.js.
+
+**Deney protokolü:** DEV Apps Script editörü iki ayrı tarayıcı sekmesinde açılacak. `prepareDevConcurrencyTest` bir kez çalıştırılarak iki saat dilimi denetlenecek ve 90 saniye sonrasına ortak başlangıç belirlenecek. Süre dolmadan iki bağımsız `testDevConcurrentReport` yürütmesi başlatılacak. İstek kimlikleri, kilit talep ve alım zamanları, kilit bırakma başlangıçları, bekleme süreleri, rapor kimliği ve dosya sayısı karşılaştırılacak. Başarı için gerçek kilit çakışması gözlenmeli ve iki yürütme aynı dosyayı güncellemelidir.
+
+**Durum:** Kaynak aktarımı doğrulandı; deney, çalışma zamanı saat dilimleri ve gerçek kilit davranışı henüz doğrulanmadı. Editör iki bağımsız yürütmeye izin vermezse alternatif DEV test düzeneği değerlendirilecektir. Üretim sistemi değiştirilmedi.
