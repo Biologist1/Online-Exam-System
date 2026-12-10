@@ -56,4 +56,4 @@ Bu karar önerisi düşük yeniden geliştirme maliyetini önceler. 30 eşzamanl
 - Google Apps Script Quotas: https://developers.google.com/apps-script/guides/services/quotas
 - Google Drive API files.update: https://developers.google.com/workspace/drive/api/reference/rest/v3/files/update
 
-Yapay zekâ katkısı: ChatGPT, V1 kod incelemesi ve gereksinimlerden hareketle bu mimari karar taslağını hazırladı. Uygulama ve test henüz gerçekleştirilmedi.
+**Taslak durumu:** Mimari karar belgesinin hazırlanma tarihinde uygulama ve test henüz gerçekleştirilmemişti.
