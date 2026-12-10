@@ -9,7 +9,7 @@ function validateV2DraftInput_(title, durationSec) {
   }
 
   // Duration validation: replace the placeholder with the agreed rule.
-  throw new Error('DURATION_CHECK_NOT_IMPLEMENTED');
+  if (!Number.isInteger(durationSec) || durationSec < 60 || durationSec > 10800) { throw new Error('INVALID_DURATION_SEC'); }
 
   return {title: normalizedTitle, duration_sec: durationSec};
 }
