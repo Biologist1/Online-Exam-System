@@ -749,3 +749,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Dal ayrımı:** main dalındaki günlük LOG-026, develop dalındaki günlük bu kayıt öncesinde LOG-076 ile sonlanmaktadır. Aktif geliştirme ve test kayıtları develop dalında tutulur; main dalına birleştirme yapılmadı.
 
 **Sonraki adım:** Gerçek DEV Users INSERT entegrasyon testi. Üretim yazımı, gerçek eşzamanlı INSERT ve kesinti sonrası uzlaştırma doğrulanmadı.
+
+## LOG-078 — 2026-12-10
+**Konu:** Gerçek DEV Users INSERT entegrasyon testi hazırlığı.
+
+**Gerçekleşen:** src/v2/InsertChecks.js eklendi (905a74708f7adf6a31595a9802fc9c1c3afb59dd), uzak içerik yeniden okundu. testDevUsersInsert işlevi boş Users tablosu şartıyla gerçek INSERT yolunu kullanır. İki sentetik kayıt; başında sıfır bulunan kimlik metinleri, UTC ISO tarih, boolean true/false, PK/UQ, rol, formül ve tablo reddi, reddedilen talepler sonrası kayıtların değişmemesi olmak üzere 9 kontrol. Temizlik ayrı kilit altında yalnız tam eşleşen sentetik kayıtları temizler, bilinmeyen/uyuşmayan kayıt varsa durur.
+
+**Sınır:** Test başka DEV yazıcıları olmadan elle yürütülmelidir; eşzamanlı INSERT testi değildir. Beklenmeyen dönüşüm veya hata halinde test kaydı kalabilir, otomatik silme yapılmaz. Test henüz Apps Script ortamına aktarılmadı veya çalıştırılmadı. Üretim değişmedi.
