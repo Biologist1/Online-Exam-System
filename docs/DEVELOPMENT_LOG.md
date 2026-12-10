@@ -395,3 +395,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** Aynı dosyaya değişen içeriğin yazılması ve dosya tekilliği doğrulandı. Planlanan puan ve ortalama kabul kriterleri henüz sağlanmadı (2/4 kriter). Puanlama doğrulaması bu raporlama prototipinin sorumluluğunda değildir; ayrı puanlama modülünde ele alınacaktır.
 
 **Sonraki adım:** Sentetik H4 hücresini 65 olarak düzeltmek, testDevReport fonksiyonunu tekrar çalıştırmak ve dosya kimliği, tekillik, puan ve ortalamayı doğrulamak. Üretim sistemi değiştirilmedi.
+
+## LOG-040 — 2026-12-10
+**Konu:** Deney 003 — Tekrar yürütme ve sentetik veri düzeltmesi.
+
+**Gerçekleşen:** testDevReport 13:35:39–13:35:43 arasında tamamlandı. UPDATED, matchingFiles=1, rows=3 ve önceki dosya kimliği doğrulandı. Drive metadata kontrolünde dosya boyutu 5400 bayt, son değiştirme zamanı 13:35:41.798 (yerel saat) ve klasörde tek dosya bulunduğu görüldü. Excel içeriğinde TEST-003 puanı hâlâ 60 idi; kaynak Sonuclar!E4:H4 aralığı da [13,4,3,60] döndürdü.
+
+**Düzeltme:** Bağımsız DEV veri deposunda Sonuclar!H4 hücresinin mevcut sayısal değeri ve TEST-003 satırı kontrol edildi. Sheets API ile yalnızca H4 değeri 60'tan 65'e değiştirildi. Tekrar okumada [13,4,3,65] doğrulandı. Rapor dosyasına doğrudan müdahale edilmedi. Görsel biçim kontrolü yapılmadı; hücre değeri dışında biçimlendirme değişikliği talep edilmedi.
+
+**Durum:** Dosya tekilliği tekrar doğrulandı. Düzeltilmiş puanın Excel'e yansıması için testDevReport yeniden çalıştırılmalı. Kaynak ortalaması 76,67; rapor ortalaması son okumada 75. Üretim sistemi değiştirilmedi.
