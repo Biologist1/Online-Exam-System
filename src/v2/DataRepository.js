@@ -136,3 +136,73 @@ function validateV2UserRecord_(record) {
 
   return true;
 }
+function insertV2Record_(tableName, record) {
+  if (tableName !== 'Users') {
+    throw new Error('UNSUPPORTED_INSERT_TABLE');
+  }
+
+  validateV2UserRecord_(record);
+
+  const lock = LockService.getScriptLock();
+
+  if (!lock.tryLock(10000)) {
+    throw new Error('INSERT_LOCK_TIMEOUT');
+  }
+
+  try {
+    const {sheet, fields} = getV2Table_(tableName);
+    const rows = readV2Rows_(tableName);
+
+    // Primary key kontrolü
+    if (rows.some(row => row.user_id === record.user_id)) {
+      throw new Error('DUPLICATE_PRIMARY_KEY');
+    }
+
+    // Unique constraint kontrolü
+    if (rows.some(row =>
+      row.identity_subject === record.identity_subject)) {
+      throw new Error('DUPLICATE_IDENTITY_SUBJECT');
+    }
+
+    // Metin dönüşümü riskine karşı ek kontrol
+    if (fields.some(field =>
+      typeof record[field] === 'string' &&
+      record[field].startsWith("'"))) {
+      throw new Error('UNSAFE_TEXT_PREFIX');
+    }
+
+    // Kaydı hazırla
+    const values = fields.map(field => record[field]);
+    const rowNumber = sheet.getLastRow() + 1;
+
+    const range = sheet.getRange(
+      rowNumber, 1, 1, fields.length
+    );
+
+    // Hücre biçimlerini ayarla
+    range.setNumberFormats([
+      fields.map(field =>
+        field === 'active' ? 'General' : '@')
+    ]);
+
+    // Kaydı yaz
+    range.setValues([values]);
+
+    SpreadsheetApp.flush();
+
+    // Yazılan kaydı doğrula
+    const saved = range.getValues()[0];
+
+    if (
+      range.getFormulas()[0].some(Boolean) ||
+      !values.every((value, i) => value === saved[i])
+    ) {
+      throw new Error('INSERT_VERIFICATION_FAILED');
+    }
+
+    return { ...record };
+
+  } finally {
+    lock.releaseLock();
+  }
+}
