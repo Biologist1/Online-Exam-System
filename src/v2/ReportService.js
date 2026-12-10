@@ -3,6 +3,10 @@
  * Exports the single synthetic results sheet; repeated requests update one file.
  */
 function testDevReport() {
+  return runDevReport_(Utilities.getUuid());
+}
+
+function runDevReport_(requestId) {
   const config = getDevConfig_();
   const properties = PropertiesService.getScriptProperties();
   const folderId = (properties.getProperty('REPORT_FOLDER_ID') || '').trim();
@@ -14,7 +18,9 @@ function testDevReport() {
   }
 
   const lock = LockService.getScriptLock();
+  const lockRequestedMs = Date.now();
   lock.waitLock(10000);
+  const lockAcquiredMs = Date.now();
   try {
     const check = testDevConnection();
     const ss = SpreadsheetApp.openById(config.spreadsheetId);
@@ -87,6 +93,9 @@ function testDevReport() {
     console.log(JSON.stringify(result));
     return result;
   } finally {
+    const lockReleaseStartedMs = Date.now();
     lock.releaseLock();
+    console.log(JSON.stringify({ requestId, lockRequestedMs, lockAcquiredMs,
+      lockReleaseStartedMs, waitMs: lockAcquiredMs - lockRequestedMs }));
   }
 }
