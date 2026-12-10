@@ -668,3 +668,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** JavaScript fonksiyonunun önce PowerShell'e yapıştırılması sözdizimi hatası oluşturdu. Ardından geliştirici, sağlanan fonksiyonu Not Defteri üzerinden src/v2/DataRepository.js dosyasına ekledi. Paylaşılan git diff çıktısında findV2Record_(tableName,id) fonksiyonunun boş, string olmayan ve başında/sonunda boşluk bulunan kimlikleri reddettiği; readV2Rows_ üzerinden tabloyu okuduğu; şemanın ilk alanını birincil anahtar olarak kullandığı; strict eşitlik ile find araması yaptığı ve eşleşme yoksa null döndürdüğü görüldü. Dosya sonunda satır sonu eksikliği işlevsel hata değildir.
 
 **Durum:** Statik inceleme olumlu. Fonksiyon yerel çalışma kopyasındadır; bu kayıt sırasında kaynak değişikliği henüz commit/push edilmemiş ve çalışma zamanı test edilmemiştir. Sonraki adım: yerel sözdizimi kontrolü, uzak develop ile fast-forward senkronizasyonu, kaynak commit/push ve sentetik kayıtlarla pozitif/negatif testler.
+
+## LOG-069 — 2026-12-10
+**Konu:** Birincil anahtar arama kodunun uzak depoya aktarılması ve test hazırlığı.
+
+**Gerçekleşen:** Yerel develop dalı git pull --rebase origin develop ile çakışmasız senkronize edildi; git push origin develop 38e1911..052dcd0 aralığını aktardı. DataRepository.js uzak kaynağında findV2Record_ fonksiyonu yeniden okundu ve LOG-068 incelemesiyle eşleşti. RepositoryChecks.js eklendi (a3a307977780b8e70fe49f1401c71f9651f143ce), uzak kaynak yeniden okundu.
+
+**Deney:** testDevRepositoryLookup sadece DEV ve boş Users tablosunda iki geçici sentetik kayıt oluşturur; mevcut kimlik, bulunmayan kimlik, geçersiz kimlikler, bilinmeyen tablo, okumanın veri değerlerini koruması ve yinelenen PK reddi olmak üzere altı kontrol yürütür. Script kilidi altında kendi iki test satırının içeriğini temizler; başlığı silmez. Zaman alanı metin biçiminde ayarlanır ve biçimlendirme temizlik sonrasında kalabilir. Üretim verisi kullanılmaz. Test sırasında doğrudan Sheet düzenlemesi yapılmamalıdır.
+
+**Durum:** Gerçek yürütme henüz yapılmadı. Test düzeneği doğrudan Sheets yazımı kullanır; güvenli repository insert/update, FK/UQ, yetkilendirme ve kesinti sonrası temizlik henüz doğrulanmadı. Sonraki adım: iki kaynak dosyasını DEV'e aktarmak ve testDevRepositoryLookup sonucunu incelemek.
