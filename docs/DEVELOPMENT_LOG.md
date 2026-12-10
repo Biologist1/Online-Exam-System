@@ -574,3 +574,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Kabul ölçütleri:** Başlangıçta yeni rapor anahtarına ait 0 dosya; aynı batchId ve reportKey ile iki farklı requestId; ölçülen kilit rekabeti; tam bir CREATED ve bir UPDATED sonucu; iki sonuçta aynı yeni fileId ve matchingFiles=1; bağımsız Drive sorgusunda yeni anahtara ait tek XLSX. Mevcut DEV-TEST-001.xlsx korunmalı. Eski dosya dahil klasörde iki dosya bulunması beklenir. Deney öncesi mevcut dosya metadata kontrolü: 5400 bayt; MD5 2c27a689f68c9c0df8143430081e428c; değiştirme zamanı 2026-12-10T12:56:39.490Z (UTC).
 
 **Sınırlılıklar:** Kaynak değişikliği henüz DEV ortamında yürütülmedi. 10000 ms kilit sınırı korunduğundan ikinci talep zaman aşımına uğrayabilir; bu durumda iki başarılı işlem kriteri karşılanmaz. Tetikleyici teslim zamanları kesin değildir. Yeni anahtar yalnız sentetik DEV raporları içindir; gerçek sınav oturumu veri modeli veya genel üretim servisi değildir. Mevcut dosya silinmedi; üretim sistemi değiştirilmedi.
+
+## LOG-059 — 2026-12-10
+**Konu:** Deney 006 — DEV kaynak senkronizasyonu.
+
+**Gerçekleşen:** Yerel develop dalında git pull --ff-only origin develop komutu Already up to date çıktısı verdi. ReportService.js ve ConcurrencyChecks.js DEV dizinine kopyalandı. Script kimliği kontrolü ardından clasp push komutu Script is already up to date çıktısı verdi.
+
+**Durum:** Komut çıktıları kaynak senkronizasyonunda bekleyen değişiklik olmadığını gösteriyor. DEV editöründeki yeni fonksiyonun görünürlüğü ve gerçek yürütme henüz doğrulanmadı.
+
+**Sonraki adım:** ConcurrencyChecks.gs içindeki scheduleDevFirstCreateTest fonksiyonunu bir kez çalıştırmak; batchId, reportKey, initialMatchingFiles, triggerCount ve startLocal değerlerini kaydetmek. Deney 007 ve 008 entegrasyon aşamasına ertelendi; Deney 006 sonrasında veri erişim katmanına geçilecek.
