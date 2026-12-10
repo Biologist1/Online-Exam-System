@@ -686,3 +686,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** Altı senaryonun tamamı gerçek DEV ortamında sentetik Users kayıtları ile başarılı. Test kendi geçici kayıtlarının içeriğini temizlediğini bildirdi. PK okuma kontrolü doğrulandı; yazma yolu henüz uygulanmadı. Bu tek tablo üzerindeki kontrollü testtir, genel veri bütünlüğü veya performans garantisi değildir.
 
 **Sonraki adım:** Kilit altında güvenli kayıt ekleme; şema alanları, PK tekilliği, hücre formülü riski ve veri tipi kontrolleri. İlk kapsam Users tablosu; diğer tablolar için FK, UQ ve iş kuralları ayrı doğrulanacak.
+
+## LOG-071 — 2026-12-10
+**Konu:** DataRepository güvenli INSERT sözleşmesi.
+
+**Karar:** İlk yazma yolu yalnız Users tablosuyla sınırlandırılacak. insertV2Record_(tableName, record) iç sunucu fonksiyonu olacak; diğer tabloların yazılması FK/UQ ve iş kuralları tanımlanmadan açılmayacak. Şemadaki yedi alanın eksiksiz ve fazlasız olması, PK user_id ve UQ identity_subject, TEACHER/STUDENT rolü, boolean active, geçerli UTC ISO 8601 created_at, temel e-posta biçimi ve metin girdilerinin formül riskine karşı doğrulanması hedeflenir. Kimlik ve zaman değerleri nihai servis tarafından sunucuda üretilir; bu ilk DEV sözleşmesinde sentetik sabitler kullanılır. Tekillik kontrolü ve yazma aynı ScriptLock kapsamındadır; flush ve değer geri okuması kilit bırakılmadan yapılır. Kullanıcı metni düz metin olarak saklanacak; muhafazakar formül başlangıcı reddi ilk DEV kapsamı için seçildi. Silme veya otomatik geri alma yapılmayacak; belirsiz yazma sonucu ayrı uzlaştırma gerektirir.
+
+**Kabul ölçütleri:** Geçerli sentetik kayıt ekleme ve tipleriyle geri okuma, yinelenen PK ve identity_subject reddi, eksik/fazla alan ve geçersiz rol/boolean/zaman/e-posta reddi, formül riskli metin reddi, desteklenmeyen tablo reddi, reddedilen işlemlerde satır sayısının korunması. Eşzamanlı insert ve kesinti ayrı senaryolardır.
+
+**Durum:** Sözleşme tanımlandı; INSERT kodu eklenmedi. Geliştirici ilk doğrulama fonksiyonunu yerel kaynakta uygulayacak; kod incelemesi ve testlerden önce DEV'e yazma yolu aktarılmayacak. Yetkilendirme henüz mevcut değildir; üretim dağıtımı yapılmaz.
