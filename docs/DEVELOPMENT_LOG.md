@@ -583,3 +583,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Durum:** Komut çıktıları kaynak senkronizasyonunda bekleyen değişiklik olmadığını gösteriyor. DEV editöründeki yeni fonksiyonun görünürlüğü ve gerçek yürütme henüz doğrulanmadı.
 
 **Sonraki adım:** ConcurrencyChecks.gs içindeki scheduleDevFirstCreateTest fonksiyonunu bir kez çalıştırmak; batchId, reportKey, initialMatchingFiles, triggerCount ve startLocal değerlerini kaydetmek. Deney 007 ve 008 entegrasyon aşamasına ertelendi; Deney 006 sonrasında veri erişim katmanına geçilecek.
+
+## LOG-060 — 2026-12-10
+**Konu:** Deney 006 — İlk rapor oluşturma yarışının hazırlanması.
+
+**Gerçekleşen:** scheduleDevFirstCreateTest yürütmesi 16:09:58 başlangıçlı, 16:10:01 tamamlanma bildirimli. 16:10:00 günlüğünde batchId=e37d8796-ae4c-4c3f-af51-1880575ed787, triggerCount=2, reportKey=DEV-CREATE-e37d8796-ae4c-4c3f-af51-1880575ed787, initialMatchingFiles=0, startLocal=2026-12-10 16:12:58.882 kaydedildi.
+
+**Durum:** Hazırlık başarılı. İki tetikleyicinin teslimi, gerçek kilit rekabeti, CREATED/UPDATED sonuçları ve dosya tekilliği henüz doğrulanmadı.
+
+**Sonraki adım:** Her iki devConcurrentTrigger yürütmesinin tam günlüklerini toplamak; aynı batch ve rapor anahtarı, farklı requestId, kilit zamanları ve dosya kimliklerini karşılaştırmak. Drive üzerinden eski raporun korunmasını ve yeni raporun tekilliğini bağımsız olarak doğrulamak.
