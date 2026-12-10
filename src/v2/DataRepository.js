@@ -56,3 +56,13 @@ function testDevRepositoryRead() {
   console.log(JSON.stringify(result));
   return result;
 }
+function findV2Record_(tableName, id) {
+  if (typeof id !== 'string' || !id.trim() || id !== id.trim()) {
+    throw new Error('INVALID_PRIMARY_KEY');
+  }
+
+  const rows = readV2Rows_(tableName);
+  const primaryKey = getV2Schema_()[tableName][0];
+
+  return rows.find(row => row[primaryKey] === id) || null;
+}
