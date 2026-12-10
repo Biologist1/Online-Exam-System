@@ -442,3 +442,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Deney protokolü:** DEV Apps Script editörü iki ayrı tarayıcı sekmesinde açılacak. `prepareDevConcurrencyTest` bir kez çalıştırılarak iki saat dilimi denetlenecek ve 90 saniye sonrasına ortak başlangıç belirlenecek. Süre dolmadan iki bağımsız `testDevConcurrentReport` yürütmesi başlatılacak. İstek kimlikleri, kilit talep ve alım zamanları, kilit bırakma başlangıçları, bekleme süreleri, rapor kimliği ve dosya sayısı karşılaştırılacak. Başarı için gerçek kilit çakışması gözlenmeli ve iki yürütme aynı dosyayı güncellemelidir.
 
 **Durum:** Kaynak aktarımı doğrulandı; deney, çalışma zamanı saat dilimleri ve gerçek kilit davranışı henüz doğrulanmadı. Editör iki bağımsız yürütmeye izin vermezse alternatif DEV test düzeneği değerlendirilecektir. Üretim sistemi değiştirilmedi.
+
+## LOG-045 — 2026-12-10
+**Konu:** Deney 004 — Saat dilimi doğrulaması ve ilk talep ölçümleri.
+
+**Gerçekleşen:** prepareDevConcurrencyTest çıktısında scriptTimeZone ve spreadsheetTimeZone Europe/Istanbul olarak doğrulandı. Ortak başlangıç 14:54:30.485 (1796903670485) olarak belirlendi. İlk talep b8e1c8cd-5b9e-41dd-aab8-57206749a912 için lockRequestedMs=1796903670562, lockAcquiredMs=1796903670690, lockReleaseStartedMs=1796903674719, waitMs=128 ölçüldü. Kilit alımından bırakma başlangıcına kadar 4029 ms geçti. Rapor sonucu UPDATED, matchingFiles=1, rows=3; önceki rapor kimliği korundu.
+
+**Durum:** Saat dilimi kontrolü ve ilk yürütme başarılı. İkinci bağımsız talebin günlüğü henüz paylaşılmadığından gerçek kilit çakışması ve eşzamanlılık kabul kriterleri doğrulanmadı. İlk talebin 128 ms beklemesi tek başına eşzamanlılık kanıtı değildir. Üretim sistemi değiştirilmedi.
