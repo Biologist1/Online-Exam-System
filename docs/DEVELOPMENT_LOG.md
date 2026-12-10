@@ -661,3 +661,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** Boş şema okuma ve bilinmeyen tablo reddi gerçek DEV ortamında doğrulandı. Yaklaşık 9 saniye bütün şemayı tarayan smoke testin süresidir; tek kayıt sorgusunun gecikmesi değildir. Dolu tablo, anahtar arama, yazma, FK/UQ, yetkilendirme ve eşzamanlılık henüz doğrulanmadı.
 
 **Sonraki adım:** Birincil anahtarla kayıt arama fonksiyonunun geliştirici tarafından uygulanması; sentetik Users kaydı ile mevcut ve bulunmayan kimlik, tekillik ve güvenli yazma kontrolleri.
+
+## LOG-068 — 2026-12-10
+**Konu:** Birincil anahtarla kayıt arama fonksiyonunun yerel kod incelemesi.
+
+**Gerçekleşen:** JavaScript fonksiyonunun önce PowerShell'e yapıştırılması sözdizimi hatası oluşturdu. Ardından geliştirici, sağlanan fonksiyonu Not Defteri üzerinden src/v2/DataRepository.js dosyasına ekledi. Paylaşılan git diff çıktısında findV2Record_(tableName,id) fonksiyonunun boş, string olmayan ve başında/sonunda boşluk bulunan kimlikleri reddettiği; readV2Rows_ üzerinden tabloyu okuduğu; şemanın ilk alanını birincil anahtar olarak kullandığı; strict eşitlik ile find araması yaptığı ve eşleşme yoksa null döndürdüğü görüldü. Dosya sonunda satır sonu eksikliği işlevsel hata değildir.
+
+**Durum:** Statik inceleme olumlu. Fonksiyon yerel çalışma kopyasındadır; bu kayıt sırasında kaynak değişikliği henüz commit/push edilmemiş ve çalışma zamanı test edilmemiştir. Sonraki adım: yerel sözdizimi kontrolü, uzak develop ile fast-forward senkronizasyonu, kaynak commit/push ve sentetik kayıtlarla pozitif/negatif testler.
