@@ -815,3 +815,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** 63b70d4 yerel commit rebase sonrası 0e3b1c5 olarak uzak develop dalına gönderildi; git status --short boş. ExamService.js uzak içerik yeniden okundu (blob f17d03cafdd983bcf80b2819e7ee258704581969). LF/CRLF uyarısı aktarımı engellemedi. Google Sheets batchUpdate resmi belgeleri (https://developers.google.com/workspace/sheets/api/guides/batch ve https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/batchUpdate) atomik alt istek uygulamasını doğruluyor. Apps Script advanced Sheets v4 manifest kaydı eklendi (619793f; Drive v3 korundu). BatchChecks.js (5f5839f) iki geçici DEV sekmesinde geçerli iki alt yazım, hatalı ikinci alt istek ve kısmi yazım olmaması için 3 kontrol içeriyor; geçici sekmeler temizlenir.
 
 **Sınır:** Test henüz çalıştırılmadı. Advanced Sheets yetkilendirmesi veya Cloud API etkinleştirmesi gerekebilir. Ağ kesintisinde işlem sonucu belirsiz kalabilir; API atomikliği idempotans değildir. Gerçek sınav oluşturma fonksiyonu henüz yoktur. Test sırasında başka DEV yazıcısı çalıştırılmamalıdır.
+
+## LOG-086 — 2026-12-10
+**Konu:** Öğretmen canlı gözetim paneli için ek özellik talebi (FR-12).
+
+**Talep:** Öğrencinin sınav sekmesini değiştirmesi veya sınav sayfasında kopyalama/yapıştırma yapması halinde öğretmene görsel uyarı ve kısa bip sesi. Olay sayısı ve zaman damgası Events tablosu üzerinden izlenebilir. Ses aç/kapat, yeni olay kimliğine göre tek uyarı, tekrar sorgulamada aynı bipin çalmaması önerilir. Öğrenci otomatik cezalandırılmaz; olaylar tek başına akademik ihlal kanıtı değildir.
+
+**Plan:** Visibility API ve clipboard olayları; yalnızca sınav sayfasındaki olay türü ve zaman kaydı (pano içeriği kaydedilmez). Öğretmen paneli sesli uyarısı tarayıcı etkileşimi gerektirebilir. Apps Script sorgulama gecikmesine bağlı yakın gerçek zamanlı bildirim; kesin anlık teslim veya tüm cihaz davranışlarını algılama garantisi yok. Öğrenciye izleme hakkında önceden bilgi verilir. Kimlik/erişim kontrolü ve olay hız sınırlaması entegrasyon aşamasında tasarlanır.
+
+**Durum:** Özellik henüz uygulanmadı; öğretmen kontrol paneli aşamasına alındı. Mevcut teknik öncelik LOG-085 atomik batch altyapısı testidir; sonuç henüz paylaşılmadı.
