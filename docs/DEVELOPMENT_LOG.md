@@ -824,3 +824,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Plan:** Visibility API ve clipboard olayları; yalnızca sınav sayfasındaki olay türü ve zaman kaydı (pano içeriği kaydedilmez). Öğretmen paneli sesli uyarısı tarayıcı etkileşimi gerektirebilir. Apps Script sorgulama gecikmesine bağlı yakın gerçek zamanlı bildirim; kesin anlık teslim veya tüm cihaz davranışlarını algılama garantisi yok. Öğrenciye izleme hakkında önceden bilgi verilir. Kimlik/erişim kontrolü ve olay hız sınırlaması entegrasyon aşamasında tasarlanır.
 
 **Durum:** Özellik henüz uygulanmadı; öğretmen kontrol paneli aşamasına alındı. Mevcut teknik öncelik LOG-085 atomik batch altyapısı testidir; sonuç henüz paylaşılmadı.
+
+## LOG-087 — 2026-12-10
+**Konu:** Gerçek DEV atomik batchUpdate deney sonuçları.
+
+**Gerçekleşen:** testDevAtomicBatch 23:35:16'da başladı, 23:35:20'de ATOMIC_BATCH_OK döndürdü ve 23:35:21'de tamamlandı (Europe/Istanbul). passed=3, checks=[valid_batch_both_written, invalid_batch_rejected, invalid_batch_no_partial_write], fixtureCleanup=true. İki geçerli alt yazım birlikte uygulandı, hatalı ikinci alt istek içeren batch reddedildi ve ilk alt yazım uygulanmadı. Geçici sekmelerin temizlendiği yürütme günlüğünde bildirildi.
+
+**Sonuç:** DEV Advanced Sheets v4 erişimi ve deney koşullarında batch atomikliği doğrulandı. Yaklaşık 5 saniye tüm deneyin yürütme süresidir, tek API çağrısı gecikmesi değildir. Sonuç kullanıcı tarafından paylaşılan yürütme günlüğüne dayanır. Ağ kesintisi, eşzamanlı yazım, yeniden deneme ve gerçek sınav kayıtlarının bütünlüğü henüz sınanmadı.
+
+**Sonraki adım:** Exams ve ExamVersions için tek batchUpdate isteğinde iki satır hazırlayan, açık veri tiplerini kullanan iç yardımcı ve testleri; ardından createV2DraftExam_ iş akışı.
