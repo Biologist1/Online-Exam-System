@@ -592,3 +592,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Durum:** Hazırlık başarılı. İki tetikleyicinin teslimi, gerçek kilit rekabeti, CREATED/UPDATED sonuçları ve dosya tekilliği henüz doğrulanmadı.
 
 **Sonraki adım:** Her iki devConcurrentTrigger yürütmesinin tam günlüklerini toplamak; aynı batch ve rapor anahtarı, farklı requestId, kilit zamanları ve dosya kimliklerini karşılaştırmak. Drive üzerinden eski raporun korunmasını ve yeni raporun tekilliğini bağımsız olarak doğrulamak.
+
+## LOG-061 — 2026-12-10
+**Konu:** Deney 006 — Eşzamanlı ilk rapor oluşturma sonuçları.
+
+**Gerçekleşen:** batchId=e37d8796-ae4c-4c3f-af51-1880575ed787; reportKey=DEV-CREATE-e37d8796-ae4c-4c3f-af51-1880575ed787; initialMatchingFiles=0 (LOG-060). Talep A requestId=c95ee922-d998-4640-865a-91e1e02c6243; lockRequestedMs=1796908378951, lockAcquiredMs=1796908379038, lockReleaseStartedMs=1796908381859, waitMs=87, kritik süre=2821 ms; CREATED. Talep B requestId=e9fd3249-b7b9-4400-9508-74d3619a8a26; lockRequestedMs=1796908379266, lockAcquiredMs=1796908381933, lockReleaseStartedMs=1796908386397, waitMs=2667, kritik süre=4464 ms; UPDATED. İki yürütme tamamlandı; aynı yeni dosya kimliği, matchingFiles=1 ve rows=3 bildirildi. Talepler arası 315 ms, B talebi A kilit ediniminden 228 ms sonra; B kilit edinimi A bırakma başlangıcından 74 ms sonra.
+
+**Bağımsız Drive doğrulaması:** Klasörde tam iki XLSX: önceki DEV-TEST-001.xlsx ve yeni DEV-CREATE-e37d8796-ae4c-4c3f-af51-1880575ed787.xlsx. Yeni raporun kimliği iki yürütmedeki kimlikle eşleşti; 5400 bayt, MD5 c91959d6faeb1504cd4dc32f2e70b9ff, oluşturma 16:13:01.143, değiştirme 16:13:04.897 (yerel saat). Önceki dosya kimliği, 5400 bayt boyutu, 2c27a689f68c9c0df8143430081e428c MD5 özeti ve 15:56:39.490 değiştirme zamanı aynen korundu. Her iki dosya paylaşılmamış durumda.
+
+**Sonuç:** LOG-058 kabul ölçütlerinin tamamı sağlandı. Aynı script içinde iki eşzamanlı ilk oluşturma talebi tek yeni dosyayla sonuçlandı. Yüksek yük, farklı script projeleri ve dış müdahaleler hakkında genelleme yapılmaz. Tetikleyici/batch temizliği henüz doğrulanmadı. Deney 007/008 entegrasyona ertelendi.
+
+**Sonraki adım:** cleanupDevConcurrencyTest yürütmesi ve sonrasında V2 veri modeli temelinde veri erişim katmanı geliştirmesi. Üretim sistemi değiştirilmedi.
