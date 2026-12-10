@@ -840,3 +840,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** tests/unit/batch-row.test.cjs (320cd54) altı birim testi içeriyor. DataRepository.js içine saf buildV2UpdateRowRequest_(sheetId, rowIndex, fields, record) yardımcısı eklendi (fa9109d); uzak kaynak tekrar okundu. Şema sırası, tam alan kümesi, sıfır tabanlı koordinatlar ve başlık satırına yazmama kontrolü; metin, sonlu sayı, boolean için stringValue/numberValue/boolValue kullanılır. Formül benzeri metin formulaValue olarak gönderilmez. Yardımcı yalnız istek nesnesi üretir; veri yazmaz, kilit almaz ve iş kuralı doğrulamaz.
 
 **Sınır:** Gerçek Sheets veri dönüşümü, boş string davranışı, kapasite, yetki/FK/PK kontrolü ve atomik sınav oluşturma henüz bu yardımcı üzerinden sınanmadı. Altı yeni birim testi henüz çalıştırılmadı. Sonraki adım tüm yerel testlerin yürütülmesi; ardından createV2DraftExam_ servisinin hazırlanması.
+
+## LOG-089 — 2026-12-10
+**Konu:** Tipli batch satır isteği birim testleri ve sınav kayıt eşleme hazırlığı.
+
+**Gerçekleşen:** 9929fef..ed11e91 fast-forward başarılı; node --check DataRepository.js hata vermedi. node --test tests/unit: tests=64, pass=64, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=225.5913. Yeni altı tipli satır isteği testi ve önceki 58 test geçti. tests/unit/exam-records.test.cjs (eee6c99) ile iki ilişkili taslak kaydın şemaya uyumu, ortak exam_id, değişen kimlik ve zamanların korunması ve girdinin değiştirilmemesi için üç yeni test hazırlandı.
+
+**Sınır:** Yerel toplam süre gerçek API gecikmesi değildir. buildV2DraftRecords_ henüz uygulanmadı; yeni üç test çalıştırılmadı. Fiziksel sınav oluşturma, gerçek kimlik doğrulaması ve yeniden deneme uzlaştırması henüz açık.
