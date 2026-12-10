@@ -774,3 +774,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** DEV Core Database metadata okumasında Users sekmesi, sheetId=0, 1000 satır/26 fiziksel sütun, 1 sabit başlık satırı doğrulandı. Ayrı Sheets bağlantısıyla Users!A1:G3 ham değerleri okundu; yalnız yedi şema başlığı döndü, testin kullandığı 2 ve 3. satırlar boş. LOG-079 fixtureCleanup sonucu bağımsız olarak desteklendi. Tüm tablo taraması yapılmadı; test alanı doğrulandı. Veri değiştirilmedi.
 
 **Karar:** Ara rapor öncesi MVP önceliği kapsamında sonraki iş taslak sınav oluşturma. Exams ve ExamVersions ayrı tutulacak; owner_id varlığı ve aktif TEACHER rolü kontrol edilecek. Sunucu tarafında güvenilir kullanıcı kimliği doğrulanana kadar bu kontroller gerçek yetkilendirme sayılmayacak. Eşzamanlılık ve kesinti sonrası uzlaştırma sistem entegrasyonu aşamasına bırakıldı.
+
+## LOG-081 — 2026-12-10
+**Konu:** FR-02/FR-03 taslak sınav oluşturma sözleşmesi ve girdi doğrulama hazırlığı.
+
+**Gerçekleşen:** V2_DATA_MODEL ve V2_REQUIREMENTS incelendi. docs/V2_EXAM_DRAFT_CONTRACT.md (c9ff6e1) ile başlık, süre, aktif öğretmen FK, DRAFT ilk sürüm, POINTS_ONLY puanlama, sunucu UUID/UTC tarih ve iki tablo yazma kuralları tanımlandı. src/v2/ExamService.js (17a9e6b) başlık doğrulama iskeleti; tests/unit/exam-draft-validation.test.cjs (d4dabb5) 15 test senaryosu. Süre doğrulaması yerel olarak tamamlanacak. Sınırlar ilk MVP tasarım tercihidir.
+
+**Durum:** Sınav oluşturma, FK kontrolü, Sheets batch yazımı ve gerçek yetkilendirme henüz uygulanmadı. Yeni testler henüz çalıştırılmadı. Bir sonraki iş süre doğrulaması, 15 yeni + 33 mevcut birim testi ve aktif öğretmen kontrolü.
