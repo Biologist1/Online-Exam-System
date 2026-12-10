@@ -449,3 +449,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** prepareDevConcurrencyTest çıktısında scriptTimeZone ve spreadsheetTimeZone Europe/Istanbul olarak doğrulandı. Ortak başlangıç 14:54:30.485 (1796903670485) olarak belirlendi. İlk talep b8e1c8cd-5b9e-41dd-aab8-57206749a912 için lockRequestedMs=1796903670562, lockAcquiredMs=1796903670690, lockReleaseStartedMs=1796903674719, waitMs=128 ölçüldü. Kilit alımından bırakma başlangıcına kadar 4029 ms geçti. Rapor sonucu UPDATED, matchingFiles=1, rows=3; önceki rapor kimliği korundu.
 
 **Durum:** Saat dilimi kontrolü ve ilk yürütme başarılı. İkinci bağımsız talebin günlüğü henüz paylaşılmadığından gerçek kilit çakışması ve eşzamanlılık kabul kriterleri doğrulanmadı. İlk talebin 128 ms beklemesi tek başına eşzamanlılık kanıtı değildir. Üretim sistemi değiştirilmedi.
+
+## LOG-046 — 2026-12-10
+**Konu:** Deney 004 — Manuel yürütme sınırlılığı ve otomatik test düzeneği.
+
+**Gözlem:** Apps Script Yürütmeler ekranında testDevConcurrentReport için 14:15:42 (93.004 s) ve 14:53:16 (78.713 s) başlangıçlı iki tamamlanmış yürütme görülüyor. Başlangıçlar farklı deneylere ait ve yürütmeler çakışmıyor. Son deneyin iki farklı sekmesinden alınan günlükler aynı istek kimliğine ait. Eşzamanlılık kabul kriteri doğrulanmadı; bunun nedeni editör kısıtı mı yoksa manuel başlatma sırası mı, belirlenmedi.
+
+**Düzeltme:** ConcurrencyChecks.js dosyasına iki tek seferlik zaman tetikleyicisini oluşturan scheduleDevConcurrencyTest, ortak başlangıcı kullanan devConcurrentTrigger ve yalnız bu test tetikleyicilerini temizleyen cleanupDevConcurrencyTest fonksiyonları eklendi. Tetikleyicilerin en erken çalışma zamanı yaklaşık 60 saniye sonrası, ortak başlangıç 180 saniye sonrası olarak seçildi. Geç kalan tetikleyici için zaman penceresi denetlenir. Her tetikleyici kendi kaydını finally bloğunda temizlemeye çalışır. Google zaman tetikleyicilerinin kesin teslim zamanı garanti edilmediğinden gerçek çakışma yine ölçümle kanıtlanacaktır. Referans: https://developers.google.com/apps-script/reference/script/clock-trigger-builder ve https://developers.google.com/apps-script/guides/triggers/installable .
+
+**Durum:** Kaynak değişikliği d3348c3bdc402dc9e19ac20d2d88042ba7b0b9f5 commit'inde ve uzak dosya üzerinden doğrulandı. DEV aktarımı, yetkilendirme, tetikleyici yürütmeleri ve kilit ölçümleri henüz yapılmadı. Web uygulaması dağıtımı veya üretim değişikliği yapılmadı.
