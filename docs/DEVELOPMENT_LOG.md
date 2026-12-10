@@ -404,3 +404,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Düzeltme:** Bağımsız DEV veri deposunda Sonuclar!H4 hücresinin mevcut sayısal değeri ve TEST-003 satırı kontrol edildi. Sheets API ile yalnızca H4 değeri 60'tan 65'e değiştirildi. Tekrar okumada [13,4,3,65] doğrulandı. Rapor dosyasına doğrudan müdahale edilmedi. Görsel biçim kontrolü yapılmadı; hücre değeri dışında biçimlendirme değişikliği talep edilmedi.
 
 **Durum:** Dosya tekilliği tekrar doğrulandı. Düzeltilmiş puanın Excel'e yansıması için testDevReport yeniden çalıştırılmalı. Kaynak ortalaması 76,67; rapor ortalaması son okumada 75. Üretim sistemi değiştirilmedi.
+
+## LOG-041 — 2026-12-10
+**Konu:** Deney 003 — Değişen kaynak verinin aynı XLSX dosyasına yansımasının son doğrulaması.
+
+**Gerçekleşen:** Geliştirici testDevReport fonksiyonunu yeniden çalıştırdı. Yürütme günlüğünde 13:41:52'de UPDATED, matchingFiles=1, rows=3 ve önceki raporla aynı fileId bilgisi alındı; tamamlanma 13:41:53 olarak bildirildi. Bağımsız Drive sorgusu DEV klasöründe bir XLSX dosyası bulunduğunu doğruladı. Dosya oluşturma zamanı değişmedi (10 Aralık 00:04:46.287); son güncelleme 13:41:52.139 (yerel saat), boyut 5400 bayt, MD5 özeti önceki sürümden farklı.
+
+**İçerik doğrulaması:** Excel okunabilir içerik çıktısı TEST-001=75, TEST-002=90, TEST-003=65 puanlarını; TEST-003 için 13 doğru, 4 yanlış, 3 boş değerlerini içeriyor. Aritmetik ortalama (75+90+65)/3=76,6667. Dört kabul kriterinin tamamı sağlandı: aynı dosya kimliği, tek dosya, güncellenmiş 65 puan ve 76,67 ortalama.
+
+**Sınırlılık:** Yürütme günlüğünde başlangıç 13:41:51, ilk bilgi 13:41:50 olduğundan güvenilir süre ölçümü yapılamadı. Deney yalnızca üç sentetik kayıt ve tek raporla, sıralı isteklerde yürütüldü. Eşzamanlılık, hata toleransı ve farklı sınav oturumları henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
+
+**Sonraki adım:** Advanced Drive v3 etkinleştirilmesinden sonra DEV manifestini yerel ortama çekmek ve dağıtım bağımlılığını depoda sürümlemek; ardından rapor prototipinin hata ve eşzamanlılık testlerini tasarlamak.
