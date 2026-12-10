@@ -623,3 +623,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Durum:** Fiziksel 12 tablo henüz kurulmadı; veri erişim ve bütünlük kuralları geliştirilmedi. Yeni e-tablosuna yazma yapılmadı. Eski SPREADSHEET_ID ve rapor prototipi korunuyor.
 
 **Sonraki adım:** V2_DATABASE_ID eklenmesi, Schema.js senkronizasyonu, testDevCoreConnection çıktısının doğrulanması; ardından güvenli ve yeniden çalıştırılabilir şema kurulum fonksiyonu.
+
+## LOG-064 — 2026-12-10
+**Konu:** DEV Core bağlantı testi ve fiziksel şema kurulum hazırlığı.
+
+**Gerçekleşen:** 16:23:06–16:23:07 testDevCoreConnection tamamlandı. CORE_CONNECTED; doğru başlık; tek Sayfa1, usedRows=0, usedColumns=0; expectedTables=12, expectedColumns=82. Apps Script çalışma zamanı e-tablo saat dilimini America/Los_Angeles olarak bildirdi; önceki connector metadata Etc/GMT göstermişti. Kurulumda gerçek Apps Script değerini Europe/Istanbul olarak ayarlama ve yeniden okuma kararı alındı; UTC ISO 8601 depolama kuralı değişmedi.
+
+**Kod:** Schema.js initializeDevCoreSchema fonksiyonu eklendi (6f6b3e8971d228faacf51129205c313b5c86c47e), uzak içerik yeniden okundu. Script lock altında mevcut düzen önceden doğrulanır; yalnız tek ve boş Sayfa1 Users olarak yeniden adlandırılır; eksik tablolar oluşturulur; boş tablolara başlık yazılır; geçerli başlıklı tablolar korunur. Beklenmeyen sekme veya başlık hatasında işlem reddedilir. Sekme/satır silme ve veri temizleme yoktur. Script ve e-tablo zaman dilimi kontrolü ve son şema doğrulaması eklenmiştir. Referans: https://developers.google.com/apps-script/reference/spreadsheet/spreadsheet#setSpreadsheetTimeZone(String) ve https://developers.google.com/apps-script/reference/spreadsheet/sheet.
+
+**Kabul:** İlk kurulumda 12 tablo/82 sütun/0 veri satırı, Europe/Istanbul; ikinci çalıştırmada created=[] ve initialized=[], 12 korunmuş tablo; bağımsız Sheets doğrulaması. Kurulum işlemi Sheets üzerinde atomik değildir, yarıda kesilirse geçerli kısmi düzen üzerinden yeniden denenebilir; gerçek tekrar çalıştırma henüz test edilmedi. PK/FK/UQ, yetkilendirme ve veri erişim işlemleri henüz uygulanmadı.
