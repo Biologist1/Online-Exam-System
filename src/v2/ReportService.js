@@ -19,7 +19,12 @@ function runDevReport_(requestId) {
 
   const lock = LockService.getScriptLock();
   const lockRequestedMs = Date.now();
-  lock.waitLock(10000);
+  if (!lock.tryLock(10000)) {
+    const lockTimeoutMs = Date.now();
+    console.log(JSON.stringify({requestId, status: 'REPORT_LOCK_TIMEOUT',
+      lockRequestedMs, lockTimeoutMs, waitMs: lockTimeoutMs - lockRequestedMs}));
+    throw new Error('REPORT_LOCK_TIMEOUT');
+  }
   const lockAcquiredMs = Date.now();
   try {
     const check = testDevConnection();
