@@ -64,3 +64,16 @@ function verifyDevCoreSchema() {
   console.log(JSON.stringify(result));
   return result;
 }
+
+function testDevCoreConnection() {
+  const ss = openDevCoreDatabase_();
+  const schema = getV2Schema_();
+  const result = {environment: 'DEV', status: 'CORE_CONNECTED',
+    title: ss.getName(), timeZone: ss.getSpreadsheetTimeZone(),
+    existingSheets: ss.getSheets().map(s => ({name: s.getName(),
+      usedRows: s.getLastRow(), usedColumns: s.getLastColumn()})),
+    expectedTables: Object.keys(schema).length,
+    expectedColumns: Object.values(schema).reduce((sum, cols) => sum + cols.length, 0)};
+  console.log(JSON.stringify(result));
+  return result;
+}
