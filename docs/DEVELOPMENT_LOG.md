@@ -603,3 +603,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** LOG-058 kabul ölçütlerinin tamamı sağlandı. Aynı script içinde iki eşzamanlı ilk oluşturma talebi tek yeni dosyayla sonuçlandı. Yüksek yük, farklı script projeleri ve dış müdahaleler hakkında genelleme yapılmaz. Tetikleyici/batch temizliği henüz doğrulanmadı. Deney 007/008 entegrasyona ertelendi.
 
 **Sonraki adım:** cleanupDevConcurrencyTest yürütmesi ve sonrasında V2 veri modeli temelinde veri erişim katmanı geliştirmesi. Üretim sistemi değiştirilmedi.
+
+## LOG-062 — 2026-12-10
+**Konu:** Deney 006 kapanışı ve veri katmanına geçiş.
+
+**Gerçekleşen:** cleanupDevConcurrencyTest 16:16:28 tamamlanma bildirimi ve removedTestTriggers=0 çıktısı verdi. Gönderilen günlükte başlangıç ve bilgi satırlarının saatleri bir saniye ters sıralı olduğundan yürütme süresi çıkarılmadı. Temel rapor deneyleri kapatıldı.
+
+**Karar:** Sonuclar sekmesi ve mevcut raporlama prototipi korunacak; 12 tabloluk V2 fiziksel şema ayrı DEV e-tablosunda kurulacak. Mevcut SPREADSHEET_ID değişmeyecek; yeni veri katmanı için ayrı V2_DATABASE_ID yapılandırması kullanılacak. Böylece prototipin tek sekme önkoşulu bozulmayacak. docs/V2_DATA_MODEL.md ve ADR-001 yeniden incelendi. İlk iterasyonda Questions sürüme bağlıdır; bağımsız soru bankası kapsam dışıdır.
+
+**Sonraki adım:** Boş özel DEV V2 veri tablosu oluşturmak, bağlantıyı ayrı yapılandırmak, 12 sekmenin başlıklarını veri modeline göre kurmak ve şema doğrulaması yapmak. Henüz fiziksel şema, veri erişim kodu veya uygulama düzeyi kısıtlar uygulanmadı.
