@@ -516,3 +516,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Kabul ölçütleri:** Aynı deneyde HOLDER kilidi tutarken CONTENDER kilit istemeli; yaklaşık 10 saniyelik bekleme sonunda REPORT_LOCK_TIMEOUT ve EXPECTED_TIMEOUT alınmalı, zaman aşımı HOLDER bırakma başlangıcından önce olmalı. Bağımsız Drive sorgusunda dosya kimliği, dosya sayısı, MD5 ve değiştirme zamanı referansla aynı kalmalı. Bu kontrol tamamlandıktan sonra cleanupDevTimeoutTest ve ayrı bir testDevReport kurtarma yürütmesi ile kilidin serbest olduğu ve mevcut raporun güncellenebildiği doğrulanmalı.
 
 **Sınırlılık:** Kod henüz DEV ortamına aktarılmadı veya yürütülmedi. Zaman tetikleyicileri kesin zamanda çalışmayabilir; çakışma ölçümle doğrulanacaktır. Bu deney gerçek servis kesintisini veya genel sistem hata toleransını değil, kontrollü kilit zaman aşımını kapsar. Üretim sistemi değiştirilmedi.
+
+## LOG-053 — 2026-12-10
+**Konu:** Deney 005 test düzeneğinin DEV ortamına aktarılması.
+
+**Gerçekleşen:** Geliştiricinin terminal çıktısına göre clasp push işlemi 15:42:30'da tamamlandı. appsscript.json, ConcurrencyChecks.js, Config.js, DevChecks.js, ReportService.js ve TimeoutChecks.js dosyaları aktarıldı.
+
+**Sonraki işlem:** scheduleDevTimeoutTest fonksiyonu bir kez çalıştırılacak; iki tek seferlik tetikleyici, 20000 ms kilit tutma süresi, 10000 ms kilit bekleme sınırı ve ortak başlangıç zamanı kontrol edilecek. Deney bitiminde HOLDER ve CONTENDER günlükleri karşılaştırılacak. Raporun dosya kimliği, MD5 özeti ve değiştirme zamanı kurtarma çalıştırmasından önce bağımsız olarak doğrulanacak.
+
+**Durum:** Kaynak aktarımı doğrulandı. Zaman aşımı, dosyanın değişmeden korunması ve kurtarma testi henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
