@@ -474,3 +474,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gözlem:** Geliştiricinin paylaştığı Yürütmeler tablosunda devConcurrentTrigger için 15:30:20 ve 15:30:22 başlangıçlı iki ayrı zaman odaklı yürütme Çalışıyor durumunda görüldü. Otomatik test düzeneğinin iki bağımsız yürütme başlattığı doğrulandı. Planlanan ortak başlangıç 15:32:07.567.
 
 **Durum:** Yürütmelerin eşzamanlı aktif olduğu gözlendi; aynı batchId, kritik bölgedeki kilit çakışması, rapor sonuçları ve tetikleyici temizliği henüz doğrulanmadı. Tamamlanmış iki yürütme günlüğü üzerinden ölçümler karşılaştırılacak. Üretim sistemi değiştirilmedi.
+
+## LOG-049 — 2026-12-10
+**Konu:** Deney 004 — İki otomatik yürütmenin tamamlanması ve dosya tekilliği.
+
+**Gözlem:** Yürütmeler ekranında 15:30:20 başlangıçlı devConcurrentTrigger 122.997 s, 15:30:22 başlangıçlı devConcurrentTrigger 129.569 s süreyle Tamamlandı olarak bildirildi. Toplam yürütme süreleri farkı 6.572 s olup ortak başlangıç öncesi beklemeyi de içerir; doğrudan kilit bekleme süresi değildir.
+
+**Bağımsız doğrulama:** Drive sorgusunda DEV rapor klasöründe tek DEV-TEST-001.xlsx dosyası bulundu; önceki dosya kimliği korundu, boyut 5400 bayt ve son değiştirme zamanı 15:32:20.786 (yerel saat) olarak doğrulandı.
+
+**Durum:** İki otomatik yürütmenin tamamlanması ve dosya tekilliği doğrulandı. İki ayrı yürütmenin batchId/requestId, lockRequestedMs, lockAcquiredMs, lockReleaseStartedMs, waitMs ve UPDATED çıktıları henüz paylaşılmadığından kritik bölgedeki kilit çakışması kesinleştirilmedi. Tetikleyici temizliği de henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
