@@ -554,3 +554,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Düzeltme:** Önce cleanupDevTimeoutTest, ardından testDevReport fonksiyonu çalıştırılacak. Zaman aşımı deneyi yeniden başlatılmayacak.
 
 **Durum:** Deney 005 için temizlik ve kurtarma doğrulaması bekleniyor. Yanlış fonksiyon seçimi rapor servisinin kurtarma başarısızlığı olarak değerlendirilmedi.
+
+## LOG-057 — 2026-12-10
+**Konu:** Deney 005 — Kilit zaman aşımı sonrası kurtarma ve kapanış.
+
+**Gerçekleşen:** cleanupDevTimeoutTest yürütmesi 15:56:28 başlangıçlı, 0.734 s süreli ve Tamamlandı durumunda; removedTestTriggers=0 çıktısı alındı. Ardından testDevReport yürütmesinde DEV, Sonuclar, 8 sütun, 3 kayıt, UPDATED, matchingFiles=1 ve önceki rapor kimliği görüldü. requestId=4be707d1-fc7d-49e4-8c95-5515bd97b831; lockRequestedMs=1796907397172, lockAcquiredMs=1796907397241, lockReleaseStartedMs=1796907400771, waitMs=69. Kritik işlem süresi 3530 ms.
+
+**Bağımsız doğrulama:** Drive klasöründe tek DEV-TEST-001.xlsx dosyası bulundu; kimlik korundu, boyut 5400 bayt, son değiştirme zamanı 15:56:39.490 (yerel saat), MD5 2c27a689f68c9c0df8143430081e428c. Zaman aşımı aşamasında dosyanın değişmediği LOG-055 ile, ayrı başarılı kurtarma yürütmesinin dosyayı güncellediği bu kayıtla doğrulandı. MD5 değişikliği tek başına öğrenci verisinin değiştiği anlamına gelmez.
+
+**Sonuç:** Deney 005'in altı kabul ölçütü sağlandı; temizlik aşaması tamamlandı. Kontrollü kilit zaman aşımı sonrasında manuel yeni talep başarılı. Otomatik yeniden deneme, genel servis kesintisi ve yüksek yük henüz test edilmedi. Üretim sistemi değiştirilmedi.
+
+**Sonraki adım:** Deney 006 için mevcut rapora dokunmadan ayrı DEV test raporu kimliği ile eşzamanlı ilk oluşturma senaryosunu tasarlamak; iki talebin aynı dosyaya yönelmesi ve tek CREATE işlemi hedeflenecek.
