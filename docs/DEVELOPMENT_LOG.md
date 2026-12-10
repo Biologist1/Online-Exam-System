@@ -643,3 +643,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** İlk kurulum kabul ölçütleri başarılı. Tekrar çalıştırma ve mevcut kayıtları koruma davranışları henüz sınanmadı. PK/FK/UQ ve yetki kontrolleri henüz uygulanmadı.
 
 **Sonraki adım:** initializeDevCoreSchema fonksiyonunu ikinci kez çalıştırıp created=[], initialized=[], preserved listesinde 12 tablo ve değişmeyen şema doğrulamasını gözlemek. Ardından DataRepository modülünün okuma/yazma tasarımı ve sentetik kayıt testleri.
+
+## LOG-066 — 2026-12-10
+**Konu:** Şema idempotans testi ve DataRepository başlangıcı.
+
+**Gerçekleşen:** initializeDevCoreSchema ikinci yürütmesi 16:27:15–16:27:30 arasında tamamlandı. SCHEMA_VERIFIED: 12 tablo, 82 alan, her tabloda 0 veri satırı. SCHEMA_INITIALIZED: created=[], initialized=[], preserved listesinde 12 tablo, Europe/Istanbul. Boş şemada tekrar kurulum kabul ölçütleri sağlandı; dolu kayıtların korunması henüz test edilmedi.
+
+**Kod:** src/v2/DataRepository.js salt okunur temel modülü eklendi (f89a07a852910321a8d59c5771417d6c513a8126); uzak kaynak yeniden okundu. getV2Table_ yalnız şemadaki tablo adlarını kabul eder ve başlık doğrular. readV2Rows_ başlığı hariç tutar, boş tabloda [] döndürür, veri formüllerini ve geçersiz/tekrarlanan birincil anahtarları reddeder, satırları alan adıyla nesneye dönüştürür. testDevRepositoryRead 12 tabloyu ve bilinmeyen tablo reddini kontrol eder; kayıt içeriği günlüğe yazılmaz.
+
+**Sınırlılıklar:** Henüz DEV ortamında çalıştırılmadı; boş olmayan tablo, PK hataları, formüller, performans, FK/UQ, yazma, yetkilendirme ve eşzamanlı veri tutarlılığı test edilmedi. İlk okuma tasarımı tablo taramasıdır; doğrudan istemciye açılmaz. Sonraki adım: DEV smoke test, geliştiricinin birincil anahtar arama fonksiyonunu yazması ve sentetik kayıtlarla doğrulaması.
