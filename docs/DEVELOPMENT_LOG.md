@@ -731,3 +731,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Test:** tests/unit/user-insert.test.cjs eklendi (047376ebd66b3d6ed683b6bb121122e4b1dc70fb), uzak kaynak yeniden okundu. 13 senaryo; gerçek yerel Schema.js ve DataRepository.js kaynakları VM'de sahte Sheets/LockService ile çalıştırılır. Geçerli ekleme, mevcut kayıt koruma, PK/UQ, apostrof ve formül reddi, geçersiz rol, desteklenmeyen tablo, kilit zaman aşımı, yazma/flush hataları, değer/formül geri okuma hataları. Kilit bırakılması ve yazma sırası kontrol edilir. Hata sonrası otomatik rollback varsayılmaz.
 
 **Durum:** Testler henüz çalıştırılmadı, uzak DataRepository.js henüz INSERT içermiyor. Yerel değişiklik korunarak rebase/autostash ile test dosyası çekilecek; sözdizimi ve iki test dosyası çalıştırılacak. Gerçek Sheets yazımı, eşzamanlılık ve yetkilendirme henüz doğrulanmadı.
+
+## LOG-076 — 2026-12-10
+**Konu:** Users INSERT ve doğrulama birim testleri.
+
+**Gerçekleşen:** git pull --rebase --autostash origin develop ile cb92285..29d0f70 senkronizasyonu başarılı, yerel değişiklikler geri uygulandı. node --check hata vermedi. node --test tests/unit/user-validation.test.cjs tests/unit/user-insert.test.cjs sonucunda tests=33, pass=33, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=83.3015. Önceki 20 doğrulama ve yeni 13 INSERT senaryosu başarılı.
+
+**Sonuç:** Taklit Sheets ve LockService ile PK/UQ reddi, geçerli yazma, kayıt koruma, kilit kapsamı, flush sırası ve hata durumunda kilidin bırakılması doğrulandı. Geri okuma hatasında yazılmış kaydın kalabileceği test sözleşmesinde açıkça gösterildi; otomatik rollback yoktur. 83.3015 ms yerel toplam test süresidir, gerçek Sheets performansı değildir.
+
+**Durum:** INSERT kaynak kodu henüz yerel çalışma kopyasında; uzak kaynak ve gerçek DEV Sheets yazımı henüz doğrulanmadı. Sonraki adım: yerel değişikliği commit/push, uzak kaynak kontrolü, gerçek DEV entegrasyon testi. Eşzamanlılık, kesinti sonrası uzlaştırma ve yetkilendirme açık kalmaktadır.
