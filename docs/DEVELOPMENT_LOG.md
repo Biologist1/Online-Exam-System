@@ -808,3 +808,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınır:** Owner testlerinde repository taklit edilmiştir; gerçek Sheets üzerinde sınav FK entegrasyonu ve gerçek kullanıcı kimlik doğrulaması henüz test edilmedi. Süre bütün Node test koşusuna aittir. Yeni owner fonksiyonu henüz uzak kaynakta değildir. Sınav kaydı yazımı henüz uygulanmadı.
 
 **Sonraki adım:** ExamService.js commit/push, ardından aynı kilit altında sınav ve ilk sürüm kayıtlarının yazılması için Sheets API batchUpdate yaklaşımı.
+
+## LOG-085 — 2026-12-10
+**Konu:** Öğretmen önkoşulu uzak kaynak doğrulaması ve atomik batch altyapısı.
+
+**Gerçekleşen:** 63b70d4 yerel commit rebase sonrası 0e3b1c5 olarak uzak develop dalına gönderildi; git status --short boş. ExamService.js uzak içerik yeniden okundu (blob f17d03cafdd983bcf80b2819e7ee258704581969). LF/CRLF uyarısı aktarımı engellemedi. Google Sheets batchUpdate resmi belgeleri (https://developers.google.com/workspace/sheets/api/guides/batch ve https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/batchUpdate) atomik alt istek uygulamasını doğruluyor. Apps Script advanced Sheets v4 manifest kaydı eklendi (619793f; Drive v3 korundu). BatchChecks.js (5f5839f) iki geçici DEV sekmesinde geçerli iki alt yazım, hatalı ikinci alt istek ve kısmi yazım olmaması için 3 kontrol içeriyor; geçici sekmeler temizlenir.
+
+**Sınır:** Test henüz çalıştırılmadı. Advanced Sheets yetkilendirmesi veya Cloud API etkinleştirmesi gerekebilir. Ağ kesintisinde işlem sonucu belirsiz kalabilir; API atomikliği idempotans değildir. Gerçek sınav oluşturma fonksiyonu henüz yoktur. Test sırasında başka DEV yazıcısı çalıştırılmamalıdır.
