@@ -77,3 +77,72 @@ function testDevCoreConnection() {
   console.log(JSON.stringify(result));
   return result;
 }
+
+/**
+ * Explicit DEV-only schema installation. No tab deletion, no data clearing.
+ * Re-running preserves valid headers and records; unknown layouts fail closed.
+ */
+function initializeDevCoreSchema() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = openDevCoreDatabase_();
+    const schema = getV2Schema_();
+    const names = Object.keys(schema);
+    const sheets = ss.getSheets();
+    const placeholder = ss.getSheetByName('Sayfa1');
+    const isEmpty = sheet => sheet.getLastRow() === 0 && sheet.getLastColumn() === 0;
+
+    // Validate the existing layout before making any changes.
+    for (const sheet of sheets) {
+      const name = sheet.getName();
+      if (name === 'Sayfa1' && sheets.length === 1 && isEmpty(sheet)) continue;
+      if (!names.includes(name)) throw new Error('Unexpected tab: ' + name);
+      if (!isEmpty(sheet)) validateV2Header_(sheet, schema[name]);
+      if (sheet.getMaxColumns() < schema[name].length) {
+        throw new Error('Insufficient columns: ' + name);
+      }
+    }
+
+    if (Session.getScriptTimeZone() !== 'Europe/Istanbul') {
+      throw new Error('Unexpected script time zone.');
+    }
+    if (ss.getSpreadsheetTimeZone() !== 'Europe/Istanbul') {
+      ss.setSpreadsheetTimeZone('Europe/Istanbul');
+    }
+    const created = [];
+    const initialized = [];
+    const preserved = [];
+    if (placeholder) {
+      placeholder.setName('Users');
+      created.push('Users');
+    }
+    for (const name of names) {
+      let sheet = ss.getSheetByName(name);
+      if (!sheet) {
+        sheet = ss.insertSheet(name);
+        created.push(name);
+      }
+      if (isEmpty(sheet)) {
+        const fields = schema[name];
+        sheet.getRange(1, 1, 1, fields.length).setValues([fields]);
+        sheet.setFrozenRows(1);
+        initialized.push(name);
+      } else {
+        validateV2Header_(sheet, schema[name]);
+        preserved.push(name);
+      }
+    }
+    SpreadsheetApp.flush();
+    if (ss.getSpreadsheetTimeZone() !== 'Europe/Istanbul') {
+      throw new Error('Spreadsheet time zone not verified.');
+    }
+    const verified = verifyDevCoreSchema();
+    console.log(JSON.stringify({environment: 'DEV', status: 'SCHEMA_INITIALIZED',
+      timeZone: ss.getSpreadsheetTimeZone(), created, initialized, preserved,
+      tableCount: verified.tableCount, columnCount: verified.columnCount}));
+    return verified;
+  } finally {
+    lock.releaseLock();
+  }
+}
