@@ -722,3 +722,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Karar:** Users INSERT için tablo kapsamı ve kayıt doğrulaması, ScriptLock, mevcut PK/UQ kontrolü, tek satır yazımı, flush ve tip/değer geri okuması. Metin alanları düz metin biçiminde, active boolean olarak saklanacak. Başlangıç apostrofu ilk DEV iterasyonunda reddedilecek; veri dönüşümü olasılığı gerçek yazma testinde gözlenecek. Google Apps Script Range.setValues ve Lock.releaseLock resmi belgeleri incelendi (https://developers.google.com/apps-script/reference/spreadsheet/range, https://developers.google.com/apps-script/reference/lock/lock).
 
 **Durum:** INSERT kaynak kodu henüz uzak depoya eklenmedi. Geliştirici yerel iskelette PK ve UQ kontrolünü tamamlayacak; henüz yazma testi yok. Otomatik geri alma, eşzamanlı insert ve yetkilendirme ayrıca ele alınacak.
+
+## LOG-075 — 2026-12-10
+**Konu:** Users INSERT yerel düzenleme ve birim test hazırlığı.
+
+**Gerçekleşen:** İlk yerel düzenlemede fiziksel yazma kodu identity_subject kontrol bloğuna yanlış yerleşti; tam fonksiyonla düzeltme sırasında iki insertV2Record_ tanımı oluştu (139 ve 209. satırlar). İki tanımın eşitliğini denetleyen ve geçici yedek alan PowerShell düzeltmesi sonrasında kullanıcı tek tanım bulunduğunu bildirdi. Tek tanım sayısı doğrulandı; kalan yerel kaynak bütünü henüz görülmedi. Bundan sonra elle Not Defteri düzenlemesi yerine GitHub ve kontrollü PowerShell işlemleri tercih edilecek.
+
+**Test:** tests/unit/user-insert.test.cjs eklendi (047376ebd66b3d6ed683b6bb121122e4b1dc70fb), uzak kaynak yeniden okundu. 13 senaryo; gerçek yerel Schema.js ve DataRepository.js kaynakları VM'de sahte Sheets/LockService ile çalıştırılır. Geçerli ekleme, mevcut kayıt koruma, PK/UQ, apostrof ve formül reddi, geçersiz rol, desteklenmeyen tablo, kilit zaman aşımı, yazma/flush hataları, değer/formül geri okuma hataları. Kilit bırakılması ve yazma sırası kontrol edilir. Hata sonrası otomatik rollback varsayılmaz.
+
+**Durum:** Testler henüz çalıştırılmadı, uzak DataRepository.js henüz INSERT içermiyor. Yerel değişiklik korunarak rebase/autostash ile test dosyası çekilecek; sözdizimi ve iki test dosyası çalıştırılacak. Gerçek Sheets yazımı, eşzamanlılık ve yetkilendirme henüz doğrulanmadı.
