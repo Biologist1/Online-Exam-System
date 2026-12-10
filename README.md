@@ -24,4 +24,7 @@ Analiz → tasarım → uygulama → test → commit → geliştirme günlüğü
 
 - [Geliştirme günlüğü](docs/DEVELOPMENT_LOG.md)
 
-Planlanan özellikler tamamlanmış olarak gösterilmez. Yapay zekâ destekli çalışmalar açıkça belgelenir.
+Planlanan özellikler tamamlanmış olarak gösterilmez. Test sonuçları ve doğrulama sınırları geliştirme günlüğünde tutulur.
+
+## Kullanılan araçlar ve katkılar
+Proje kapsamında ChatGPT kaynak kod incelemesi, V1 anonimleştirme, mimari ve veri modeli taslakları, gereksinimler, V2 kod ve test örnekleri ile dokümantasyon ve GitHub işlemlerinde kullanıldı. Yerel kurulum ve gerçek DEV yürütmelerinin kanıtları geliştirme günlüğünde belirtilir. Akademik teslimde kullanım kapsamı ve geliştiricinin kendi katkısı ders kılavuzuna uygun olarak açıklanmalıdır.
