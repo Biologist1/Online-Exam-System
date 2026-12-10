@@ -13,3 +13,23 @@ function validateV2DraftInput_(title, durationSec) {
 
   return {title: normalizedTitle, duration_sec: durationSec};
 }
+
+function requireV2ActiveTeacher_(ownerId) {
+  if (typeof ownerId !== 'string' ||
+      !ownerId.trim() ||
+      ownerId !== ownerId.trim()) {
+    throw new Error('INVALID_OWNER_ID');
+  }
+
+  const owner = findV2Record_('Users', ownerId);
+
+  if (!owner) {
+    throw new Error('OWNER_NOT_FOUND');
+  }
+
+  if (owner.role !== 'TEACHER' || owner.active !== true) {
+    throw new Error('OWNER_NOT_ACTIVE_TEACHER');
+  }
+
+  return owner;
+}
