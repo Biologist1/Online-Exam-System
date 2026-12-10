@@ -206,3 +206,35 @@ function insertV2Record_(tableName, record) {
     lock.releaseLock();
   }
 }
+
+/** Build a typed Sheets API request; no I/O, lock or business validation here. */
+function buildV2UpdateRowRequest_(sheetId, rowIndex, fields, record) {
+  if (!Number.isInteger(sheetId) || sheetId < 0 ||
+      !Number.isInteger(rowIndex) || rowIndex < 1) {
+    throw new Error('INVALID_BATCH_COORDINATE');
+  }
+  if (!Array.isArray(fields) || !fields.length ||
+      fields.some(f => typeof f !== 'string' || !f.trim()) ||
+      new Set(fields).size !== fields.length) {
+    throw new Error('INVALID_BATCH_FIELDS');
+  }
+  if (!record || typeof record !== 'object' || Array.isArray(record) ||
+      Object.keys(record).length !== fields.length ||
+      !fields.every(f => Object.prototype.hasOwnProperty.call(record, f))) {
+    throw new Error('INVALID_BATCH_RECORD');
+  }
+  const values = fields.map(field => {
+    const value = record[field];
+    let typed;
+    if (typeof value === 'string') typed = {stringValue: value};
+    else if (typeof value === 'number' && Number.isFinite(value)) typed = {numberValue: value};
+    else if (typeof value === 'boolean') typed = {boolValue: value};
+    else throw new Error('INVALID_BATCH_CELL_VALUE');
+    return {userEnteredValue: typed};
+  });
+  return {updateCells: {
+    start: {sheetId, rowIndex, columnIndex: 0},
+    rows: [{values}],
+    fields: 'userEnteredValue'
+  }};
+}
