@@ -632,3 +632,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Kod:** Schema.js initializeDevCoreSchema fonksiyonu eklendi (6f6b3e8971d228faacf51129205c313b5c86c47e), uzak içerik yeniden okundu. Script lock altında mevcut düzen önceden doğrulanır; yalnız tek ve boş Sayfa1 Users olarak yeniden adlandırılır; eksik tablolar oluşturulur; boş tablolara başlık yazılır; geçerli başlıklı tablolar korunur. Beklenmeyen sekme veya başlık hatasında işlem reddedilir. Sekme/satır silme ve veri temizleme yoktur. Script ve e-tablo zaman dilimi kontrolü ve son şema doğrulaması eklenmiştir. Referans: https://developers.google.com/apps-script/reference/spreadsheet/spreadsheet#setSpreadsheetTimeZone(String) ve https://developers.google.com/apps-script/reference/spreadsheet/sheet.
 
 **Kabul:** İlk kurulumda 12 tablo/82 sütun/0 veri satırı, Europe/Istanbul; ikinci çalıştırmada created=[] ve initialized=[], 12 korunmuş tablo; bağımsız Sheets doğrulaması. Kurulum işlemi Sheets üzerinde atomik değildir, yarıda kesilirse geçerli kısmi düzen üzerinden yeniden denenebilir; gerçek tekrar çalıştırma henüz test edilmedi. PK/FK/UQ, yetkilendirme ve veri erişim işlemleri henüz uygulanmadı.
+
+## LOG-065 — 2026-12-10
+**Konu:** V2 fiziksel şemanın ilk kurulumu ve bağımsız doğrulaması.
+
+**Gerçekleşen:** initializeDevCoreSchema 16:24:58–16:25:12 arasında tamamlandı. 16:25:11 SCHEMA_VERIFIED: 12 tablo, 82 sütun, her tabloda 0 veri satırı. SCHEMA_INITIALIZED: Europe/Istanbul; created ve initialized listelerinde Users, Exams, ExamVersions, Questions, ExamRuns, Enrollments, Attempts, Answers, Results, Events, Reports, Jobs; preserved=[].
+
+**Bağımsız doğrulama:** Sheets metadata 12 beklenen sekmeyi, Europe/Istanbul saat dilimini ve her sekmede bir dondurulmuş başlık satırını doğruladı. V2_DATA_MODEL.md üzerinden türetilen 82 başlık ile her sekmenin ilk satırı birebir eşleşti; kontrol edilen ikinci satırlar boş. Tam veri satırı sayısı Apps Script çıktısından alınmıştır. Fiziksel grid her sekmede 1000x26; 82 sayısı toplam şema alanıdır, tahsisli grid sütunu değildir.
+
+**Sonuç:** İlk kurulum kabul ölçütleri başarılı. Tekrar çalıştırma ve mevcut kayıtları koruma davranışları henüz sınanmadı. PK/FK/UQ ve yetki kontrolleri henüz uygulanmadı.
+
+**Sonraki adım:** initializeDevCoreSchema fonksiyonunu ikinci kez çalıştırıp created=[], initialized=[], preserved listesinde 12 tablo ve değişmeyen şema doğrulamasını gözlemek. Ardından DataRepository modülünün okuma/yazma tasarımı ve sentetik kayıt testleri.
