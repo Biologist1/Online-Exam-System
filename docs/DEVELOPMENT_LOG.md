@@ -424,3 +424,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Karar:** Yerel saatle yürütülen sınavlarda tarih/saat işlemlerinin tutarlılığı için manifestin hedef saat dilimi Europe/Istanbul olarak belirlendi. `src/v2/appsscript.json` dosyası develop dalına eklendi ve uzak içerik okunarak doğrulandı. Diğer manifest ayarları korundu. Bu değişiklik tek başına sınav süre yönetiminin doğruluğunu garanti etmez; mutlak zaman temelli süre denetimleri ayrıca test edilecektir.
 
 **Durum:** Manifest sürüm kontrolüne alındı. Düzeltilmiş manifestin DEV projesine aktarımı ve gerçek ortamda saat dilimi doğrulaması henüz yapılmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-043 — 2026-12-10
+**Konu:** Manifest aktarımı ve Deney 004 — eşzamanlı rapor güncelleme testinin tasarımı.
+
+**Gerçekleşen:** Hedef DEV kimliği koşuluyla yapılan push, manifest üzerine yazma onayı sonrasında 13:52:02'de dört dosyanın aktarılmasıyla tamamlandı. Saat dilimi ayarının çalışma zamanındaki değeri henüz doğrulanmadı. ReportService.js dosyasına istek kimliği, kilit talep/alım/bırakma başlangıcı ve bekleme süresi ölçümü eklendi. ConcurrencyChecks.js dosyasında iki bağımsız manuel çalıştırmayı ortak başlangıç zamanında buluşturan test fonksiyonları hazırlandı. Her iki dosyanın uzak depo içeriği okundu. Bekleme yalnızca deney düzeneğinde, kilit alınmadan önce yapılır. Yeni tetikleyici veya web dağıtımı oluşturulmadı.
+
+**Kabul ölçütleri:** Hazırlık fonksiyonunda script ve e-tablo saat dilimleri Europe/Istanbul olmalı. İki ayrı istek ortak başlangıç değerini kullanmalı; ikinci kilit talebi birinci kilidin bırakılmaya başlanmasından önce gerçekleşmeli ve ikinci kilit alımı birinci bırakma başlangıcından sonra olmalı. Her iki çağrı UPDATED, matchingFiles=1 ve aynı dosya kimliği ile tamamlanmalı; bağımsız Drive sorgusu tek dosya göstermeli. Gerçek çakışma oluşmazsa deney sonuçsuz kabul edilip tekrarlanacak.
+
+**Sınırlılık:** Deney önceden var olan tek raporun iki eşzamanlı güncellemesini kapsar; boş klasörde eşzamanlı ilk oluşturma, farklı kullanıcılar, yük ve kesinti senaryoları ayrıca test edilmelidir. Kod henüz DEV'e aktarılmadı veya çalıştırılmadı. Üretim sistemi değiştirilmedi.
