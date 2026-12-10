@@ -505,3 +505,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** LOG-050'de doğrulanan iki eşzamanlı rapor güncellemesi deneyinin temizlik aşaması tamamlandı. 10 saniyelik kilit zaman aşımı sınırına yakın bekleme gözlemi nedeniyle bir sonraki deney, kilit alınamadığında mevcut raporun korunması ve sonraki isteğin çalışabilmesi üzerine odaklanacaktır.
 
 **Sınırlılık:** Bu kontrol yalnızca ilgili test tetikleyicilerini kapsar. Üretim sistemi değiştirilmedi.
+
+## LOG-052 — 2026-12-10
+**Konu:** Deney 005 — Kilit zaman aşımı ve hata toleransı test düzeneği.
+
+**Gerçekleşen:** ReportService.js içindeki 10000 ms waitLock çağrısı tryLock ile değiştirilerek kilit alınamadığında kritik bölgeye girmeden REPORT_LOCK_TIMEOUT hata kodu ve ölçüm çıktısı üretilmesi sağlanacak şekilde kod düzenlendi. TimeoutChecks.js dosyasında iki tek seferlik DEV tetikleyicisi, ortak başlangıç, 20000 ms kilit tutan HOLDER ve gerçek rapor fonksiyonunu çağıran CONTENDER rolleri tanımlandı. CONTENDER aynı deney kimliğine ait kilit alım işaretini doğrular; yalnız beklenen hata kodunu kabul eder. Uzak dosyalar yeniden okunarak doğrulandı. Kaynak commitleri 0a6e06d7e80e5eb2a20acb7e3c316c6b4fdb495f ve 0d1c6b5e835fcb8b7325433c9d3a44a1375e1861.
+
+**Deney öncesi referans:** DEV-TEST-001.xlsx, 5400 bayt, MD5 dd9bde43919d5c734bd40bf736653253, son değiştirme zamanı 15:32:20.786 (yerel saat). LOG-049 klasörde tek dosya olduğunu doğrulamıştı. Dosya kimliği depoya eklenmedi.
+
+**Kabul ölçütleri:** Aynı deneyde HOLDER kilidi tutarken CONTENDER kilit istemeli; yaklaşık 10 saniyelik bekleme sonunda REPORT_LOCK_TIMEOUT ve EXPECTED_TIMEOUT alınmalı, zaman aşımı HOLDER bırakma başlangıcından önce olmalı. Bağımsız Drive sorgusunda dosya kimliği, dosya sayısı, MD5 ve değiştirme zamanı referansla aynı kalmalı. Bu kontrol tamamlandıktan sonra cleanupDevTimeoutTest ve ayrı bir testDevReport kurtarma yürütmesi ile kilidin serbest olduğu ve mevcut raporun güncellenebildiği doğrulanmalı.
+
+**Sınırlılık:** Kod henüz DEV ortamına aktarılmadı veya yürütülmedi. Zaman tetikleyicileri kesin zamanda çalışmayabilir; çakışma ölçümle doğrulanacaktır. Bu deney gerçek servis kesintisini veya genel sistem hata toleransını değil, kontrollü kilit zaman aşımını kapsar. Üretim sistemi değiştirilmedi.
