@@ -756,3 +756,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** src/v2/InsertChecks.js eklendi (905a74708f7adf6a31595a9802fc9c1c3afb59dd), uzak içerik yeniden okundu. testDevUsersInsert işlevi boş Users tablosu şartıyla gerçek INSERT yolunu kullanır. İki sentetik kayıt; başında sıfır bulunan kimlik metinleri, UTC ISO tarih, boolean true/false, PK/UQ, rol, formül ve tablo reddi, reddedilen talepler sonrası kayıtların değişmemesi olmak üzere 9 kontrol. Temizlik ayrı kilit altında yalnız tam eşleşen sentetik kayıtları temizler, bilinmeyen/uyuşmayan kayıt varsa durur.
 
 **Sınır:** Test başka DEV yazıcıları olmadan elle yürütülmelidir; eşzamanlı INSERT testi değildir. Beklenmeyen dönüşüm veya hata halinde test kaydı kalabilir, otomatik silme yapılmaz. Test henüz Apps Script ortamına aktarılmadı veya çalıştırılmadı. Üretim değişmedi.
+
+## LOG-079 — 2026-12-10
+**Konu:** Gerçek DEV Users INSERT entegrasyon testi sonuçları.
+
+**Gerçekleşen:** testDevUsersInsert yürütmesi 23:20:50'de başladı, 23:21:01'de USERS_INSERT_OK sonucu verdi ve 23:21:02'de tamamlandı (Europe/Istanbul; günlük saniye çözünürlüğü). passed=9, fixtureCleanup=true. Kontroller: insert_teacher, insert_inactive_student, exact_readback_types_and_values, duplicate_pk, duplicate_identity, invalid_role, formula_rejected, unsupported_table, rejections_preserve_two_records.
+
+**Sonuç:** Gerçek DEV Sheets ortamında iki sentetik kullanıcı yazıldı; metin, baştaki sıfırlar, ISO tarih ve boolean tipleri korundu; PK/UQ ve geçersiz girişler reddedildi. Test kendi kayıtlarının temizlendiğini bildirdi. LOG-076 ile birlikte Users doğrulama/INSERT kapsamında 33 yerel ve 9 entegrasyon kontrolü başarılı. Yaklaşık 12 saniye bütün test yürütmesidir, tek INSERT gecikmesi değildir.
+
+**Sınır:** Sonuç yürütme günlüğüne dayanmaktadır; bağımsız tablo kontrolü henüz yapılmadı. Gerçek eşzamanlı INSERT, kesinti sonrası uzlaştırma ve kimlik doğrulama açık kalmaktadır. Üretime geçilmedi.
+
+**Sonraki adım:** MVP kapsamında Exams ve ExamVersions kayıtlarının doğrulama sözleşmesi, owner_id yabancı anahtarı ve öğretmen rolü kontrolü; ardından taslak sınav oluşturma akışı.
