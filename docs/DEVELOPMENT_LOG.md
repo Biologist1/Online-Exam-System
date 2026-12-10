@@ -565,3 +565,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** Deney 005'in altı kabul ölçütü sağlandı; temizlik aşaması tamamlandı. Kontrollü kilit zaman aşımı sonrasında manuel yeni talep başarılı. Otomatik yeniden deneme, genel servis kesintisi ve yüksek yük henüz test edilmedi. Üretim sistemi değiştirilmedi.
 
 **Sonraki adım:** Deney 006 için mevcut rapora dokunmadan ayrı DEV test raporu kimliği ile eşzamanlı ilk oluşturma senaryosunu tasarlamak; iki talebin aynı dosyaya yönelmesi ve tek CREATE işlemi hedeflenecek.
+
+## LOG-058 — 2026-12-10
+**Konu:** Deney 006 — Eşzamanlı ilk rapor oluşturma deneyinin tasarımı.
+
+**Gerçekleşen:** ReportService.js dosyasında doğrulanmış rapor anahtarına göre dosya adı ve Script Properties anahtarı ayrıştırıldı. Varsayılan DEV-TEST-001.xlsx ve DEV_REPORT_FILE_ID davranışı korundu. ConcurrencyChecks.js dosyasında scheduleDevFirstCreateTest fonksiyonu, her deney için benzersiz DEV-CREATE-<UUID> rapor anahtarı ve iki tek seferlik tetikleyici oluşturacak şekilde mevcut test düzeneği genişletildi. Tetikleyiciler aynı anahtarı gerçek raporlama fonksiyonuna iletir. Yeni raporun bulunmadığı hazırlık aşamasında kontrol edilir. Uzak kaynak içerikleri yeniden okundu. Kaynak commitleri 905a6bdeca9775bf3930aa013fab0c4fdcefaeb8 ve 7df51f9c337e7844937094b5b52733783ceb16cb.
+
+**Kabul ölçütleri:** Başlangıçta yeni rapor anahtarına ait 0 dosya; aynı batchId ve reportKey ile iki farklı requestId; ölçülen kilit rekabeti; tam bir CREATED ve bir UPDATED sonucu; iki sonuçta aynı yeni fileId ve matchingFiles=1; bağımsız Drive sorgusunda yeni anahtara ait tek XLSX. Mevcut DEV-TEST-001.xlsx korunmalı. Eski dosya dahil klasörde iki dosya bulunması beklenir. Deney öncesi mevcut dosya metadata kontrolü: 5400 bayt; MD5 2c27a689f68c9c0df8143430081e428c; değiştirme zamanı 2026-12-10T12:56:39.490Z (UTC).
+
+**Sınırlılıklar:** Kaynak değişikliği henüz DEV ortamında yürütülmedi. 10000 ms kilit sınırı korunduğundan ikinci talep zaman aşımına uğrayabilir; bu durumda iki başarılı işlem kriteri karşılanmaz. Tetikleyici teslim zamanları kesin değildir. Yeni anahtar yalnız sentetik DEV raporları içindir; gerçek sınav oturumu veri modeli veya genel üretim servisi değildir. Mevcut dosya silinmedi; üretim sistemi değiştirilmedi.
