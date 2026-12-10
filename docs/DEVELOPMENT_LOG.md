@@ -695,3 +695,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Kabul ölçütleri:** Geçerli sentetik kayıt ekleme ve tipleriyle geri okuma, yinelenen PK ve identity_subject reddi, eksik/fazla alan ve geçersiz rol/boolean/zaman/e-posta reddi, formül riskli metin reddi, desteklenmeyen tablo reddi, reddedilen işlemlerde satır sayısının korunması. Eşzamanlı insert ve kesinti ayrı senaryolardır.
 
 **Durum:** Sözleşme tanımlandı; INSERT kodu eklenmedi. Geliştirici ilk doğrulama fonksiyonunu yerel kaynakta uygulayacak; kod incelemesi ve testlerden önce DEV'e yazma yolu aktarılmayacak. Yetkilendirme henüz mevcut değildir; üretim dağıtımı yapılmaz.
+
+## LOG-072 — 2026-12-10
+**Konu:** Users kayıt doğrulaması ve yerel birim test hazırlığı.
+
+**Gerçekleşen:** Yerel düzenlemede eksik kapanış parantezi nedeniyle node --check Unexpected end of input verdi; fonksiyon kapanışı düzeltilince kullanıcı kontrolün hata vermediğini bildirdi. İlk rol/boolean doğrulaması git diff üzerinden incelendi. Sonraki genişletilmiş doğrulama için git diff --stat 70 eklenen satır bildirdi; son kaynak içeriği henüz uzak depoya aktarılmadı, bu çıktı tek başına doğruluğu kanıtlamaz.
+
+**Test:** tests/unit/user-validation.test.cjs eklendi (50265c40f6f30e51c97e3c81454ea77294dd86e9); uzak kaynak yeniden okundu. Node test runner ve VM ile gerçek Schema.js ve yerel DataRepository.js yüklenir, Google servisleri çağrılmaz. 20 test: geçerli öğretmen ve pasif öğrenci, rol/boolean, metin, anahtar biçimleri, e-posta, UTC tarih, formül başlangıçları ve kontrol karakterleri, eksik/fazla alan, geçersiz kayıt tipleri. Sonuçlar henüz ölçülmedi.
+
+**Sonraki adım:** Yerel düzenlemeyi koruyarak git pull --ff-only origin develop, node --check ve node --test tests/unit/user-validation.test.cjs yürütmek. Testler geçmeden commit/push veya DEV aktarımı yapılmayacak. INSERT ve tekillik kontrolü henüz uygulanmadı.
