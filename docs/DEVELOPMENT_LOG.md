@@ -799,3 +799,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** 82f5881 yerel commit rebase sonrası fc9b43e olarak uzak develop dalına gönderildi; git status --short boş. ExamService.js uzak içeriği yeniden okundu (blob 2f68de284fe7b27c535807c1b560d5dd7cfb9dee), süre kuralı mevcut. tests/unit/exam-owner.test.cjs (23d8f02) ile 8 yeni test tanımlandı: aktif öğretmen, eksik kayıt, pasif öğretmen, öğrenci, boolean olmayan active, bilinmeyen rol, geçersiz kimlik ve repository hatasının iletilmesi.
 
 **Durum:** requireV2ActiveTeacher_ henüz uygulanmadı. Öğretmen önkoşulu veri bütünlüğü kontrolüdür; güvenilir kimlik doğrulaması veya AT-03 tamamlanmış değildir. Yeni testler henüz çalıştırılmadı. Sonraki adım: sunucu içi owner kontrolü ve 56 birim testinin çalıştırılması.
+
+## LOG-084 — 2026-12-10
+**Konu:** Aktif öğretmen ve yabancı anahtar önkoşulu birim testleri.
+
+**Gerçekleşen:** fc9b43e..4cf2d82 senkronizasyonu başarılı. requireV2ActiveTeacher_ yerel ExamService.js dosyasına eklendi; geçersiz owner ID, eksik kullanıcı, aktif olmayan öğretmen ve öğretmen dışındaki roller reddedilir. node --check başarılı. node --test tests/unit: tests=58, pass=58, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=258.2415. Dağılım: 20 Users doğrulaması, 13 Users INSERT, 15 sınav girdi doğrulaması, 8 owner kontrolü ve 2 tarihsel V1 raporlama regresyonu. V1 simülasyonunda 100 rapor/geçici sekme/sleep; adayda her biri 0.
+
+**Sınır:** Owner testlerinde repository taklit edilmiştir; gerçek Sheets üzerinde sınav FK entegrasyonu ve gerçek kullanıcı kimlik doğrulaması henüz test edilmedi. Süre bütün Node test koşusuna aittir. Yeni owner fonksiyonu henüz uzak kaynakta değildir. Sınav kaydı yazımı henüz uygulanmadı.
+
+**Sonraki adım:** ExamService.js commit/push, ardından aynı kilit altında sınav ve ilk sürüm kayıtlarının yazılması için Sheets API batchUpdate yaklaşımı.
