@@ -525,3 +525,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonraki işlem:** scheduleDevTimeoutTest fonksiyonu bir kez çalıştırılacak; iki tek seferlik tetikleyici, 20000 ms kilit tutma süresi, 10000 ms kilit bekleme sınırı ve ortak başlangıç zamanı kontrol edilecek. Deney bitiminde HOLDER ve CONTENDER günlükleri karşılaştırılacak. Raporun dosya kimliği, MD5 özeti ve değiştirme zamanı kurtarma çalıştırmasından önce bağımsız olarak doğrulanacak.
 
 **Durum:** Kaynak aktarımı doğrulandı. Zaman aşımı, dosyanın değişmeden korunması ve kurtarma testi henüz doğrulanmadı. Üretim sistemi değiştirilmedi.
+
+## LOG-054 — 2026-12-10
+**Konu:** Deney 005 — Kontrollü kilit zaman aşımı deneyinin başlatılması.
+
+**Gerçekleşen:** scheduleDevTimeoutTest yürütmesi 15:44:51–15:44:55 arasında tamamlandı. Fonksiyon çıktısında batchId=4c825a77-5739-4c9a-90cc-649ae77202a2, triggerCount=2, holdMs=20000, timeoutMs=10000 ve startLocal=2026-12-10 15:47:52.374 değerleri görüldü.
+
+**Durum:** Hazırlık ve tetikleyici oluşturma doğrulandı. HOLDER ve CONTENDER yürütmeleri, beklenen zaman aşımı, dosya bütünlüğü ve kurtarma henüz doğrulanmadı. Gerçek tamamlanma zamanı Google servislerinin çalışma süresine bağlıdır.
+
+**Sonraki adım:** İki devTimeoutTrigger yürütmesinin tamamlanmış günlüklerini incelemek, kurtarma çalıştırmasından önce mevcut Excel dosyasının MD5 özeti, değiştirme zamanı, kimliği ve klasördeki dosya sayısını doğrulamak. Üretim sistemi değiştirilmedi.
