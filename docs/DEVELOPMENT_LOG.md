@@ -545,3 +545,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** Kontrollü kilit zaman aşımı ve mevcut raporun korunması kriterleri sağlandı. Genel hata toleransı, servis kesintisi ve otomatik yeniden deneme bu deneyle kanıtlanmış değildir. Tetikleyici temizliği ve ayrı kurtarma yürütmesi bekleniyor. Üretim sistemi değiştirilmedi.
 
 **Sonraki adım:** cleanupDevTimeoutTest ile deney durumunu temizlemek; ardından testDevReport fonksiyonunu ayrı çalıştırarak kilit alımını, UPDATED sonucunu ve dosya tekilliğini doğrulamak.
+
+## LOG-056 — 2026-12-10
+**Konu:** Deney 005 — Kurtarma aşamasında yanlış fonksiyon seçimi.
+
+**Gözlem:** 15:51:20 başlangıçlı cleanupDevConcurrencyTest yürütmesi removedTestTriggers=0 çıktısıyla tamamlandı. 15:51:49 tarihinde testDevConcurrentReport fonksiyonu Prepare a fresh concurrency test first hatası verdi. Bu fonksiyonlar Deney 004 düzeneğine aittir; Deney 005 kurtarma testi yerine geçmez.
+
+**Düzeltme:** Önce cleanupDevTimeoutTest, ardından testDevReport fonksiyonu çalıştırılacak. Zaman aşımı deneyi yeniden başlatılmayacak.
+
+**Durum:** Deney 005 için temizlik ve kurtarma doğrulaması bekleniyor. Yanlış fonksiyon seçimi rapor servisinin kurtarma başarısızlığı olarak değerlendirilmedi.
