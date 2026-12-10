@@ -781,3 +781,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** V2_DATA_MODEL ve V2_REQUIREMENTS incelendi. docs/V2_EXAM_DRAFT_CONTRACT.md (c9ff6e1) ile başlık, süre, aktif öğretmen FK, DRAFT ilk sürüm, POINTS_ONLY puanlama, sunucu UUID/UTC tarih ve iki tablo yazma kuralları tanımlandı. src/v2/ExamService.js (17a9e6b) başlık doğrulama iskeleti; tests/unit/exam-draft-validation.test.cjs (d4dabb5) 15 test senaryosu. Süre doğrulaması yerel olarak tamamlanacak. Sınırlar ilk MVP tasarım tercihidir.
 
 **Durum:** Sınav oluşturma, FK kontrolü, Sheets batch yazımı ve gerçek yetkilendirme henüz uygulanmadı. Yeni testler henüz çalıştırılmadı. Bir sonraki iş süre doğrulaması, 15 yeni + 33 mevcut birim testi ve aktif öğretmen kontrolü.
+
+## LOG-082 — 2026-12-10
+**Konu:** Sınav girdi doğrulaması birim testleri.
+
+**Gerçekleşen:** b689934..bb0a018 senkronizasyonu başarılı. ExamService.js süre kontrolü Number.isInteger ve 60–10800 dahil sınırları ile tamamlandı. node --check hata vermedi. Üç birim test dosyası birlikte yürütüldü: tests=48, pass=48, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=108.1737. Yeni 15 sınav girdisi kontrolü ve önceki 33 Users kontrolü geçti.
+
+**Ek kanıt:** Daha önceki Users INSERT aktarımının terminal çıktısı da paylaşıldı: 0047582 yerel commit, rebase sonrası bf97644 uzak develop, temiz git status; DEV clasp push 23:17:56'da 10 dosya. Bunlar LOG-077/079'daki uzak kaynak ve entegrasyon sonucunu destekler.
+
+**Sınır:** ExamService.js süre kontrolü henüz yerel değişikliktir. 108.1737 ms toplam Node test süresi, gerçek servis gecikmesi değildir. Sınav oluşturma, öğretmen FK/rol kontrolü ve gerçek kimlik doğrulaması henüz uygulanmadı.
+
+**Sonraki adım:** ExamService.js commit/push ve aktif öğretmen önkoşulu testleri.
