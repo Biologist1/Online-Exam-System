@@ -49,4 +49,4 @@ Users 1:N Exams; Exams 1:N ExamVersions; ExamVersions 1:N Questions ve ExamRuns;
 ## Açık konular ve doğrulama
 Kimlik sağlayıcı, kesin teslim politikası, saklama süreleri ve puan gösterim yetkileri belirlenmemiştir. Model öneridir; gerçek veri tabanı, sekmeler, kod ve testler henüz oluşturulmadı. İlk uygulanacak deney: AT-02 için V1 global rapor çağrısının Node ortamında taklit servisle regresyon testi; daha sonra ayrı DEV ortamında gerçek entegrasyon testi.
 
-Yapay zekâ katkısı: ChatGPT kaynak kod incelemesinden hareketle veri modeli taslağını hazırladı; uygulama ve kullanıcı doğrulaması beklenmektedir.
+**Taslak durumu:** Uygulama ve geliştirici doğrulaması beklenmektedir.
