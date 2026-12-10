@@ -833,3 +833,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** DEV Advanced Sheets v4 erişimi ve deney koşullarında batch atomikliği doğrulandı. Yaklaşık 5 saniye tüm deneyin yürütme süresidir, tek API çağrısı gecikmesi değildir. Sonuç kullanıcı tarafından paylaşılan yürütme günlüğüne dayanır. Ağ kesintisi, eşzamanlı yazım, yeniden deneme ve gerçek sınav kayıtlarının bütünlüğü henüz sınanmadı.
 
 **Sonraki adım:** Exams ve ExamVersions için tek batchUpdate isteğinde iki satır hazırlayan, açık veri tiplerini kullanan iç yardımcı ve testleri; ardından createV2DraftExam_ iş akışı.
+
+## LOG-088 — 2026-12-10
+**Konu:** Atomik sınav kaydı için tipli API satır isteği hazırlığı.
+
+**Gerçekleşen:** tests/unit/batch-row.test.cjs (320cd54) altı birim testi içeriyor. DataRepository.js içine saf buildV2UpdateRowRequest_(sheetId, rowIndex, fields, record) yardımcısı eklendi (fa9109d); uzak kaynak tekrar okundu. Şema sırası, tam alan kümesi, sıfır tabanlı koordinatlar ve başlık satırına yazmama kontrolü; metin, sonlu sayı, boolean için stringValue/numberValue/boolValue kullanılır. Formül benzeri metin formulaValue olarak gönderilmez. Yardımcı yalnız istek nesnesi üretir; veri yazmaz, kilit almaz ve iş kuralı doğrulamaz.
+
+**Sınır:** Gerçek Sheets veri dönüşümü, boş string davranışı, kapasite, yetki/FK/PK kontrolü ve atomik sınav oluşturma henüz bu yardımcı üzerinden sınanmadı. Altı yeni birim testi henüz çalıştırılmadı. Sonraki adım tüm yerel testlerin yürütülmesi; ardından createV2DraftExam_ servisinin hazırlanması.
