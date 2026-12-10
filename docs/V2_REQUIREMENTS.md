@@ -45,4 +45,4 @@ V1 tarihsel kaynak sürümü (`v1.0.0-baseline`) ve `docs/V1_REVIEW.md` temel al
 ## İzlenebilirlik
 Her uygulama değişikliği ilgili FR/AT kimlikleri, test koşulları ve gerçek test sonuçlarıyla ilişkilendirilir. İlk teknik öncelik raporlama yan etkisinin izole edilmesi ve AT-02 için tekrarlanabilir test hazırlanmasıdır.
 
-Yapay zekâ katkısı: ChatGPT önceki denetim raporundan hareketle gereksinim ve test taslağını hazırladı. Taslak geliştiricinin değerlendirmesine açıktır; testler henüz çalıştırılmadı.
+**Taslak durumu:** Gereksinim ve test taslağı geliştiricinin değerlendirmesine açıktır. Belgenin hazırlanma tarihinde testler henüz çalıştırılmamıştı.
