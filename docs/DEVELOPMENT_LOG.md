@@ -534,3 +534,14 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Durum:** Hazırlık ve tetikleyici oluşturma doğrulandı. HOLDER ve CONTENDER yürütmeleri, beklenen zaman aşımı, dosya bütünlüğü ve kurtarma henüz doğrulanmadı. Gerçek tamamlanma zamanı Google servislerinin çalışma süresine bağlıdır.
 
 **Sonraki adım:** İki devTimeoutTrigger yürütmesinin tamamlanmış günlüklerini incelemek, kurtarma çalıştırmasından önce mevcut Excel dosyasının MD5 özeti, değiştirme zamanı, kimliği ve klasördeki dosya sayısını doğrulamak. Üretim sistemi değiştirilmedi.
+
+## LOG-055 — 2026-12-10
+**Konu:** Deney 005 — Beklenen kilit zaman aşımı ve Excel bütünlüğü.
+
+**Ölçümler:** Aynı batchId=4c825a77-5739-4c9a-90cc-649ae77202a2 deneyinde HOLDER acquiredMs=1796906872557, releaseStartedMs=1796906892589, heldMs=20032; CONTENDER requestId=305fcf8a-62d6-49a1-96cd-df3c8e4bc644, lockRequestedMs=1796906872759, lockTimeoutMs=1796906882824, waitMs=10065, status=REPORT_LOCK_TIMEOUT ve EXPECTED_TIMEOUT, observedMs=1796906882828. İkinci talep kilit alımından 202 ms sonra başladı ve bırakma başlangıcından 9765 ms önce zaman aşımına uğradı. 10000 ms hedefinden 65 ms (%0,65) sapma ölçüldü.
+
+**Bağımsız doğrulama:** Drive metadata ve klasör sorgusu DEV-TEST-001.xlsx dosyasının kimliğinin korunduğunu, klasörde tek dosya bulunduğunu, boyutun 5400 bayt, MD5 özetinin dd9bde43919d5c734bd40bf736653253 ve değiştirme zamanının 15:32:20.786 (yerel saat) olarak değişmeden kaldığını doğruladı. LOG-052 referansıyla eşleşti.
+
+**Sonuç:** Kontrollü kilit zaman aşımı ve mevcut raporun korunması kriterleri sağlandı. Genel hata toleransı, servis kesintisi ve otomatik yeniden deneme bu deneyle kanıtlanmış değildir. Tetikleyici temizliği ve ayrı kurtarma yürütmesi bekleniyor. Üretim sistemi değiştirilmedi.
+
+**Sonraki adım:** cleanupDevTimeoutTest ile deney durumunu temizlemek; ardından testDevReport fonksiyonunu ayrı çalıştırarak kilit alımını, UPDATED sonucunu ve dosya tekilliğini doğrulamak.
