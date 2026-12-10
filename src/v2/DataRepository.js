@@ -66,3 +66,73 @@ function findV2Record_(tableName, id) {
 
   return rows.find(row => row[primaryKey] === id) || null;
 }
+
+function validateV2UserRecord_(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)) {
+    throw new Error('INVALID_RECORD');
+  }
+
+  const fields = getV2Schema_().Users;
+
+  // 1. Eksik ve fazla alan kontrolü
+  if (
+    Object.keys(record).length !== fields.length ||
+    !fields.every(field =>
+      Object.prototype.hasOwnProperty.call(record, field))
+  ) {
+    throw new Error('INVALID_RECORD_FIELDS');
+  }
+
+  // 2. Metin alanlarının doğrulanması
+  const textFields = fields.filter(field => field !== 'active');
+
+  for (const field of textFields) {
+    const value = record[field];
+
+    if (typeof value !== 'string' || !value.trim()) {
+      throw new Error('INVALID_FIELD: ' + field);
+    }
+
+    // 3. Formül enjeksiyonu kontrolü
+    if (/^[=+\-@]/.test(value.trim()) || /[\r\n\t]/.test(value)) {
+      throw new Error('UNSAFE_TEXT: ' + field);
+    }
+  }
+
+  // 4. Birincil anahtar kontrolü
+  if (record.user_id !== record.user_id.trim()) {
+    throw new Error('INVALID_PRIMARY_KEY');
+  }
+
+  // 5. Kullanıcı kimliği kontrolü
+  if (record.identity_subject !== record.identity_subject.trim()) {
+    throw new Error('INVALID_IDENTITY_SUBJECT');
+  }
+
+  // 6. Rol kontrolü
+  if (!['TEACHER', 'STUDENT'].includes(record.role)) {
+    throw new Error('INVALID_ROLE');
+  }
+
+  // 7. Boolean kontrolü
+  if (typeof record.active !== 'boolean') {
+    throw new Error('INVALID_ACTIVE');
+  }
+
+  // 8. E-posta biçimi kontrolü
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(record.email)) {
+    throw new Error('INVALID_EMAIL');
+  }
+
+  // 9. UTC ISO 8601 tarih kontrolü
+  const date = new Date(record.created_at);
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.toISOString() !== record.created_at
+  ) {
+    throw new Error('INVALID_CREATED_AT');
+  }
+
+  return true;
+}
