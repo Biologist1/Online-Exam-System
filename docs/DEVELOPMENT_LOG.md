@@ -740,3 +740,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** Taklit Sheets ve LockService ile PK/UQ reddi, geçerli yazma, kayıt koruma, kilit kapsamı, flush sırası ve hata durumunda kilidin bırakılması doğrulandı. Geri okuma hatasında yazılmış kaydın kalabileceği test sözleşmesinde açıkça gösterildi; otomatik rollback yoktur. 83.3015 ms yerel toplam test süresidir, gerçek Sheets performansı değildir.
 
 **Durum:** INSERT kaynak kodu henüz yerel çalışma kopyasında; uzak kaynak ve gerçek DEV Sheets yazımı henüz doğrulanmadı. Sonraki adım: yerel değişikliği commit/push, uzak kaynak kontrolü, gerçek DEV entegrasyon testi. Eşzamanlılık, kesinti sonrası uzlaştırma ve yetkilendirme açık kalmaktadır.
+
+## LOG-077 — 2026-12-10
+**Konu:** INSERT uzak kaynak doğrulaması ve dal ayrımı.
+
+**Gerçekleşen:** develop dalındaki DataRepository.js yeniden okundu; tek insertV2Record_ tanımı ve LOG-076 birim testlerine konu olan kilit, PK/UQ, veri yazma ve geri okuma kontrolleri mevcut. Uzak dosya blob kimliği db8326ba8312f1a7a5d8d17dcf0c7392d1468d1d. Yerel push terminal çıktısı paylaşılmadığından commit kimliği veya çalışma ağacının temizliği hakkında çıkarım yapılmadı.
+
+**Dal ayrımı:** main dalındaki günlük LOG-026, develop dalındaki günlük bu kayıt öncesinde LOG-076 ile sonlanmaktadır. Aktif geliştirme ve test kayıtları develop dalında tutulur; main dalına birleştirme yapılmadı.
+
+**Sonraki adım:** Gerçek DEV Users INSERT entegrasyon testi. Üretim yazımı, gerçek eşzamanlı INSERT ve kesinti sonrası uzlaştırma doğrulanmadı.
