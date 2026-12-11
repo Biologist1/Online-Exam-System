@@ -975,3 +975,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** docs/V2_PUBLISH_CONTRACT.md (c5fcf07) ile DRAFT→PUBLISHED geçişinin ExamRuns oturum açma işleminden ayrı olması, 1–200 soru, kesintisiz 1..N ordinal, tekil kimlik ve sürüm bağı, geçerli ve normalize edilmiş seçenek/cevap/puan, POINTS_ONLY toplamı, aynı ScriptLock ve UTC published_at kuralları tanımlandı. Toplam puan mevcut şemaya eklenmeden hesaplanacak; yayımlama tekrarları reddedilecek. PublishService.js (9b8e942) saf summarizeV2PublishQuestions_ doğrulama iskeleti ve publish-summary.test.cjs (f078668) 16 yeni birim testi eklendi. Puan toplama yer tutucusu henüz tamamlanmadı.
 
 **Sınır:** Bu aşama yayımlama için girdi kontrolüdür; fiziksel durum güncellemesi, öğrenciye erişim ve kimlik doğrulaması henüz uygulanmadı. Yeni testler henüz çalıştırılmadı. Soru sırası boşluğu varsa yayımlama reddi ve tekrar yayımlama reddi MVP tasarım kararıdır. Sonraki adım: puan toplamı ve 144 hedef birim testi; ardından kilitli yayımlama servisi.
+
+## LOG-106 — 2026-12-11
+**Konu:** Sınav yayımlama öncesi soru bütünlüğü ve API okuma regresyonu birim testleri.
+
+**Gerçekleşen:** d2257f6..39b55e5 fast-forward başarılı. PublishService.js içindeki puan toplamı yerel olarak questions.reduce((sum, q) => sum + q.points, 0) ile tamamlandı. node --check başarılı. node --test tests/unit: tests=144, pass=144, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=303.3634. Önceki 119, 9 API okuma regresyonu ve 16 yayımlama ön kontrolü başarılı. Boş sınav, 200 soru sınırı, 20000 maksimum örnek puan, kimlik/sürüm ilişkileri, sıra tekilliği ve kesintisizliği, seçenek JSON, doğru cevap, puan ve normalize edilmiş metin kontrolü geçti. Girdi sırası korunuyor.
+
+**Sınır:** Saf bütünlük kontrolüdür; henüz gerçek PUBLISHED durum yazımı yapılmadı. PublishService.js değişikliği yerel çalışma ağacındadır. 303.3634 ms toplam yerel test koşusu süresidir. Sonraki adım commit/push, ardından kilitli yayımlama durum geçişi ve entegrasyon testleri.
