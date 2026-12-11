@@ -961,3 +961,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınır:** Sonuç paylaşılan yürütme günlüğüne dayanır; 128 birim testi çıktısı henüz paylaşılmadı. Test sentetik PUBLISHED fixture kullanıyor, gerçek yayımlama servisi henüz yok. Gerçek kullanıcı kimlik doğrulaması, eşzamanlı ekleme ve belirsiz yazım uzlaştırması açık. Önceki taslak sınav entegrasyonunun düzeltme sonrası bağımsız regresyonu henüz bildirilmedi.
 
 **Sonraki adım:** Taslak sınav ve repository regresyonlarını doğrulamak, ardından gerçek sınav yayımlama sözleşmesi ve servisini geliştirmek.
+
+## LOG-104 — 2026-12-11
+**Konu:** API okuma düzeltmesi sonrası gerçek DEV regresyon kontrolü.
+
+**Gerçekleşen:** testDevRepositoryRead 15:24:15–15:24:31, REPOSITORY_READ_OK (15:24:30), tableCount=12, invalidTableRejected=true, tüm 12 tabloda rows=0. testDevDraftExamCreation 15:24:57–15:25:19, DRAFT_EXAM_CREATION_OK (15:25:18), passed=10, fixtureCleanup=true. Kontroller: fixture_users, active_teacher_creates_draft, exam_exact_readback, version_exact_readback, linked_ids_and_timestamp, student_rejected, inactive_teacher_rejected, missing_owner_rejected, invalid_input_rejected, rejected_calls_preserve_records. Süreler sırasıyla yaklaşık 16 ve 22 saniye, toplam deney süresi. LOG-103 ile birlikte önceki iki okuma hatası düzeltilmiş koşulda tekrarlanmadı.
+
+**Sınır:** Sonuçlar paylaşılan yürütme günlüklerine dayanır. 128 birim testi koşusunun çıktısı henüz paylaşılmadı. Gerçek kimlik doğrulama, eşzamanlılık ve belirsiz ağ sonucu uzlaştırması açık. Sıradaki modül: sürüm yayımlama, soru bütünlüğü ve güvenli öğrenci görünümü.
