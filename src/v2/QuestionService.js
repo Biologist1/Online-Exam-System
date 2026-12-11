@@ -87,8 +87,8 @@ function addV2Question_(ownerId, versionId, input) {
     if (rows.some(row => row.question_id === questionId)) {
       throw new Error('QUESTION_ID_COLLISION');
     }
-    const rowIndex = sheet.getLastRow();
-    if (rowIndex !== rows.length + 1) throw new Error('QUESTION_ROW_COUNT_CHANGED');
+    // Use the validated API snapshot, not native cached row counts.
+    const rowIndex = rows.length + 1;
     if (rowIndex >= sheet.getMaxRows()) throw new Error('QUESTION_TABLE_FULL');
     const record = {
       question_id: questionId,
