@@ -888,3 +888,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sonuç:** Aktif öğretmen için gerçek DEV Exams ve ExamVersions kayıtları tek batch isteğinde oluşturuldu; değer ve tip geri okumaları ile ortak kimlik ve zaman ilişkisi doğrulandı. Öğrenci, pasif öğretmen, bulunmayan kullanıcı ve geçersiz girdi reddedildi; mevcut sınav kayıtları korundu. Test, sentetik kayıtların temizlendiğini bildirdi. Yaklaşık 20 saniye toplam deney süresidir; tek sınav oluşturma gecikmesi değildir. Sonuç paylaşılan yürütme günlüğüne dayanır.
 
 **Sınır:** Gerçek kullanıcı kimlik doğrulaması, eşzamanlı sınav oluşturma ve belirsiz ağ hatası sonrası idempotans/uzlaştırma henüz doğrulanmadı. Üretim dağıtımı yapılmadı. Sonraki adım: Questions veri sözleşmesi, çoktan seçmeli soru doğrulaması ve yalnız DRAFT sürüme soru ekleme.
+
+## LOG-095 — 2026-12-11
+**Konu:** FR-03 çoktan seçmeli soru yönetimi sözleşmesi ve girdi doğrulama hazırlığı.
+
+**Gerçekleşen:** V2_DATA_MODEL ve mevcut sınav servisi incelendi. docs/V2_QUESTION_CONTRACT.md (f999913, 29eef6e) ilk MVP kurallarını belirler: 2–5 seçenek, A–E tekil seçenek kimlikleri, 4000/1000 karakter sınırları, 1–100 tam sayı puan, sürüm başına 200 soru, yalnız sahip olunan DRAFT sürümde ekleme. Negatif sayılar ve matematiksel ifadeler için formül benzeri başlangıçlar literal stringValue olarak saklanacak; seçenekler JSON, dışa aktarım güvenliği ayrıca ele alınacak. QuestionService.js (1cccc36) saf doğrulama iskeleti ve question-validation.test.cjs (83daf83) 20 yeni test oluşturuldu. Puan kontrolü yer tutucusu yerel olarak tamamlanacak.
+
+**Sınır:** Soru ekleme, sahiplik ve sürüm kontrolü, fiziksel yazım, öğrenciye güvenli veri sunumu henüz uygulanmadı. Yeni testler çalıştırılmadı. Soru görselleri ve diğer soru türleri bu iterasyonda yoktur. Sonraki adım 99 birim testi ve gerçek soru ekleme servisi.
