@@ -920,3 +920,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınır:** Taklit servislerle yerel test yapılmıştır. 560.4585 ms toplam test koşusu süresidir, gerçek soru yazma gecikmesi değildir. Yerel QuestionService.js değişikliği henüz uzak depoya aktarılmadı. Gerçek Sheets yazımı, gerçek kimlik doğrulaması, eşzamanlı soru ekleme, öğrenci arayüzü ve belirsiz ağ sonucu sonrası uzlaştırma henüz doğrulanmadı.
 
 **Sonraki adım:** QuestionService.js commit/push, ardından sentetik DEV kullanıcıları, taslak sınav ve sorularla gerçek entegrasyon testi.
+
+## LOG-099 — 2026-12-11
+**Konu:** Soru ekleme uzak kaynak doğrulaması ve gerçek DEV entegrasyon hazırlığı.
+
+**Gerçekleşen:** 82fa061 yerel commit rebase sonrası 6eb5e86 olarak develop dalına aktarıldı; git status --short boş. Uzak QuestionService.js blob 104fdf19f21b5cbef4e33f6d08ffa6bcc60fd8e9 içinde max(ordinal)+1 hesabı doğrulandı. src/v2/QuestionChecks.js (8195eba) eklendi ve yeniden okundu. testDevQuestionCreation 3 sentetik kullanıcı, 2 taslak sınav, 3 soru ve toplam 13 kontrol içeriyor: bağımsız sürüm sıraları 1,2 ve 1; gerçek değer/JSON geri okuması; literal matematik metninin formül olmaması; sahiplik, öğrenci ve geçersiz puan reddi; ikinci sürümün test amaçlı PUBLISHED yapılması ve yeni soru reddi; mevcut soru kayıtlarının korunması. Temizlik yalnız başlangıçta boş olan dört hedef tabloda, bütün kayıtlar beklenen sentetik değerlerle eşleştiğinde yapılır; bilinmeyen veya yinelenen kayıtlar varsa reddedilir.
+
+**Sınır:** Test henüz DEV'e aktarılmadı veya çalıştırılmadı. PUBLISHED durumu yalnız sentetik fixture güncellemesidir; gerçek yayımlama servisi henüz geliştirilmedi. Test başka DEV yazıcıları ve doğrudan Sheet düzenlemesi yokken yürütülmelidir. Belirsiz yazım sonucu varsa temizleme durabilir. Gerçek kimlik doğrulaması, eşzamanlı soru ekleme ve öğrenci görünümü henüz doğrulanmadı.
