@@ -895,3 +895,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** V2_DATA_MODEL ve mevcut sınav servisi incelendi. docs/V2_QUESTION_CONTRACT.md (f999913, 29eef6e) ilk MVP kurallarını belirler: 2–5 seçenek, A–E tekil seçenek kimlikleri, 4000/1000 karakter sınırları, 1–100 tam sayı puan, sürüm başına 200 soru, yalnız sahip olunan DRAFT sürümde ekleme. Negatif sayılar ve matematiksel ifadeler için formül benzeri başlangıçlar literal stringValue olarak saklanacak; seçenekler JSON, dışa aktarım güvenliği ayrıca ele alınacak. QuestionService.js (1cccc36) saf doğrulama iskeleti ve question-validation.test.cjs (83daf83) 20 yeni test oluşturuldu. Puan kontrolü yer tutucusu yerel olarak tamamlanacak.
 
 **Sınır:** Soru ekleme, sahiplik ve sürüm kontrolü, fiziksel yazım, öğrenciye güvenli veri sunumu henüz uygulanmadı. Yeni testler çalıştırılmadı. Soru görselleri ve diğer soru türleri bu iterasyonda yoktur. Sonraki adım 99 birim testi ve gerçek soru ekleme servisi.
+
+## LOG-096 — 2026-12-11
+**Konu:** Çoktan seçmeli soru girdi doğrulaması birim testleri.
+
+**Gerçekleşen:** 591beb2..5dbc599 fast-forward başarılı. QuestionService.js puan kontrolü Number.isInteger ve 1–100 dahil sınırları ile yerel olarak tamamlandı. node --check başarılı. node --test tests/unit: tests=99, pass=99, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=519.6984. Önceki 79 test ve yeni 20 soru doğrulama testi geçti. Çok satırlı metin, işaretli sayılar, literal formül benzeri metin, seçenek sayısı, seçenek kimliği/metni tekilliği, doğru seçenek ilişkisi, puan sınırları ve geçersiz girdi kontrolleri doğrulandı.
+
+**Sınır:** Saf girdi doğrulamasıdır; gerçek Sheets yazımı, XSS güvenli öğrenci arayüzü ve dışa aktarım güvenliği henüz test edilmedi. QuestionService.js değişikliği yerel çalışma ağacındadır. 519.6984 ms bütün Node test koşusuna aittir.
+
+**Sonraki adım:** QuestionService.js commit/push; ardından aktif öğretmen, sahiplik, mevcut ve arşivlenmemiş sınav, DRAFT sürüm ve otomatik soru sırası kontrolü altında fiziksel soru ekleme.
