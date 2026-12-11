@@ -1003,3 +1003,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** Uzak PublishService.js blob cdc03146abc874c54118c052a127a5b1534abc58 içinde PUBLISHED ve UTC tarih geçişi doğrulandı. testDevExamPublication 15:43:01'de başladı, 15:43:51'de EXAM_PUBLICATION_OK döndürdü, 15:43:52'de tamamlandı (Europe/Istanbul). passed=13, fixtureCleanup=true. Kontroller: fixture_users, empty_exam_rejected, other_teacher_rejected, student_rejected, published_summary, published_utc_timestamp, published_preserves_fields, exact_version_readback, other_draft_preserved, repeat_publication_rejected, question_add_after_publish_rejected, questions_and_versions_preserved, no_exam_run_created. Toplam deney yaklaşık 51 saniye sürdü; tek yayımlama gecikmesi değildir.
 
 **Sonuç ve sınır:** Yayımlama işlevi gerçek DEV koşusunda başarılı. Kimlik sağlayıcı, eşzamanlı yarış testi ve belirsiz yazım sonrası uzlaştırma açık. Yayımlama öğrenci erişimi veya oturum açma sağlamaz. Sıradaki adım FR-04/FR-07 için ExamRuns durum ve zaman sözleşmesi, ardından oluşturma/açma/kapama servisleri.
+
+## LOG-110 — 2026-12-11
+**Konu:** Ara rapor geliştirme kapsamının kapatılması ve final dönemi planı.
+
+**Karar:** Geliştiricinin talebiyle ara rapor için yeni işlev geliştirme, başarılı yayımlama entegrasyonu (LOG-109) sonrasında durduruldu. Mevcut V2 DEV sürümü ara raporun teknik dayanağıdır. V1 ve üretim dağıtımı değiştirilmez.
+
+**Doğrulanmış durum:** 12 tablo/82 alan, 161/161 yerel birim testi (LOG-108), Users INSERT 9 kontrol, atomik yazma 3 kontrol, taslak oluşturma 10 kontrol (regresyon LOG-104), soru ekleme 13 kontrol (LOG-103), yayımlama 13 kontrol (LOG-109). Raporlama ve kilit deneyleri önceki günlüklerde yer alır. Başarısız deneyler ve düzeltmeler LOG-100–103 içinde korunur. Bu kontroller ayrı deneylerdir; üretime hazır sistem veya tüm kabul testlerinin tamamlandığı anlamına gelmez.
+
+**Final kapsamı:** ADIM 5.9 ExamRuns yönetiminden devam; öğrenci katılımı/oturum ve süre, cevap kaydı, puanlama/tekil sonuç, kimlik doğrulama, olay kaydı ve gözetim uyarıları, öğretmen/öğrenci arayüzleri, rapor ve e-posta entegrasyonu, yük/güvenlik/eşzamanlılık/kesinti ve uçtan uca kabul testleri. Ara raporda mevcut prototip, gerçek bulgular, sınırlılıklar ve açık işler ayrı gösterilir. Yeni uygulama kodu bu kapanış adımında eklenmedi.
