@@ -5,7 +5,7 @@ Durum: DEV tasarım; ilk MVP. Soru düzenleme/silme, görsel medya, bağımsız 
 ## Girdi ve veri kuralları
 - Sunucu içi addV2Question_(ownerId, versionId, input); kimlik sağlayıcı bağlanana kadar yalnız sentetik DEV kullanıcıları.
 - input tam olarak prompt, options, correct_option_id, points alanlarını içerir.
-- prompt kırpılmış 1–4000 karakter; seçenekler 2–5 adet, her biri kırpılmış 1–1000 karakter. Boş metin, formül başlangıcı (= + - @ '), kontrol karakterleri reddedilir; soru ve seçenek içinde normal satır sonlarına izin verilir.
+- prompt kırpılmış 1–4000 karakter; seçenekler 2–5 adet, her biri kırpılmış 1–1000 karakter. Boş metin ve kontrol karakterleri (normal satır sonları hariç) reddedilir. Matematiksel ifadeler ve negatif değerler geçerli olduğundan = + - @ ' ile başlayan metinler literal stringValue olarak saklanır, seçenekler JSON içinde tutulur. Soru dışa aktarımı eklenirse ayrıca formül enjeksiyonuna karşı güvenli serileştirme gerekir.
 - options dizisinin her elemanı {id,text} şeklinde; id A–E arasından tek büyük harf, tekrarsız; seçenek metinleri de kırpma sonrası tekrarsız. correct_option_id seçeneklerden birine karşılık gelir.
 - points 1–100 aralığında tam sayıdır. Bunlar MVP tasarım sınırlarıdır; toplam sınav puanı 100 olmak zorunda değildir. Puanlama POINTS_ONLY.
 - Soru numarası sunucuda atanır: aynı version_id altında max(ordinal)+1. İlk soru 1. İlk iterasyonda silme/sıralama yok; sürüm başına en çok 200 soru.
