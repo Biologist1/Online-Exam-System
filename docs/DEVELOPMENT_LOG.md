@@ -936,3 +936,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Hipotez:** Aynı yürütmede Advanced Sheets API yazımı ile SpreadsheetApp getLastRow/getValues okumalarının farklı önbellek durumlarını yansıtması mümkün; kesin neden henüz belirlenmedi. DataRepository.js (96286d9) yalnız geçersiz PK halinde tablo, satır, native anahtar tipi/boşluğu ve hücre sayısını, aynı hücrenin API anahtar tipi/geçerliliği ve eşitliğini DEV_PK_DIAGNOSTIC olarak kaydedecek; değerler loglanmaz. Mevcut PK reddi korunur. Bu tanı değişikliği henüz yürütülmedi.
 
 **Sonraki adım:** DEV'e tanı kodunu aktar, testDevQuestionCreation tekrar çalıştır, hata ve tanı çıktısını karşılaştır. Kanıt olmadan PK doğrulaması gevşetilmeyecek. 119 önceki birim testi başarılı; yeni entegrasyon başarısız ve yeniden doğrulama gerekli.
+
+## LOG-101 — 2026-12-11
+**Konu:** Sheets API ve SpreadsheetApp veri okuma tutarsızlığı; düzeltme ve regresyon hazırlığı.
+
+**Kanıt:** 15:00:39 yürütme başlangıcı; 15:00:55 DEV_PK_DIAGNOSTIC: table=Exams,rowNumber=2,nativeLastRow=2,nativeKeyType=string,nativeKeyBlank=true,nativeNonblankCells=0,apiKeyType=string,apiKeyValid=true,keysEqual=false. 15:00:57 INVALID_PRIMARY_KEY. Aynı satırda native veri okuması boş, API anahtarı geçerli. Önbellek tutarsızlığıyla uyumlu; altyapının iç önbellek davranışı doğrudan gözlenmedi.
+
+**Düzeltme adayı:** DataRepository.js (309f643) API ile yazılan tabloları Sheets.Spreadsheets.get, ranges ve userEnteredValue alan maskesiyle okur. Gerçek formulaValue reddedilir, literal stringValue korunur, sayı/boolean tipleri korunur; API başlığı, boş/tekrarlı PK ve iç boş satır reddi korunur. Users mevcut native insert/flush/read yolunda kaldı. ExamService.js (58abd75) ve QuestionService.js (c398ef1) yeni satır indeksini doğrulanmış API kayıt sayısından türetir; native getLastRow veri sayımı kullanılmaz. Header/kapasite için native metadata kullanımı sürüyor. 9 regresyon testi api-repository-read.test.cjs (04c1933) eklendi. API referansları: https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/get ve https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/cells .
+
+**Sınır:** Düzeltme henüz yerel/DEV testinden geçmedi. Hedef 128 birim testi, ardından testDevQuestionCreation 13 kontrol ve testDevDraftExamCreation regresyonu. API grid okuması veri büyüdükçe maliyetli olabilir; performans ve eşzamanlılık ayrı ölçülecek. Kullanıcı tablosu için API geçişi yapılmadı; üretim veya gerçek öğrenci verisi üzerinde işlem yapılmadı.
