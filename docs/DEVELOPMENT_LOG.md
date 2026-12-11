@@ -968,3 +968,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** testDevRepositoryRead 15:24:15–15:24:31, REPOSITORY_READ_OK (15:24:30), tableCount=12, invalidTableRejected=true, tüm 12 tabloda rows=0. testDevDraftExamCreation 15:24:57–15:25:19, DRAFT_EXAM_CREATION_OK (15:25:18), passed=10, fixtureCleanup=true. Kontroller: fixture_users, active_teacher_creates_draft, exam_exact_readback, version_exact_readback, linked_ids_and_timestamp, student_rejected, inactive_teacher_rejected, missing_owner_rejected, invalid_input_rejected, rejected_calls_preserve_records. Süreler sırasıyla yaklaşık 16 ve 22 saniye, toplam deney süresi. LOG-103 ile birlikte önceki iki okuma hatası düzeltilmiş koşulda tekrarlanmadı.
 
 **Sınır:** Sonuçlar paylaşılan yürütme günlüklerine dayanır. 128 birim testi koşusunun çıktısı henüz paylaşılmadı. Gerçek kimlik doğrulama, eşzamanlılık ve belirsiz ağ sonucu uzlaştırması açık. Sıradaki modül: sürüm yayımlama, soru bütünlüğü ve güvenli öğrenci görünümü.
+
+## LOG-105 — 2026-12-11
+**Konu:** Sınav sürümü yayımlama sözleşmesi ve saf bütünlük kontrolü hazırlığı.
+
+**Gerçekleşen:** docs/V2_PUBLISH_CONTRACT.md (c5fcf07) ile DRAFT→PUBLISHED geçişinin ExamRuns oturum açma işleminden ayrı olması, 1–200 soru, kesintisiz 1..N ordinal, tekil kimlik ve sürüm bağı, geçerli ve normalize edilmiş seçenek/cevap/puan, POINTS_ONLY toplamı, aynı ScriptLock ve UTC published_at kuralları tanımlandı. Toplam puan mevcut şemaya eklenmeden hesaplanacak; yayımlama tekrarları reddedilecek. PublishService.js (9b8e942) saf summarizeV2PublishQuestions_ doğrulama iskeleti ve publish-summary.test.cjs (f078668) 16 yeni birim testi eklendi. Puan toplama yer tutucusu henüz tamamlanmadı.
+
+**Sınır:** Bu aşama yayımlama için girdi kontrolüdür; fiziksel durum güncellemesi, öğrenciye erişim ve kimlik doğrulaması henüz uygulanmadı. Yeni testler henüz çalıştırılmadı. Soru sırası boşluğu varsa yayımlama reddi ve tekrar yayımlama reddi MVP tasarım kararıdır. Sonraki adım: puan toplamı ve 144 hedef birim testi; ardından kilitli yayımlama servisi.
