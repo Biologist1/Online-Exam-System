@@ -33,3 +33,25 @@ function requireV2ActiveTeacher_(ownerId) {
 
   return owner;
 }
+
+function buildV2DraftRecords_(ownerId, input, examId, versionId, now) {
+  return {
+    exam: {
+      exam_id: examId,
+      owner_id: ownerId,
+      title: input.title,
+      created_at: now,
+      archived_at: ''
+    },
+    version: {
+      version_id: versionId,
+      exam_id: examId,
+      version_no: 1,
+      status: 'DRAFT',
+      duration_sec: input.duration_sec,
+      scoring_policy: 'POINTS_ONLY',
+      created_at: now,
+      published_at: ''
+    }
+  };
+}
