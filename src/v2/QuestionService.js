@@ -40,7 +40,7 @@ function validateV2QuestionInput_(input) {
   if (!ids.has(input.correct_option_id)) throw new Error('INVALID_CORRECT_OPTION');
 
   // TODO: validate points using the MVP contract.
-  throw new Error('QUESTION_POINTS_NOT_IMPLEMENTED');
+  if (!Number.isInteger(input.points) || input.points < 1 || input.points > 100) { throw new Error('INVALID_QUESTION_POINTS'); }
 
   return {prompt, options, correct_option_id:input.correct_option_id, points:input.points};
 }
