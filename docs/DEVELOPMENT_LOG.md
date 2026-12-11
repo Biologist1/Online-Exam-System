@@ -904,3 +904,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınır:** Saf girdi doğrulamasıdır; gerçek Sheets yazımı, XSS güvenli öğrenci arayüzü ve dışa aktarım güvenliği henüz test edilmedi. QuestionService.js değişikliği yerel çalışma ağacındadır. 519.6984 ms bütün Node test koşusuna aittir.
 
 **Sonraki adım:** QuestionService.js commit/push; ardından aktif öğretmen, sahiplik, mevcut ve arşivlenmemiş sınav, DRAFT sürüm ve otomatik soru sırası kontrolü altında fiziksel soru ekleme.
+
+## LOG-097 — 2026-12-11
+**Konu:** Soru doğrulaması uzak kaynak kontrolü ve kilitli soru ekleme servisi hazırlığı.
+
+**Gerçekleşen:** 8034ba8 yerel commit rebase sonrası e940fb6 olarak develop dalına aktarıldı; git status --short boş. Uzak QuestionService.js blob a5de015a2821ca7edd8bee2f67534527bd36ae9d puan doğrulamasını içeriyor. requireV2OwnedDraft_ ve addV2Question_ iskeleti eklendi (b55b5c3): aktif öğretmen, mevcut sürüm/sınav, sahiplik, arşiv ve DRAFT kontrolü; aynı sürümde ordinal tip/tekillik kontrolü; UUID, kapasite, JSON seçenekler, tek tipli batchUpdate ve API geri okuma. Soru sıra hesabı QUESTION_ORDINAL_NOT_IMPLEMENTED yer tutucusuyla bekliyor. tests/unit/question-add.test.cjs (0763ec2) ile 20 yeni senaryo tanımlandı. Sıra numarası aynı sürümde max(ordinal)+1, boş listede 1; farklı sürümdeki numaralar hesaplamaya katılmaz.
+
+**Sınır:** Yer tutucu nedeniyle fiziksel soru ekleme tamamlanmadı, 20 yeni test henüz çalıştırılmadı. Gerçek kimlik doğrulaması, soru gösterim güvenliği, eşzamanlılık ve belirsiz yazım uzlaştırması açık. Sıradaki iş sıra hesabı ve toplam 119 birim testi; ardından gerçek DEV soru ekleme entegrasyonu.
