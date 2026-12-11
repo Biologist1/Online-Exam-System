@@ -14,6 +14,7 @@ function read(rows,patch={}) {
   const calls=[];
   const ctx=vm.createContext({
     Sheets:{Spreadsheets:{get(id,args){
+      assert.equal(args.fields,'sheets(properties(title),data(startRow,startColumn,rowData(values(userEnteredValue))))');
       calls.push([id,args]);
       return {sheets:[{properties:{title:'Questions'},data:[{rowData:rows,...patch}]}]};
     }}}
