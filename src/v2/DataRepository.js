@@ -15,38 +15,67 @@ function getV2Table_(tableName) {
   return {sheet, fields};
 }
 
+/**
+ * Read typed cell inputs from the same API used by exam/question writes.
+ * Do not use native row counts or cached native data for these tables.
+ */
+function readV2ApiRows_(tableName, fields) {
+  const ss = openDevCoreDatabase_();
+  const response = Sheets.Spreadsheets.get(ss.getId(), {
+    ranges:[tableName + '!A1:' + String.fromCharCode(64 + fields.length)],
+    fields:'sheets(properties(title),data(startRow,startColumn,rowData(values(userEnteredValue)))'
+  });
+  const sheets = response.sheets || [];
+  const data = sheets.length === 1 && sheets[0].properties &&
+    sheets[0].properties.title === tableName && sheets[0].data;
+  if (!data || data.length !== 1 || (data[0].startRow || 0) !== 0 ||
+      (data[0].startColumn || 0) !== 0 || !Array.isArray(data[0].rowData)) {
+    throw new Error('INVALID_API_GRID');
+  }
+  const rows = data[0].rowData.map(row => {
+    const cells = row.values || [];
+    if (cells.length > fields.length) throw new Error('INVALID_API_ROW_WIDTH');
+    return fields.map((_,i) => {
+      const value = (cells[i] || {}).userEnteredValue;
+      if (!value || Object.keys(value).length === 0) return '';
+      if (Object.prototype.hasOwnProperty.call(value,'formulaValue')) {
+        throw new Error('UNEXPECTED_DATA_FORMULA');
+      }
+      if (Object.keys(value).length !== 1) throw new Error('INVALID_API_CELL_TYPE');
+      if (typeof value.stringValue === 'string') return value.stringValue;
+      if (typeof value.numberValue === 'number' && Number.isFinite(value.numberValue)) return value.numberValue;
+      if (typeof value.boolValue === 'boolean') return value.boolValue;
+      throw new Error('INVALID_API_CELL_TYPE');
+    });
+  });
+  if (!rows.length || !fields.every((field,i) => rows[0][i] === field)) {
+    throw new Error('INVALID_API_HEADER');
+  }
+  rows.shift();
+  // Omitted/empty trailing cells do not represent records; internal gaps are rejected.
+  while (rows.length && rows[rows.length-1].every(value => value === '')) rows.pop();
+  return rows;
+}
+
 function readV2Rows_(tableName) {
   const {sheet, fields} = getV2Table_(tableName);
-  const count = sheet.getLastRow() - 1;
-  if (count === 0) return [];
-  const range = sheet.getRange(2, 1, count, fields.length);
-  if (range.getFormulas().some(row => row.some(Boolean))) {
-    throw new Error('UNEXPECTED_DATA_FORMULA');
+  let values;
+  if (tableName === 'Users') {
+    // Existing Users INSERT uses native writes and flush; retain its tested path.
+    const count = sheet.getLastRow() - 1;
+    if (count === 0) return [];
+    const range = sheet.getRange(2, 1, count, fields.length);
+    if (range.getFormulas().some(row => row.some(Boolean))) {
+      throw new Error('UNEXPECTED_DATA_FORMULA');
+    }
+    values = range.getValues();
+  } else {
+    values = readV2ApiRows_(tableName, fields);
   }
   const keys = new Set();
-  return range.getValues().map((row, index) => {
+  return values.map(row => {
     const key = row[0];
     if (typeof key !== 'string' || !key.trim() || key !== key.trim()) {
-      // DEV diagnostic only: report types and validity, never record contents.
-      const diagnostic = {
-        table: tableName, rowNumber: index + 2, nativeLastRow: count + 1,
-        nativeKeyType: typeof key, nativeKeyBlank: key === '',
-        nativeNonblankCells: row.filter(v => v !== '').length
-      };
-      try {
-        const ss = openDevCoreDatabase_();
-        const cell = tableName + '!A' + (index + 2);
-        const response = Sheets.Spreadsheets.Values.get(ss.getId(), cell,
-          {valueRenderOption:'UNFORMATTED_VALUE'});
-        const apiKey = ((response.values || [])[0] || [])[0];
-        diagnostic.apiKeyType = typeof apiKey;
-        diagnostic.apiKeyValid = typeof apiKey === 'string' &&
-          !!apiKey.trim() && apiKey === apiKey.trim();
-        diagnostic.keysEqual = apiKey === key;
-      } catch (error) {
-        diagnostic.apiDiagnosticFailed = true;
-      }
-      console.log('DEV_PK_DIAGNOSTIC ' + JSON.stringify(diagnostic));
       throw new Error('INVALID_PRIMARY_KEY');
     }
     if (keys.has(key)) throw new Error('DUPLICATE_PRIMARY_KEY');
