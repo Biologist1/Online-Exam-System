@@ -863,3 +863,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** c5999c4 yerel commit rebase sonrası a2c4833 olarak develop dalına gönderildi; git status --short boş. Uzak ExamService.js içeriğinde buildV2DraftRecords_ doğrulandı (blob 7ebd3fe48c21600508037c936d7a3f595f5d0033). createV2DraftExam_ iskeleti eklendi (0d27a05): girdi doğrulaması, ScriptLock, aktif öğretmen, UUID/UTC, PK ve yetim sürüm çakışması, kapasite, tipli iki satır isteği ve Sheets Values.batchGet ile geri okuma. Son boş alan API tarafından atlanırsa boş string ile karşılaştırılır. Tek batch çağrısı DRAFT_BATCH_NOT_IMPLEMENTED yer tutucusuyla bekliyor. tests/unit/exam-create.test.cjs (f0ab4ed) 12 senaryo: başarılı iki ilişkili yazım, geçersiz girdi, timeout, üç öğretmen reddi, üç kimlik/ilişki çakışması, kapasite, batch hatası ve geri okuma uyuşmazlığı.
 
 **Durum:** Yeni testler henüz çalıştırılmadı. Yer tutucu nedeniyle iskelet fiziksel yazma yapmaz. Geliştirici tek batch çağrısını tamamlayacak; ardından 79 birim testi ve gerçek DEV entegrasyonu. Kimlik doğrulama, ağ kesintisi sonrası uzlaştırma ve eşzamanlı sınav oluşturma henüz doğrulanmadı.
+
+## LOG-092 — 2026-12-11
+**Konu:** Taslak sınav oluşturma servisinin bütünleşik birim testleri.
+
+**Gerçekleşen:** a2c4833..cc31aea fast-forward başarılı. Yerel ExamService.js içinde DRAFT_BATCH_NOT_IMPLEMENTED yer tutucusu Sheets.Spreadsheets.batchUpdate({requests}, ss.getId()) çağrısıyla değiştirildi. node --check başarılı. node --test tests/unit: tests=79, pass=79, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=489.3337. Önceki 67 ve yeni 12 test başarılı. Tek batch ile iki ilişkili kayıt, geçersiz girdi, lock timeout, üç öğretmen reddi, üç kimlik/ilişki çakışması, kapasite, API hatası ve geri okuma uyuşmazlığı senaryoları geçti.
+
+**Sınır:** Sheets/LockService/Utilities taklitleri kullanılmıştır; 489.3337 ms toplam yerel test süresidir, gerçek API gecikmesi değildir. Yerel servis değişikliği henüz uzak depoya aktarılmadı. Gerçek sınav oluşturma, kimlik doğrulaması, eşzamanlılık ve belirsiz ağ sonucu sonrası uzlaştırma henüz doğrulanmadı.
+
+**Sonraki adım:** ExamService.js commit/push, ardından sentetik öğretmen ve ilişkili sınav kayıtlarıyla gerçek DEV entegrasyon testi.
