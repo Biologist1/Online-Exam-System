@@ -81,8 +81,8 @@ function createV2DraftExam_(ownerId, title, durationSec) {
           (item.table === 'ExamVersions' && rows.some(row => row.exam_id === examId))) {
         throw new Error('DRAFT_ID_COLLISION');
       }
-      const rowIndex = sheet.getLastRow();
-      if (rowIndex !== rows.length + 1) throw new Error('DRAFT_ROW_COUNT_CHANGED');
+      // Use the validated API snapshot, not native cached row counts.
+      const rowIndex = rows.length + 1;
       if (rowIndex >= sheet.getMaxRows()) throw new Error('DRAFT_TABLE_FULL');
       return {
         request: buildV2UpdateRowRequest_(sheet.getSheetId(), rowIndex, fields, item.record),
