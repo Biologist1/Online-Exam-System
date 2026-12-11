@@ -94,7 +94,7 @@ function createV2DraftExam_(ownerId, title, durationSec) {
 
     const requests = plans.map(plan => plan.request);
     // TODO: submit both requests with one Sheets API call.
-    throw new Error('DRAFT_BATCH_NOT_IMPLEMENTED');
+    Sheets.Spreadsheets.batchUpdate({requests}, ss.getId());
 
     // Read through the same API, not a potentially cached SpreadsheetApp range.
     const response = Sheets.Spreadsheets.Values.batchGet(ss.getId(), {
