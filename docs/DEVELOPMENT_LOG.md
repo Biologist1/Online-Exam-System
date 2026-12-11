@@ -911,3 +911,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** 8034ba8 yerel commit rebase sonrası e940fb6 olarak develop dalına aktarıldı; git status --short boş. Uzak QuestionService.js blob a5de015a2821ca7edd8bee2f67534527bd36ae9d puan doğrulamasını içeriyor. requireV2OwnedDraft_ ve addV2Question_ iskeleti eklendi (b55b5c3): aktif öğretmen, mevcut sürüm/sınav, sahiplik, arşiv ve DRAFT kontrolü; aynı sürümde ordinal tip/tekillik kontrolü; UUID, kapasite, JSON seçenekler, tek tipli batchUpdate ve API geri okuma. Soru sıra hesabı QUESTION_ORDINAL_NOT_IMPLEMENTED yer tutucusuyla bekliyor. tests/unit/question-add.test.cjs (0763ec2) ile 20 yeni senaryo tanımlandı. Sıra numarası aynı sürümde max(ordinal)+1, boş listede 1; farklı sürümdeki numaralar hesaplamaya katılmaz.
 
 **Sınır:** Yer tutucu nedeniyle fiziksel soru ekleme tamamlanmadı, 20 yeni test henüz çalıştırılmadı. Gerçek kimlik doğrulaması, soru gösterim güvenliği, eşzamanlılık ve belirsiz yazım uzlaştırması açık. Sıradaki iş sıra hesabı ve toplam 119 birim testi; ardından gerçek DEV soru ekleme entegrasyonu.
+
+## LOG-098 — 2026-12-11
+**Konu:** Kilitli soru ekleme servisinin birim testleri.
+
+**Gerçekleşen:** e940fb6..ecbda06 fast-forward başarılı. QuestionService.js içindeki QUESTION_ORDINAL_NOT_IMPLEMENTED yer tutucusu const ordinal = Math.max(0, ...ordinals) + 1; ile yerel olarak tamamlandı. node --check başarılı. node --test tests/unit: tests=119, pass=119, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=560.4585. Önceki 99 ve yeni 20 test başarılı. İlk soru ve aynı sürüme göre maksimum sıra hesabı, aktif öğretmen ve sahiplik, sürüm ve arşiv kontrolü, sıra/kimlik çakışması, kapasite, literal metin ve JSON, kilit zaman aşımı, API hatası ve geri okuma uyuşmazlığı kontrolleri geçti.
+
+**Sınır:** Taklit servislerle yerel test yapılmıştır. 560.4585 ms toplam test koşusu süresidir, gerçek soru yazma gecikmesi değildir. Yerel QuestionService.js değişikliği henüz uzak depoya aktarılmadı. Gerçek Sheets yazımı, gerçek kimlik doğrulaması, eşzamanlı soru ekleme, öğrenci arayüzü ve belirsiz ağ sonucu sonrası uzlaştırma henüz doğrulanmadı.
+
+**Sonraki adım:** QuestionService.js commit/push, ardından sentetik DEV kullanıcıları, taslak sınav ve sorularla gerçek entegrasyon testi.
