@@ -847,3 +847,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** 9929fef..ed11e91 fast-forward başarılı; node --check DataRepository.js hata vermedi. node --test tests/unit: tests=64, pass=64, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=225.5913. Yeni altı tipli satır isteği testi ve önceki 58 test geçti. tests/unit/exam-records.test.cjs (eee6c99) ile iki ilişkili taslak kaydın şemaya uyumu, ortak exam_id, değişen kimlik ve zamanların korunması ve girdinin değiştirilmemesi için üç yeni test hazırlandı.
 
 **Sınır:** Yerel toplam süre gerçek API gecikmesi değildir. buildV2DraftRecords_ henüz uygulanmadı; yeni üç test çalıştırılmadı. Fiziksel sınav oluşturma, gerçek kimlik doğrulaması ve yeniden deneme uzlaştırması henüz açık.
+
+## LOG-090 — 2026-12-11
+**Konu:** İlişkili sınav ve ilk sürüm kayıtlarının birim testleri.
+
+**Gerçekleşen:** ed11e91..78c4d37 fast-forward başarılı. buildV2DraftRecords_ yerel ExamService.js dosyasına eklendi; Exams ve ExamVersions nesneleri ortak exam_id ve UTC oluşturulma tarihi kullanıyor. İlk sürüm 1, DRAFT, POINTS_ONLY; archived_at ve published_at boş. node --check başarılı. node --test tests/unit: tests=67, pass=67, fail=0, cancelled=0, skipped=0, todo=0, duration_ms=305.4888. Önceki 64 ve yeni 3 test başarılı.
+
+**Sınır:** Bu fonksiyon yalnız kayıt nesneleri oluşturur; fiziksel yazma, UUID üretimi ve iş akışı kilidi henüz uygulanmadı. Kaynak değişikliği yerel çalışma ağacındadır. 305.4888 ms toplam yerel test süresidir.
+
+**Sonraki adım:** ExamService.js commit/push; ardından createV2DraftExam_ için tek kilit altında öğretmen kontrolü, sunucu kimlik üretimi, PK ve kapasite kontrolü, iki tabloya tek batchUpdate ve geri okuma doğrulaması.
