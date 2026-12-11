@@ -30,9 +30,44 @@ function summarizeV2PublishQuestions_(questions, versionId) {
       throw new Error('PUBLISH_INVALID_QUESTION');
     }
   }
-  // Complete the point aggregation and return the summary.
+  // Aggregate the validated question points.
   return {
     question_count: questions.length,
     max_score: questions.reduce((sum, q) => sum + q.points, 0)
   };
+}
+
+/** Internal DEV publication. Caller identity must be established server-side. */
+function publishV2Exam_(ownerId, versionId) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) throw new Error('PUBLISH_LOCK_TIMEOUT');
+  try {
+    const version = requireV2OwnedDraft_(ownerId, versionId);
+    if (version.scoring_policy !== 'POINTS_ONLY') {
+      throw new Error('PUBLISH_INVALID_SCORING_POLICY');
+    }
+    const questions = readV2Rows_('Questions').filter(q => q.version_id === versionId);
+    const summary = summarizeV2PublishQuestions_(questions, versionId);
+    const ss = openDevCoreDatabase_();
+    const {sheet, fields} = getV2Table_('ExamVersions');
+    const rows = readV2Rows_('ExamVersions');
+    const index = rows.findIndex(row => row.version_id === versionId);
+    if (index < 0 || !fields.every(field => rows[index][field] === version[field])) {
+      throw new Error('PUBLISH_VERSION_CHANGED');
+    }
+
+    // TODO: construct the new version record, preserving all existing fields.
+    throw new Error('PUBLISH_TRANSITION_NOT_IMPLEMENTED');
+
+    const request = buildV2UpdateRowRequest_(sheet.getSheetId(), index + 1, fields, published);
+    Sheets.Spreadsheets.batchUpdate({requests:[request]}, ss.getId());
+    const saved = readV2Rows_('ExamVersions');
+    if (saved.length !== rows.length || !saved.every((row,i) =>
+      fields.every(field => row[field] === (i === index ? published : rows[i])[field]))) {
+      throw new Error('PUBLISH_VERIFICATION_FAILED');
+    }
+    return {version:published, ...summary};
+  } finally {
+    lock.releaseLock();
+  }
 }
