@@ -23,7 +23,7 @@ function readV2ApiRows_(tableName, fields) {
   const ss = openDevCoreDatabase_();
   const response = Sheets.Spreadsheets.get(ss.getId(), {
     ranges:[tableName + '!A1:' + String.fromCharCode(64 + fields.length)],
-    fields:'sheets(properties(title),data(startRow,startColumn,rowData(values(userEnteredValue)))'
+    fields:'sheets(properties(title),data(startRow,startColumn,rowData(values(userEnteredValue))))'
   });
   const sheets = response.sheets || [];
   const data = sheets.length === 1 && sheets[0].properties &&
