@@ -872,3 +872,10 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Sınır:** Sheets/LockService/Utilities taklitleri kullanılmıştır; 489.3337 ms toplam yerel test süresidir, gerçek API gecikmesi değildir. Yerel servis değişikliği henüz uzak depoya aktarılmadı. Gerçek sınav oluşturma, kimlik doğrulaması, eşzamanlılık ve belirsiz ağ sonucu sonrası uzlaştırma henüz doğrulanmadı.
 
 **Sonraki adım:** ExamService.js commit/push, ardından sentetik öğretmen ve ilişkili sınav kayıtlarıyla gerçek DEV entegrasyon testi.
+
+## LOG-093 — 2026-12-11
+**Konu:** Atomik sınav oluşturma uzak kaynak doğrulaması ve gerçek DEV entegrasyon hazırlığı.
+
+**Gerçekleşen:** e247a8f yerel commit rebase sonrası f61357c olarak develop dalına aktarıldı; git status --short boş. Uzak ExamService.js blob 9291cd73f6d28ec235028da3b0d248254a4a501d, batchUpdate çağrısı doğrulandı. src/v2/ExamChecks.js (3f709f3) oluşturuldu ve uzak kaynak yeniden okundu. testDevDraftExamCreation üç sentetik kullanıcı ve bir taslak sınavla 10 kontrol içeriyor: kullanıcı fixture, aktif öğretmen oluşturma, Exams ve ExamVersions gerçek geri okuma, kimlik/zaman ilişkisi, öğrenci/pasif öğretmen/eksik kullanıcı/geçersiz girdi reddi, reddedilen çağrılar sonrası veri korunması. Başlangıçta üç hedef tablo boş olmalı. Temizlikte bütün tabloların kayıtları beklenen sentetik değerlerle eşleştirilir; beklenmeyen veya sonucu belirsiz kayıtlar varsa temizleme reddedilir. Eşleşme sonrası tek batchClear isteği ve boşluk kontrolü kullanılır.
+
+**Sınır:** Test yalnız DEV ortamı ve başka yazıcı olmadığı koşul için tasarlanmıştır; henüz aktarılmadı veya çalıştırılmadı. Doğrudan Sheet düzenlemesi kilit tarafından engellenmez. Belirsiz yazım durumunda kayıtlar inceleme için kalabilir. Kimlik doğrulama, eşzamanlı sınav oluşturma ve yeniden deneme/idempotans henüz tamamlanmadı.
