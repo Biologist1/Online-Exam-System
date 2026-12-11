@@ -879,3 +879,12 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Gerçekleşen:** e247a8f yerel commit rebase sonrası f61357c olarak develop dalına aktarıldı; git status --short boş. Uzak ExamService.js blob 9291cd73f6d28ec235028da3b0d248254a4a501d, batchUpdate çağrısı doğrulandı. src/v2/ExamChecks.js (3f709f3) oluşturuldu ve uzak kaynak yeniden okundu. testDevDraftExamCreation üç sentetik kullanıcı ve bir taslak sınavla 10 kontrol içeriyor: kullanıcı fixture, aktif öğretmen oluşturma, Exams ve ExamVersions gerçek geri okuma, kimlik/zaman ilişkisi, öğrenci/pasif öğretmen/eksik kullanıcı/geçersiz girdi reddi, reddedilen çağrılar sonrası veri korunması. Başlangıçta üç hedef tablo boş olmalı. Temizlikte bütün tabloların kayıtları beklenen sentetik değerlerle eşleştirilir; beklenmeyen veya sonucu belirsiz kayıtlar varsa temizleme reddedilir. Eşleşme sonrası tek batchClear isteği ve boşluk kontrolü kullanılır.
 
 **Sınır:** Test yalnız DEV ortamı ve başka yazıcı olmadığı koşul için tasarlanmıştır; henüz aktarılmadı veya çalıştırılmadı. Doğrudan Sheet düzenlemesi kilit tarafından engellenmez. Belirsiz yazım durumunda kayıtlar inceleme için kalabilir. Kimlik doğrulama, eşzamanlı sınav oluşturma ve yeniden deneme/idempotans henüz tamamlanmadı.
+
+## LOG-094 — 2026-12-11
+**Konu:** Gerçek DEV taslak sınav oluşturma entegrasyon testi sonuçları.
+
+**Gerçekleşen:** testDevDraftExamCreation yürütmesi 14:45:07'de başladı, 14:45:26'da DRAFT_EXAM_CREATION_OK döndürdü ve 14:45:27'de tamamlandı (Europe/Istanbul). passed=10, fixtureCleanup=true. Kontroller: fixture_users, active_teacher_creates_draft, exam_exact_readback, version_exact_readback, linked_ids_and_timestamp, student_rejected, inactive_teacher_rejected, missing_owner_rejected, invalid_input_rejected, rejected_calls_preserve_records.
+
+**Sonuç:** Aktif öğretmen için gerçek DEV Exams ve ExamVersions kayıtları tek batch isteğinde oluşturuldu; değer ve tip geri okumaları ile ortak kimlik ve zaman ilişkisi doğrulandı. Öğrenci, pasif öğretmen, bulunmayan kullanıcı ve geçersiz girdi reddedildi; mevcut sınav kayıtları korundu. Test, sentetik kayıtların temizlendiğini bildirdi. Yaklaşık 20 saniye toplam deney süresidir; tek sınav oluşturma gecikmesi değildir. Sonuç paylaşılan yürütme günlüğüne dayanır.
+
+**Sınır:** Gerçek kullanıcı kimlik doğrulaması, eşzamanlı sınav oluşturma ve belirsiz ağ hatası sonrası idempotans/uzlaştırma henüz doğrulanmadı. Üretim dağıtımı yapılmadı. Sonraki adım: Questions veri sözleşmesi, çoktan seçmeli soru doğrulaması ve yalnız DRAFT sürüme soru ekleme.
