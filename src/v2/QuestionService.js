@@ -80,7 +80,7 @@ function addV2Question_(ownerId, versionId, input) {
     }
 
     // Complete the server-side numbering rule here.
-    throw new Error('QUESTION_ORDINAL_NOT_IMPLEMENTED');
+    const ordinal = Math.max(0, ...ordinals) + 1;
 
     if (ordinal > 200) throw new Error('QUESTION_LIMIT_REACHED');
     const questionId = Utilities.getUuid();
