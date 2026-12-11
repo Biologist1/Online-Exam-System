@@ -31,5 +31,8 @@ function summarizeV2PublishQuestions_(questions, versionId) {
     }
   }
   // Complete the point aggregation and return the summary.
-  throw new Error('PUBLISH_SUMMARY_NOT_IMPLEMENTED');
+  return {
+    question_count: questions.length,
+    max_score: questions.reduce((sum, q) => sum + q.points, 0)
+  };
 }
