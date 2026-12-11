@@ -24,9 +24,29 @@ function readV2Rows_(tableName) {
     throw new Error('UNEXPECTED_DATA_FORMULA');
   }
   const keys = new Set();
-  return range.getValues().map(row => {
+  return range.getValues().map((row, index) => {
     const key = row[0];
     if (typeof key !== 'string' || !key.trim() || key !== key.trim()) {
+      // DEV diagnostic only: report types and validity, never record contents.
+      const diagnostic = {
+        table: tableName, rowNumber: index + 2, nativeLastRow: count + 1,
+        nativeKeyType: typeof key, nativeKeyBlank: key === '',
+        nativeNonblankCells: row.filter(v => v !== '').length
+      };
+      try {
+        const ss = openDevCoreDatabase_();
+        const cell = tableName + '!A' + (index + 2);
+        const response = Sheets.Spreadsheets.Values.get(ss.getId(), cell,
+          {valueRenderOption:'UNFORMATTED_VALUE'});
+        const apiKey = ((response.values || [])[0] || [])[0];
+        diagnostic.apiKeyType = typeof apiKey;
+        diagnostic.apiKeyValid = typeof apiKey === 'string' &&
+          !!apiKey.trim() && apiKey === apiKey.trim();
+        diagnostic.keysEqual = apiKey === key;
+      } catch (error) {
+        diagnostic.apiDiagnosticFailed = true;
+      }
+      console.log('DEV_PK_DIAGNOSTIC ' + JSON.stringify(diagnostic));
       throw new Error('INVALID_PRIMARY_KEY');
     }
     if (keys.has(key)) throw new Error('DUPLICATE_PRIMARY_KEY');
