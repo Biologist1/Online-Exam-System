@@ -57,7 +57,7 @@ function publishV2Exam_(ownerId, versionId) {
     }
 
     // TODO: construct the new version record, preserving all existing fields.
-    throw new Error('PUBLISH_TRANSITION_NOT_IMPLEMENTED');
+    const published = {...version, status: 'PUBLISHED', published_at: new Date().toISOString()};
 
     const request = buildV2UpdateRowRequest_(sheet.getSheetId(), index + 1, fields, published);
     Sheets.Spreadsheets.batchUpdate({requests:[request]}, ss.getId());
