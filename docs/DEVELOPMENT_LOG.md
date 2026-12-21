@@ -1161,24 +1161,24 @@ Google hizmetlerini yerel olarak taklit ederek iki formda 30'ar sıralı oturum,
 
 ## LOG-138 — 2026-12-22
 
-Prova tablosunda 6 doğru, 0 yanlış, 14 boş ve 30 puan görüldü. Teslim türü Öğrenci olduğundan otomatik teslim beklentisiyle çalışan kontrol başarısız oldu. Manuel teslim ve puanlama gözlemlendi; otomatik teslim bu kayıtla doğrulanmadı.
+Prova tablosunda 6 doğru, 0 yanlış, 14 boş ve 30 puan gördüm. Teslim türünün Öğrenci olduğunu belirledim. Bu nedenle otomatik teslim beklentisiyle çalışan kontrolün başarısız olduğunu tespit ettim. Manuel teslimi ve puanlamayı gözlemledim; bu kayıtla otomatik teslimi doğrulamadım.
 
 ## LOG-139 — 2026-12-22
 
-Özel sınav kopyasına Classroom öğrenci aktarımı eklendi. Google Classroom API üzerinden sınıf listeleme işlevi 00.54.11'de başarıyla tamamlandı. İki hedef sınıf eşleştirildi. Sınıf kimlikleri ve öğrenci bilgileri açık depoya alınmadı.
+Özel sınav kopyasına Classroom öğrenci aktarımını ekledim. Google Classroom API üzerinden sınıf listeleme işlevinin 00.54.11'de başarıyla tamamlandığını yürütme günlüğünden doğruladım. İki hedef sınıfı eşleştirdim. Sınıf kimliklerini ve öğrenci bilgilerini açık depoya almadım.
 
 ## LOG-140 — 2026-12-22
 
-00.55.06–00.55.09 yürütmesinde 77 yeni öğrenci aktarıldığı bildirildi. Elle e-posta girişi gereksinimi bu aktarım için ortadan kalktı.
+00.55.06–00.55.09 arasında öğrenci aktarımını çalıştırdım. Yürütme günlüğünde 77 yeni öğrencinin aktarıldığını gördüm. Böylece bu aktarım için öğrenci e-postalarını elle girme gereksinimini ortadan kaldırdım.
 
 ## LOG-141 — 2026-12-22
 
-Kişisel giriş kodu üretme işlevi 00.55.39–00.55.41 arasında hata bildirmeden tamamlandı. Kodların tek tek bağımsız denetimi yapılmadı; gerçek kodlar depoya eklenmedi.
+Kişisel giriş kodu üretme işlevini 00.55.39–00.55.41 arasında çalıştırdım ve hata bildirilmediğini gördüm. Kodları tek tek bağımsız olarak denetlemedim; gerçek kodları depoya eklemedim.
 
 ## LOG-142 — 2026-12-22
 
-İlgili sınav grubuna kişisel giriş kodu ve sınav bağlantısı gönderimi 00.57.16–00.57.27 arasında tamamlandı. Yürütme günlüğü 45 e-posta gönderildiğini bildirdi. Alıcıların teslim aldığı veya bağlantıyı açtığı doğrulanmadı. Gönderim kayıtları ve adresler depoya alınmadı.
+İlgili sınav grubuna kişisel giriş kodu ve sınav bağlantısı gönderme işlevini 00.57.16–00.57.27 arasında çalıştırdım. Yürütme günlüğünde 45 e-posta gönderildiğini gördüm. Alıcıların e-postaları teslim aldığını veya bağlantıyı açtığını doğrulamadım. Gönderim kayıtlarını ve adresleri depoya almadım.
 
 ## LOG-143 — 2026-12-22
 
-00.58.30–00.58.36 arasında provaOtomatikTest çalıştırıldı. Yürütme günlüğü: PROVA BAŞARILI | 6 doğru, 14 boş, 30 puan | Tek otomatik teslim. Bu sentetik sunucu testidir; gerçek tarayıcı, zaman tetikleyicisi, güncel dağıtım ve eşzamanlı öğrenci yükü ayrıca doğrulanmalıdır. Özel sınav soruları, cevap anahtarları ve kişisel veriler açık depoya eklenmedi. Genel V2 koduna entegrasyon bu kayıt kapsamında yapılmadı.
+00.58.30–00.58.36 arasında provaOtomatikTest işlevini çalıştırdım. Yürütme günlüğünde PROVA BAŞARILI | 6 doğru, 14 boş, 30 puan | Tek otomatik teslim sonucunu gördüm. Bu sonuçla sentetik sunucu testini doğruladım. Gerçek tarayıcıyı, zaman tetikleyicisini, güncel dağıtımı ve eşzamanlı öğrenci yükünü henüz doğrulamadım. Özel sınav sorularını, cevap anahtarlarını ve kişisel verileri açık depoya eklemedim. Genel V2 koduna entegrasyonu bu kayıt kapsamında yapmadım.
