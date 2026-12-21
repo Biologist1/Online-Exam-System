@@ -1026,3 +1026,9 @@ Google hizmetlerini yerel ortamda taklit ederek iki grup için kapalı sınavı,
 
 **Sonraki adım**  
 Özel kopyayı Google ortamında kurup öğrenci ekranını ve kayıtları denetleyeceğim.
+
+## LOG-112 — 2026-12-21
+
+Google hesabıma yeniden erişince eski sınav dağıtımını ve V2 geliştirme ortamını koruyarak ayrı bir Apps Script projesi oluşturdum. İki formu ve V1 öğrenci ekranını içeren kodu editöre aktardım. Editörün işlev listesinde özel işlevleri göremeyince yönetici hesabını denetleyen kurulumuYap, sinaviBaslat ve sinaviBitir işlevlerini ekledim. Editördeki metni aktardığım kaynakla karşılaştırdım ve üç işlevin menüde bulunduğunu doğruladım.
+
+Kurulumu başlattığımda Google, uygulamanın doğrulanmadığını bildirdi. İzin aşamasında durdum. Sonuç tablosunun oluşturulduğunu, yetki kontrollerinin Google ortamındaki davranışını ve öğrenci erişimini henüz doğrulamadım. Web uygulamasını dağıtmadım ve sınavları açmadım.
