@@ -1094,3 +1094,7 @@ Bu deneyde sunucu işlevini doğrudan çağırdım. Tarayıcıdan 15 saniyelik k
 Deneme ekranında beşinci ve altıncı soruları işaretledikten sonra test tablosunu kontrol ettim. Mevcut oturumun yanıt hücresinde beş işaretli ve 15 boş yanıt bulunduğunu, teslim alanının boş kaldığını doğruladım. Bu gözlemle tarayıcıdan taslak kaydını doğruladım. Kayıt aralığını ayrıca ölçmedim.
 
 Sayfayı aşağı kaydırınca kayıt bildirimini göremediğimi fark ettim. Bildirimi sabit başlık panelinde sınav adının hemen altına taşımaya karar verdim. Kaydırma davranışını değişiklikten sonra yeniden sınayacağım.
+
+## LOG-124 — 2026-12-21
+
+Sekmeden ayrıldığımda ilk sesli uyarıyı duymadım. Deneme ekranına geçici bir ses testi düğmesi ekledim. Farklı tonları dinledikten sonra 750–1450 Hz arasında değişen üç tekrarlı sireni seçtim. Test düğmesine bastığımda sireni duyduğumu doğruladım. Sekmeden ayrılma anında yeni sirenin otomatik çalmasını henüz doğrulamadım.
