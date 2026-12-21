@@ -1114,3 +1114,7 @@ Güvenlik modülünde kaldırılan test düğmesinden kalan geçersiz satırı v
 ## LOG-128 — 2026-12-21
 
 Düzelttiğim güvenlik modülünü deneme ekranında sınadım. Sekme değiştirdiğimde test düğmesine basmadan sireni duydum. TestOlaylari sekmesinde 23.50.38’de aynı oturum için ayrılma, odak kaybı ve SES_MOTORU_KONTROL kayıtlarını gördüm. Ses motoru “running | SIREN_PLANLANDI” durumunu bildirdi. Kaydı cihazdaki işitsel gözlemimle birlikte doğruladım. Bu deneyi yalnızca deneme ekranında gerçekleştirdim. Canlı sürüm ve diğer cihazlar için henüz doğrulama yapmadım.
+
+## LOG-129 — 2026-12-21
+
+Apps Script yürütme günlüğünde 14/14 başarılı test gördüm. Çıktının herkes için 10 saniyelik duraklama kullanan ilk test kümesine ait olduğunu belirledim. Oturuma özel duraklama hesaplayan V2 dosyasını hazırladım. Yerel Node.js ortamında yönetici doğrulamasını taklit ederek 18/18 kontrolü geçtim. Duraklamasız, üç saniyede onaylanan ve onaysız örneklerde bitişi sırasıyla 2400, 2403 ve 2410. saniyelerde doğruladım. V2 için Apps Script testi, ekran bağlantısı ve otomatik teslim henüz doğrulanmadı.
