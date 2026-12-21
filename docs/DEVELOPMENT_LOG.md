@@ -1098,3 +1098,7 @@ Sayfayı aşağı kaydırınca kayıt bildirimini göremediğimi fark ettim. Bil
 ## LOG-124 — 2026-12-21
 
 Sekmeden ayrıldığımda ilk sesli uyarıyı duymadım. Deneme ekranına geçici bir ses testi düğmesi ekledim. Farklı tonları dinledikten sonra 750–1450 Hz arasında değişen üç tekrarlı sireni seçtim. Test düğmesine bastığımda sireni duyduğumu doğruladım. Sekmeden ayrılma anında yeni sirenin otomatik çalmasını henüz doğrulamadım.
+
+## LOG-125 — 2026-12-21
+
+Ses testi düğmesini kullanmadan deneme sınavına girdim. Sekme değişikliğinde sireni duymadım, geri döndüğümde görsel uyarıyı gördüm. TestOlaylari sekmesinde 23.40.06’da odak kaybı ve ayrılma, 23.40.12’de dönüş kaydını doğruladım. Sesin neden duyulmadığını henüz belirlemedim. Bir sonraki denemede ses motorunun durumunu ve siren çağrısını ayrı olarak izleyeceğim.
