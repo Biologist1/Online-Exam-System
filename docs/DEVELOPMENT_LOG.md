@@ -1066,3 +1066,7 @@ Bu adımda test işlevinin hesaplamasını ve Google E-Tablolar'a kaydı doğrul
 Deneme ekranına sekme değişimi ve odak kaybından sonra uyarı göstermeyi amaçlayan modülü ekledim. Deneme oturumları, teslimler ve olay kayıtları için ayrı işlevler hazırladım. Test sınavını başlatmak için testSinaviBaslat işlevini çalıştırdım. Yürütme günlüğünde “TEST SINAVI BAŞLATILDI” mesajını ve işlemin 23.04.30’da tamamlandığını gördüm.
 
 Bu aşamada yalnızca başlatma komutunun başarıyla tamamlandığını doğruladım. Deneme ekranının açılmasını, uyarı sayacını, olay kaydını ve tarayıcıdan teslimi henüz sınamadım. Canlı dağıtımı güncellemedim.
+
+## LOG-119 — 2026-12-21
+
+Deneme ekranında öğrenci oturumunu açtım ve sınav ekranına döndüğümde görsel uyarıyı gördüm. Test tablosunda oturumun açıldığını, ayrılma ve odak kaybının aynı saniyede, dönüşün beş saniye sonra kaydedildiğini doğruladım. Aynı geçişte oluşan iki olay kaydını iki ayrı ayrılma olarak yorumlamadım. Görsel uyarıyı ekran görünürlüğünü kaybettiği sırada kısa bir sesle desteklemeyi planladım. Sesli uyarıyı henüz test etmedim.
