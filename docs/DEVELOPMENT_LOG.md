@@ -1146,3 +1146,7 @@ Test tablosunda tek açık deneme kaydı ve beş işaretli yanıt gördüm. Tasl
 Apps Script ortamında recoveryServiceTest işlevini çalıştırdım. 00.10.42’de on kontrolün tamamı geçti. Beş işaretli ve 15 boş yanıtı okudum. Satır kopyası üzerinde kalan süreyi, yanıtların konumunu ve önceki duraklamayı kontrol ettim. Test sonunda kaynak satırın değişmediğini doğruladım.
 
 Deneme ekranına özel bir oturum devri modülü hazırladım. Yerel simülasyonda onaysız girişin reddini, tek kullanımlık onayla devir işlemini, kayıtlı yanıtların korunmasını ve eski oturumun yeni giriş yolunda reddini kontrol ettim. Gerçek test tablosundaki oturum değişikliğini ve tarayıcıda yanıtların yüklenmesini henüz sınamadım.
+
+## LOG-136 — 2026-12-22
+
+Deneme sayacını 00.15.37’de 40 dakika olarak başlattım. Aynı deneme hesabıyla yeni bir oturum açmayı denediğimde öğretmen onayı gerektiği uyarısını gördüm. TestSonuclari sekmesinde bu hesaba ait tek bir satır bulunduğunu, teslim alanının boş kaldığını ve beş işaretli yanıtın konumlarıyla birlikte korunduğunu doğruladım. Onay sonrası devri ve yanıtların yeni oturumda ekrana yansımasını henüz sınamadım.
