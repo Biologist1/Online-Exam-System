@@ -1050,3 +1050,7 @@ Bu adımda yalnızca test tablosunu hazırladım. Öğrenci ekranını henüz bu
 Apps Script editöründe soruHavuzuTesti işlevini çalıştırdım. Yürütme günlüğünde her iki grubun da testi geçtiğini gördüm. Her formda 20 soru, her soruda beş dolu seçenek ve geçerli bir cevap indeksi bulunduğunu doğruladım. Her formda A, B, C, D ve E seçeneklerinin dörder kez doğru cevap olarak işaretlendiğini gördüm. Soru metinlerinin başındaki ve sonundaki boşlukları kaldırıp Türkçe küçük harfe dönüştürdüğümde 40 benzersiz metin elde ettim.
 
 Bu testte cevapların konu bakımından doğruluğunu, puanlama işlevini veya sonuçların tabloya yazılmasını sınamadım.
+
+## LOG-116 — 2026-12-21
+
+Öğretmen anahtarındaki cevap dizilerini yerel ortamda inceleyip kısa tekrarlar saptadım. Sınav içeriğini ve cevap dizilerini depoya eklemedim. Yerel kod kopyasında Google hizmetlerini taklit ederek PDF anahtarından ürettiğim yanıtları submitExam işleviyle değerlendirdim. Her formda toplamı 20 olan 231 doğru, yanlış ve boş sayısı kombinasyonunun her biri için bir örnek kullandım. 462 örneğin tamamında sayımlar ve doğru başına 5 puan hesabı beklentimle eşleşti. Canlı dağıtımı veya Google E-Tablolar'a yazımı bu deneyde sınamadım.
