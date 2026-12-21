@@ -1140,3 +1140,9 @@ V1.2 denemesinde sireni duydum. TestOlaylari sekmesinde 00.07.17’de ayrılma v
 ## LOG-134 — 2026-12-22
 
 Test tablosunda tek açık deneme kaydı ve beş işaretli yanıt gördüm. Taslağı değiştirmeden oturum devrini bellekte sınayan bir kurtarma provası hazırladım. Yerel ortamda tablo erişimini ve yardımcı bağımlılıkları taklit ederek 10 kontrolü geçtim. Eski oturumun reddini yalnızca satır kopyası üzerinde sınadım. Apps Script yürütmesini, kalıcı oturum devrini ve tarayıcıda cevapların geri yüklenmesini henüz doğrulamadım.
+
+## LOG-135 — 2026-12-22
+
+Apps Script ortamında recoveryServiceTest işlevini çalıştırdım. 00.10.42’de on kontrolün tamamı geçti. Beş işaretli ve 15 boş yanıtı okudum. Satır kopyası üzerinde kalan süreyi, yanıtların konumunu ve önceki duraklamayı kontrol ettim. Test sonunda kaynak satırın değişmediğini doğruladım.
+
+Deneme ekranına özel bir oturum devri modülü hazırladım. Yerel simülasyonda onaysız girişin reddini, tek kullanımlık onayla devir işlemini, kayıtlı yanıtların korunmasını ve eski oturumun yeni giriş yolunda reddini kontrol ettim. Gerçek test tablosundaki oturum değişikliğini ve tarayıcıda yanıtların yüklenmesini henüz sınamadım.
