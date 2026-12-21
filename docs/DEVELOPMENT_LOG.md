@@ -1060,3 +1060,9 @@ Bu testte cevapların konu bakımından doğruluğunu, puanlama işlevini veya s
 puanlamaTesti işlevini çalıştırdım. Her iki form için tam doğru, karma ve tümü boş yanıtlarla altı sentetik kayıt oluşturdum. TestSonuclari sekmesinin 2–7. satırlarını geri okudum. Her kayıttaki 20 yanıtı öğretmen anahtarıyla karşılaştırarak doğru, yanlış, boş sayılarını ve puanı yeniden hesapladım. Her iki grupta da 100, 75 ve 0 puanları doğruladım. Altı oturum kimliğinin birbirinden farklı olduğunu gördüm.
 
 Bu adımda test işlevinin hesaplamasını ve Google E-Tablolar'a kaydı doğruladım. İşlev doğrudan satır eklediği için bu deney öğrenci ekranından teslimi, submitExam çağrısını veya tekrarlı teslim denetimini kapsamıyor.
+
+## LOG-118 — 2026-12-21
+
+Deneme ekranına sekme değişimi ve odak kaybından sonra uyarı göstermeyi amaçlayan modülü ekledim. Deneme oturumları, teslimler ve olay kayıtları için ayrı işlevler hazırladım. Test sınavını başlatmak için testSinaviBaslat işlevini çalıştırdım. Yürütme günlüğünde “TEST SINAVI BAŞLATILDI” mesajını ve işlemin 23.04.30’da tamamlandığını gördüm.
+
+Bu aşamada yalnızca başlatma komutunun başarıyla tamamlandığını doğruladım. Deneme ekranının açılmasını, uyarı sayacını, olay kaydını ve tarayıcıdan teslimi henüz sınamadım. Canlı dağıtımı güncellemedim.
