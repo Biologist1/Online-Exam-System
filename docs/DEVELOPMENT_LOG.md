@@ -1088,3 +1088,9 @@ Test tablosunda daha önce açtığım deneme oturumunun teslim ve yanıt hücre
 autoSaveDatabaseTest işlevini 23.26.12–23.26.16 arasında ayrı test tablosunda çalıştırdım. İlk yazımın ve değiştirilen yanıtın hücreden geri okunarak doğrulandığını, aynı yanıt dizisi tekrar gönderildiğinde NO_CHANGE döndüğünü gözlemledim. Üç kontrol de geçti. İşlemden sonra tabloyu tekrar okudum. Başlık dahil sekiz satır vardı. Açık test oturumunda teslim ve yanıt hücrelerinin boş, oturum kimliğinin yerinde olduğunu doğruladım.
 
 Bu deneyde sunucu işlevini doğrudan çağırdım. Tarayıcıdan 15 saniyelik kayıt döngüsünü ve bağlantı kesintisinden sonra kurtarmayı henüz sınamadım.
+
+## LOG-123 — 2026-12-21
+
+Deneme ekranında beşinci ve altıncı soruları işaretledikten sonra test tablosunu kontrol ettim. Mevcut oturumun yanıt hücresinde beş işaretli ve 15 boş yanıt bulunduğunu, teslim alanının boş kaldığını doğruladım. Bu gözlemle tarayıcıdan taslak kaydını doğruladım. Kayıt aralığını ayrıca ölçmedim.
+
+Sayfayı aşağı kaydırınca kayıt bildirimini göremediğimi fark ettim. Bildirimi sabit başlık panelinde sınav adının hemen altına taşımaya karar verdim. Kaydırma davranışını değişiklikten sonra yeniden sınayacağım.
