@@ -1132,3 +1132,7 @@ Deneme sınavında öğrenci ekranını açtım ve sayacın göründüğünü do
 ## LOG-132 — 2026-12-22
 
 Son beş dakika provasında sayacın devam ettiğini gözlemledim. Duraklamanın kesin süresini ayrıca ölçmedim. Güvenlik sirenini öğrenci geri dönene kadar tekrarlayacak biçimde yerel V1.2 kopyasında düzenledim. Tek ayrılış için tek ses kaynağı ve tek sayaç artışı olduğunu, dönüşte, sınav tamamlandığında ve sayfa kapanırken durdurma çağrısını simülasyonda kontrol ettim. Son beş dakika uyarısını değiştirmedim. Yeni siren döngüsünü henüz gerçek cihazda sınamadım.
+
+## LOG-133 — 2026-12-22
+
+V1.2 denemesinde sireni duydum. TestOlaylari sekmesinde 00.07.17’de ayrılma ve siren döngüsünün başlaması, 00.07.26’da sınava dönüş, 00.07.30’da yeniden ayrılma ve ikinci siren başlangıcı kayıtlarını gördüm. Dokuz saniye iki olay arasındaki süredir. Sesin dönüş anında kesildiğini gösteren bağımsız bir kayıt yok. Bu kontrolü deneme ekranında yaptım.
