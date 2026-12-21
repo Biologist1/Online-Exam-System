@@ -1012,3 +1012,17 @@ Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test dur
 **Doğrulanmış durum:** 12 tablo/82 alan, 161/161 yerel birim testi (LOG-108), Users INSERT 9 kontrol, atomik yazma 3 kontrol, taslak oluşturma 10 kontrol (regresyon LOG-104), soru ekleme 13 kontrol (LOG-103), yayımlama 13 kontrol (LOG-109). Raporlama ve kilit deneyleri önceki günlüklerde yer alır. Başarısız deneyler ve düzeltmeler LOG-100–103 içinde korunur. Bu kontroller ayrı deneylerdir; üretime hazır sistem veya tüm kabul testlerinin tamamlandığı anlamına gelmez.
 
 **Final kapsamı:** ADIM 5.9 ExamRuns yönetiminden devam; öğrenci katılımı/oturum ve süre, cevap kaydı, puanlama/tekil sonuç, kimlik doğrulama, olay kaydı ve gözetim uyarıları, öğretmen/öğrenci arayüzleri, rapor ve e-posta entegrasyonu, yük/güvenlik/eşzamanlılık/kesinti ve uçtan uca kabul testleri. Ara raporda mevcut prototip, gerçek bulgular, sınırlılıklar ve açık işler ayrı gösterilir. Yeni uygulama kodu bu kapanış adımında eklenmedi.
+
+## LOG-111 — 2026-12-21
+
+**Konu**  
+İki ayrı sınav için V1 öğrenci ekranını özel bir Apps Script kopyasına uyarladım. V2 geliştirme dalındaki ExamRuns çalışmasını ayrı tuttum.
+
+**Uygulama**  
+80 soruluk havuzdan her konu için grup başına iki soru seçtim. İki formda ortak soru bulunmadığını ve seçeneklerin kaynaktaki sırayı koruduğunu kontrol ettim. Her formu 20 soru ve doğru başına 5 puan olacak şekilde düzenledim. Soru setini sunucunun İstanbul tarihine bağladım. Her uygulamayı öğretim elemanının başlatıp kapatacağı şekilde tasarladım. Yeni girişleri kapattıktan sonra mevcut oturumların cevaplarını iletmesi için 90 saniye tanıdım. Grup kayıtlarını ayrı sekmelere ayırdım. Gerçek soru setlerini, cevap anahtarlarını ve öğrenci kayıtlarını depoya yüklemedim.
+
+**Doğrulama ve sınırlar**  
+Google hizmetlerini yerel ortamda taklit ederek iki grup için kapalı sınavı, yanlış gün talebini, aynı oturumla dönüşü, ikinci oturumun reddini, eksik cevap dizisini, tekrarlı teslimi ve kapanış süresini kontrol ettim. 20 doğru ile 100, 18 doğru, bir yanlış ve bir boş ile 90 puan elde ettim. Google hesabı yeniden doğrulama istediği için canlı dağıtımı ve gerçek Sheets yazımını henüz doğrulamadım. E-posta beyanı öğrenci kimliğini veya sınıf üyeliğini doğrulamıyor. Önceki dağıtımı değiştirmedim.
+
+**Sonraki adım**  
+Özel kopyayı Google ortamında kurup öğrenci ekranını ve kayıtları denetleyeceğim.
