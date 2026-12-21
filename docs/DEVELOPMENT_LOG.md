@@ -1032,3 +1032,9 @@ Google hizmetlerini yerel ortamda taklit ederek iki grup için kapalı sınavı,
 Google hesabıma yeniden erişince eski sınav dağıtımını ve V2 geliştirme ortamını koruyarak ayrı bir Apps Script projesi oluşturdum. İki formu ve V1 öğrenci ekranını içeren kodu editöre aktardım. Editörün işlev listesinde özel işlevleri göremeyince yönetici hesabını denetleyen kurulumuYap, sinaviBaslat ve sinaviBitir işlevlerini ekledim. Editördeki metni aktardığım kaynakla karşılaştırdım ve üç işlevin menüde bulunduğunu doğruladım.
 
 Kurulumu başlattığımda Google, uygulamanın doğrulanmadığını bildirdi. İzin aşamasında durdum. Sonuç tablosunun oluşturulduğunu, yetki kontrollerinin Google ortamındaki davranışını ve öğrenci erişimini henüz doğrulamadım. Web uygulamasını dağıtmadım ve sınavları açmadım.
+
+## LOG-113 — 2026-12-21
+
+Kurulumu çalıştırdım ve yürütmenin tamamlandığını gördüm. İki grubun sonuç sekmelerindeki onar sütunu, olay kaydındaki beş sütunu ve İstanbul saat dilimini kontrol ettim. Web uygulamasını kendi hesabım altında çalışacak ve Google hesabıyla erişilebilecek şekilde dağıttım. Dağıtım açıklamasında V1.1 adını kullandım. Apps Script üzerinde 1 numaralı sürümün etkin olduğunu doğruladım.
+
+Yayımlanan bağlantıyı sınav gününden önce kendi hesabımla açtım. “Bugün planlanmış bir sınav bulunmuyor.” mesajını gördüm. Sorular görüntülenmedi. Sınavı başlatmadım. Ayrı bir öğrenci hesabıyla giriş, canlı cevap teslimi ve puanın tabloya yazılması adımlarını henüz sınamadım. Google hesabıyla erişim, beyan edilen e-posta adresini ve grup üyeliğini doğrulamıyor.
