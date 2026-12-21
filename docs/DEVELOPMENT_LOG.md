@@ -1158,3 +1158,27 @@ Deneme ekranında cevapların geri geldiğini, kalan sürenin korunduğunu ve ye
 Özel sınav kopyası için bağımsız bir kurulum dosyası hazırladım. Sunucu saatine bağlı otomatik teslim, değişiklik olduğunda 15 saniyelik kayıt, sürüm denetimi, bağlantı dönüşünde yeniden gönderim ve kişisel giriş kodu ekledim. Mevcut dağıtımı ve genel DEV kodunu değiştirmedim.
 
 Google hizmetlerini yerel olarak taklit ederek iki formda 30'ar sıralı oturum, tekrarlı teslim, oturum devri ve süre sonu kontrollerini geçtim. Öğrenci ekranı simülasyonunda bağlantı yokken girilen altı yanıt yeniden bağlantı ve sayfa yüklemesi sonrasında korundu. Örnek provada tek otomatik teslim ve 30 puan doğrulandı. Gerçek tarayıcı, Google tetikleyicisi, ayrı öğrenci hesabı ve eşzamanlı yük doğrulaması bekliyor. Özel sınav içeriğini depoya eklemedim.
+
+## LOG-138 — 2026-12-22
+
+Prova tablosunda 6 doğru, 0 yanlış, 14 boş ve 30 puan görüldü. Teslim türü Öğrenci olduğundan otomatik teslim beklentisiyle çalışan kontrol başarısız oldu. Manuel teslim ve puanlama gözlemlendi; otomatik teslim bu kayıtla doğrulanmadı.
+
+## LOG-139 — 2026-12-22
+
+Özel sınav kopyasına Classroom öğrenci aktarımı eklendi. Google Classroom API üzerinden sınıf listeleme işlevi 00.54.11'de başarıyla tamamlandı. İki hedef sınıf eşleştirildi. Sınıf kimlikleri ve öğrenci bilgileri açık depoya alınmadı.
+
+## LOG-140 — 2026-12-22
+
+00.55.06–00.55.09 yürütmesinde 77 yeni öğrenci aktarıldığı bildirildi. Elle e-posta girişi gereksinimi bu aktarım için ortadan kalktı.
+
+## LOG-141 — 2026-12-22
+
+Kişisel giriş kodu üretme işlevi 00.55.39–00.55.41 arasında hata bildirmeden tamamlandı. Kodların tek tek bağımsız denetimi yapılmadı; gerçek kodlar depoya eklenmedi.
+
+## LOG-142 — 2026-12-22
+
+İlgili sınav grubuna kişisel giriş kodu ve sınav bağlantısı gönderimi 00.57.16–00.57.27 arasında tamamlandı. Yürütme günlüğü 45 e-posta gönderildiğini bildirdi. Alıcıların teslim aldığı veya bağlantıyı açtığı doğrulanmadı. Gönderim kayıtları ve adresler depoya alınmadı.
+
+## LOG-143 — 2026-12-22
+
+00.58.30–00.58.36 arasında provaOtomatikTest çalıştırıldı. Yürütme günlüğü: PROVA BAŞARILI | 6 doğru, 14 boş, 30 puan | Tek otomatik teslim. Bu sentetik sunucu testidir; gerçek tarayıcı, zaman tetikleyicisi, güncel dağıtım ve eşzamanlı öğrenci yükü ayrıca doğrulanmalıdır. Özel sınav soruları, cevap anahtarları ve kişisel veriler açık depoya eklenmedi. Genel V2 koduna entegrasyon bu kayıt kapsamında yapılmadı.
