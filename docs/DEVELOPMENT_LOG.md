@@ -1038,3 +1038,9 @@ Kurulumu başlattığımda Google, uygulamanın doğrulanmadığını bildirdi. 
 Kurulumu çalıştırdım ve yürütmenin tamamlandığını gördüm. İki grubun sonuç sekmelerindeki onar sütunu, olay kaydındaki beş sütunu ve İstanbul saat dilimini kontrol ettim. Web uygulamasını kendi hesabım altında çalışacak ve Google hesabıyla erişilebilecek şekilde dağıttım. Dağıtım açıklamasında V1.1 adını kullandım. Apps Script üzerinde 1 numaralı sürümün etkin olduğunu doğruladım.
 
 Yayımlanan bağlantıyı sınav gününden önce kendi hesabımla açtım. “Bugün planlanmış bir sınav bulunmuyor.” mesajını gördüm. Sorular görüntülenmedi. Sınavı başlatmadım. Ayrı bir öğrenci hesabıyla giriş, canlı cevap teslimi ve puanın tabloya yazılması adımlarını henüz sınamadım. Google hesabıyla erişim, beyan edilen e-posta adresini ve grup üyeliğini doğrulamıyor.
+
+## LOG-114 — 2026-12-21
+
+Deneme kayıtlarını gerçek sınav sonuçlarından ayrı tutmak için TestModu.gs dosyasında testKurulumuYap işlevini çalıştırdım. Yürütme günlüğünde işlemin 22.48.51’de başladığını ve 22.48.55’te tamamlandığını gördüm. Oluşturduğum ayrı Google E-Tablolar dosyasında TestSonuclari sekmesinin 10, TestOlaylari sekmesinin 5 sütun başlığını ve Europe/Istanbul saat dilimini doğruladım.
+
+Bu adımda yalnızca test tablosunu hazırladım. Öğrenci ekranını henüz bu tabloya bağlamadım. Deneme oturumunu, puanlamayı ve teslim kaydını sonraki adımlarda sınayacağım.
