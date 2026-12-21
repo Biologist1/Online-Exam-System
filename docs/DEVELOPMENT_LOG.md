@@ -1136,3 +1136,7 @@ Son beş dakika provasında sayacın devam ettiğini gözlemledim. Duraklamanın
 ## LOG-133 — 2026-12-22
 
 V1.2 denemesinde sireni duydum. TestOlaylari sekmesinde 00.07.17’de ayrılma ve siren döngüsünün başlaması, 00.07.26’da sınava dönüş, 00.07.30’da yeniden ayrılma ve ikinci siren başlangıcı kayıtlarını gördüm. Dokuz saniye iki olay arasındaki süredir. Sesin dönüş anında kesildiğini gösteren bağımsız bir kayıt yok. Bu kontrolü deneme ekranında yaptım.
+
+## LOG-134 — 2026-12-22
+
+Test tablosunda tek açık deneme kaydı ve beş işaretli yanıt gördüm. Taslağı değiştirmeden oturum devrini bellekte sınayan bir kurtarma provası hazırladım. Yerel ortamda tablo erişimini ve yardımcı bağımlılıkları taklit ederek 10 kontrolü geçtim. Eski oturumun reddini yalnızca satır kopyası üzerinde sınadım. Apps Script yürütmesini, kalıcı oturum devrini ve tarayıcıda cevapların geri yüklenmesini henüz doğrulamadım.
