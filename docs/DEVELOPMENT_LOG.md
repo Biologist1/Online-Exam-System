@@ -1150,3 +1150,11 @@ Deneme ekranına özel bir oturum devri modülü hazırladım. Yerel simülasyon
 ## LOG-136 — 2026-12-22
 
 Deneme sayacını 00.15.37’de 40 dakika olarak başlattım. Aynı deneme hesabıyla yeni bir oturum açmayı denediğimde öğretmen onayı gerektiği uyarısını gördüm. TestSonuclari sekmesinde bu hesaba ait tek bir satır bulunduğunu, teslim alanının boş kaldığını ve beş işaretli yanıtın konumlarıyla birlikte korunduğunu doğruladım. Onay sonrası devri ve yanıtların yeni oturumda ekrana yansımasını henüz sınamadım.
+
+## LOG-137 — 2026-12-22
+
+Deneme ekranında cevapların geri geldiğini, kalan sürenin korunduğunu ve yeni işaretlemelerin kaydedildiğini kullanıcı gözlemiyle doğruladım. Bu gözlem internet kesintisini kapsamıyor.
+
+Özel sınav kopyası için bağımsız bir kurulum dosyası hazırladım. Sunucu saatine bağlı otomatik teslim, değişiklik olduğunda 15 saniyelik kayıt, sürüm denetimi, bağlantı dönüşünde yeniden gönderim ve kişisel giriş kodu ekledim. Mevcut dağıtımı ve genel DEV kodunu değiştirmedim.
+
+Google hizmetlerini yerel olarak taklit ederek iki formda 30'ar sıralı oturum, tekrarlı teslim, oturum devri ve süre sonu kontrollerini geçtim. Öğrenci ekranı simülasyonunda bağlantı yokken girilen altı yanıt yeniden bağlantı ve sayfa yüklemesi sonrasında korundu. Örnek provada tek otomatik teslim ve 30 puan doğrulandı. Gerçek tarayıcı, Google tetikleyicisi, ayrı öğrenci hesabı ve eşzamanlı yük doğrulaması bekliyor. Özel sınav içeriğini depoya eklemedim.
