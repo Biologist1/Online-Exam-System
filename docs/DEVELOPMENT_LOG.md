@@ -1054,3 +1054,9 @@ Bu testte cevapların konu bakımından doğruluğunu, puanlama işlevini veya s
 ## LOG-116 — 2026-12-21
 
 Öğretmen anahtarındaki cevap dizilerini yerel ortamda inceleyip kısa tekrarlar saptadım. Sınav içeriğini ve cevap dizilerini depoya eklemedim. Yerel kod kopyasında Google hizmetlerini taklit ederek PDF anahtarından ürettiğim yanıtları submitExam işleviyle değerlendirdim. Her formda toplamı 20 olan 231 doğru, yanlış ve boş sayısı kombinasyonunun her biri için bir örnek kullandım. 462 örneğin tamamında sayımlar ve doğru başına 5 puan hesabı beklentimle eşleşti. Canlı dağıtımı veya Google E-Tablolar'a yazımı bu deneyde sınamadım.
+
+## LOG-117 — 2026-12-21
+
+puanlamaTesti işlevini çalıştırdım. Her iki form için tam doğru, karma ve tümü boş yanıtlarla altı sentetik kayıt oluşturdum. TestSonuclari sekmesinin 2–7. satırlarını geri okudum. Her kayıttaki 20 yanıtı öğretmen anahtarıyla karşılaştırarak doğru, yanlış, boş sayılarını ve puanı yeniden hesapladım. Her iki grupta da 100, 75 ve 0 puanları doğruladım. Altı oturum kimliğinin birbirinden farklı olduğunu gördüm.
+
+Bu adımda test işlevinin hesaplamasını ve Google E-Tablolar'a kaydı doğruladım. İşlev doğrudan satır eklediği için bu deney öğrenci ekranından teslimi, submitExam çağrısını veya tekrarlı teslim denetimini kapsamıyor.
