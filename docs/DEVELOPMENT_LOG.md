@@ -1070,3 +1070,9 @@ Bu aşamada yalnızca başlatma komutunun başarıyla tamamlandığını doğrul
 ## LOG-119 — 2026-12-21
 
 Deneme ekranında öğrenci oturumunu açtım ve sınav ekranına döndüğümde görsel uyarıyı gördüm. Test tablosunda oturumun açıldığını, ayrılma ve odak kaybının aynı saniyede, dönüşün beş saniye sonra kaydedildiğini doğruladım. Aynı geçişte oluşan iki olay kaydını iki ayrı ayrılma olarak yorumlamadım. Görsel uyarıyı ekran görünürlüğünü kaybettiği sırada kısa bir sesle desteklemeyi planladım. Sesli uyarıyı henüz test etmedim.
+
+## LOG-120 — 2026-12-21
+
+Otomatik kayıtta mevcut öğrenci satırının Yanıtlar hücresini kullanmaya karar verdim. Öğrenci ekranında 15 saniyede bir değişiklik kontrolü yapmayı, yalnızca değişen yanıtları göndermeyi ve sunucuda teslim edilmiş kayıtların üzerine yazmayı engellemeyi planladım. Yedekleme sırasında dosya, rapor veya yeni sonuç satırı oluşturmayacağım ve e-posta göndermeyeceğim.
+
+Sınav süresini ortak başlangıçtan itibaren 40 dakika olarak belirledim. Sekme değişiminde süreyi durdurmayacağım. Son beş dakika uyarısı için öğrenci başına bir kez, onaya kadar en fazla 10 saniye duraklama öngördüm. Bu kararları henüz canlı dağıtımda doğrulamadım.
