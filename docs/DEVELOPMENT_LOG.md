@@ -1102,3 +1102,7 @@ Sekmeden ayrıldığımda ilk sesli uyarıyı duymadım. Deneme ekranına geçic
 ## LOG-125 — 2026-12-21
 
 Ses testi düğmesini kullanmadan deneme sınavına girdim. Sekme değişikliğinde sireni duymadım, geri döndüğümde görsel uyarıyı gördüm. TestOlaylari sekmesinde 23.40.06’da odak kaybı ve ayrılma, 23.40.12’de dönüş kaydını doğruladım. Sesin neden duyulmadığını henüz belirlemedim. Bir sonraki denemede ses motorunun durumunu ve siren çağrısını ayrı olarak izleyeceğim.
+
+## LOG-126 — 2026-12-21
+
+Sınava girişte ses motorunu etkinleştirmeyi denedim. Sekme geçişinde sireni yine duymadım. TestOlaylari sekmesinde 23.42.39’da ayrılma ve odak kaybını, 23.42.57’de dönüşü gördüm. SES_MOTORU_KONTROL kaydını bulamadığım için ses motorunun durumunu doğrulayamadım. Tarayıcının sesi engellediği sonucuna varmadım.
