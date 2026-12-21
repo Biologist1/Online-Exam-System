@@ -1110,3 +1110,7 @@ Sınava girişte ses motorunu etkinleştirmeyi denedim. Sekme geçişinde sireni
 ## LOG-127 — 2026-12-21
 
 Güvenlik modülünde kaldırılan test düğmesinden kalan geçersiz satırı ve ayrılma işlevinde eksik olan siren çağrısını belirledim. Yerel V1.1 kopyasında satırı kaldırdım, siren çağrısını ekledim ve ses durumunu aynı işlemde kayda gönderdim. Tarayıcı olaylarını ve ses motorunu taklit ederek tek ayrılışta üç tonun bir kez planlandığını, sayacın bir arttığını, dönüşte pencerenin açıldığını ve sınav dışında alarm tetiklenmediğini sınadım. Gerçek cihazda sesin duyulduğunu henüz doğrulamadım.
+
+## LOG-128 — 2026-12-21
+
+Düzelttiğim güvenlik modülünü deneme ekranında sınadım. Sekme değiştirdiğimde test düğmesine basmadan sireni duydum. TestOlaylari sekmesinde 23.50.38’de aynı oturum için ayrılma, odak kaybı ve SES_MOTORU_KONTROL kayıtlarını gördüm. Ses motoru “running | SIREN_PLANLANDI” durumunu bildirdi. Kaydı cihazdaki işitsel gözlemimle birlikte doğruladım. Bu deneyi yalnızca deneme ekranında gerçekleştirdim. Canlı sürüm ve diğer cihazlar için henüz doğrulama yapmadım.
