@@ -1128,3 +1128,7 @@ Bu test süre hesabını kapsadı. Öğrenci ekranındaki geri sayımı, uyarın
 ## LOG-131 — 2026-12-22
 
 Deneme sınavında öğrenci ekranını açtım ve sayacın göründüğünü doğruladım. Son beş dakika uyarısının sesini, onay sonrası devamı ve onaysız durumda 10 saniye sınırını henüz tarayıcıda sınamadım. Canlı dağıtımı değiştirmedim.
+
+## LOG-132 — 2026-12-22
+
+Son beş dakika provasında sayacın devam ettiğini gözlemledim. Duraklamanın kesin süresini ayrıca ölçmedim. Güvenlik sirenini öğrenci geri dönene kadar tekrarlayacak biçimde yerel V1.2 kopyasında düzenledim. Tek ayrılış için tek ses kaynağı ve tek sayaç artışı olduğunu, dönüşte, sınav tamamlandığında ve sayfa kapanırken durdurma çağrısını simülasyonda kontrol ettim. Son beş dakika uyarısını değiştirmedim. Yeni siren döngüsünü henüz gerçek cihazda sınamadım.
