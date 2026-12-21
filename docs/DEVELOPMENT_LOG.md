@@ -1044,3 +1044,9 @@ Yayımlanan bağlantıyı sınav gününden önce kendi hesabımla açtım. “B
 Deneme kayıtlarını gerçek sınav sonuçlarından ayrı tutmak için TestModu.gs dosyasında testKurulumuYap işlevini çalıştırdım. Yürütme günlüğünde işlemin 22.48.51’de başladığını ve 22.48.55’te tamamlandığını gördüm. Oluşturduğum ayrı Google E-Tablolar dosyasında TestSonuclari sekmesinin 10, TestOlaylari sekmesinin 5 sütun başlığını ve Europe/Istanbul saat dilimini doğruladım.
 
 Bu adımda yalnızca test tablosunu hazırladım. Öğrenci ekranını henüz bu tabloya bağlamadım. Deneme oturumunu, puanlamayı ve teslim kaydını sonraki adımlarda sınayacağım.
+
+## LOG-115 — 2026-12-21
+
+Apps Script editöründe soruHavuzuTesti işlevini çalıştırdım. Yürütme günlüğünde her iki grubun da testi geçtiğini gördüm. Her formda 20 soru, her soruda beş dolu seçenek ve geçerli bir cevap indeksi bulunduğunu doğruladım. Her formda A, B, C, D ve E seçeneklerinin dörder kez doğru cevap olarak işaretlendiğini gördüm. Soru metinlerinin başındaki ve sonundaki boşlukları kaldırıp Türkçe küçük harfe dönüştürdüğümde 40 benzersiz metin elde ettim.
+
+Bu testte cevapların konu bakımından doğruluğunu, puanlama işlevini veya sonuçların tabloya yazılmasını sınamadım.
