@@ -1082,3 +1082,9 @@ Sınav süresini ortak başlangıçtan itibaren 40 dakika olarak belirledim. Sek
 AutoSaveService.gs içindeki autoSaveServiceTest işlevini çalıştırdım. Tümü boş, tümü A, tümü E, dönüşümlü beş seçenek ve boşluklar içeren karma yanıt dizilerini metne çevirip yeniden diziye dönüştürdüm. Beş örneğin tamamında ilk diziyi kayıpsız elde ettim. Yürütme günlüğünde 23.24.25’te işlemin tamamlandığını gördüm.
 
 Test tablosunda daha önce açtığım deneme oturumunun teslim ve yanıt hücrelerinin boş olduğunu kontrol ettim. Bu aşamada hücreye yazmayı, değişiklik yokken yazmayı atlamayı veya 15 saniyelik tarayıcı döngüsünü henüz doğrulamadım.
+
+## LOG-122 — 2026-12-21
+
+autoSaveDatabaseTest işlevini 23.26.12–23.26.16 arasında ayrı test tablosunda çalıştırdım. İlk yazımın ve değiştirilen yanıtın hücreden geri okunarak doğrulandığını, aynı yanıt dizisi tekrar gönderildiğinde NO_CHANGE döndüğünü gözlemledim. Üç kontrol de geçti. İşlemden sonra tabloyu tekrar okudum. Başlık dahil sekiz satır vardı. Açık test oturumunda teslim ve yanıt hücrelerinin boş, oturum kimliğinin yerinde olduğunu doğruladım.
+
+Bu deneyde sunucu işlevini doğrudan çağırdım. Tarayıcıdan 15 saniyelik kayıt döngüsünü ve bağlantı kesintisinden sonra kurtarmayı henüz sınamadım.
