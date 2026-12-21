@@ -1076,3 +1076,9 @@ Deneme ekranında öğrenci oturumunu açtım ve sınav ekranına döndüğümde
 Otomatik kayıtta mevcut öğrenci satırının Yanıtlar hücresini kullanmaya karar verdim. Öğrenci ekranında 15 saniyede bir değişiklik kontrolü yapmayı, yalnızca değişen yanıtları göndermeyi ve sunucuda teslim edilmiş kayıtların üzerine yazmayı engellemeyi planladım. Yedekleme sırasında dosya, rapor veya yeni sonuç satırı oluşturmayacağım ve e-posta göndermeyeceğim.
 
 Sınav süresini ortak başlangıçtan itibaren 40 dakika olarak belirledim. Sekme değişiminde süreyi durdurmayacağım. Son beş dakika uyarısı için öğrenci başına bir kez, onaya kadar en fazla 10 saniye duraklama öngördüm. Bu kararları henüz canlı dağıtımda doğrulamadım.
+
+## LOG-121 — 2026-12-21
+
+AutoSaveService.gs içindeki autoSaveServiceTest işlevini çalıştırdım. Tümü boş, tümü A, tümü E, dönüşümlü beş seçenek ve boşluklar içeren karma yanıt dizilerini metne çevirip yeniden diziye dönüştürdüm. Beş örneğin tamamında ilk diziyi kayıpsız elde ettim. Yürütme günlüğünde 23.24.25’te işlemin tamamlandığını gördüm.
+
+Test tablosunda daha önce açtığım deneme oturumunun teslim ve yanıt hücrelerinin boş olduğunu kontrol ettim. Bu aşamada hücreye yazmayı, değişiklik yokken yazmayı atlamayı veya 15 saniyelik tarayıcı döngüsünü henüz doğrulamadım.
