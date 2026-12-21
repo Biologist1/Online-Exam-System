@@ -1106,3 +1106,7 @@ Ses testi düğmesini kullanmadan deneme sınavına girdim. Sekme değişikliği
 ## LOG-126 — 2026-12-21
 
 Sınava girişte ses motorunu etkinleştirmeyi denedim. Sekme geçişinde sireni yine duymadım. TestOlaylari sekmesinde 23.42.39’da ayrılma ve odak kaybını, 23.42.57’de dönüşü gördüm. SES_MOTORU_KONTROL kaydını bulamadığım için ses motorunun durumunu doğrulayamadım. Tarayıcının sesi engellediği sonucuna varmadım.
+
+## LOG-127 — 2026-12-21
+
+Güvenlik modülünde kaldırılan test düğmesinden kalan geçersiz satırı ve ayrılma işlevinde eksik olan siren çağrısını belirledim. Yerel V1.1 kopyasında satırı kaldırdım, siren çağrısını ekledim ve ses durumunu aynı işlemde kayda gönderdim. Tarayıcı olaylarını ve ses motorunu taklit ederek tek ayrılışta üç tonun bir kez planlandığını, sayacın bir arttığını, dönüşte pencerenin açıldığını ve sınav dışında alarm tetiklenmediğini sınadım. Gerçek cihazda sesin duyulduğunu henüz doğrulamadım.
