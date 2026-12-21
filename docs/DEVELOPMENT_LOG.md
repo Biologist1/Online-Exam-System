@@ -1118,3 +1118,9 @@ Düzelttiğim güvenlik modülünü deneme ekranında sınadım. Sekme değişti
 ## LOG-129 — 2026-12-21
 
 Apps Script yürütme günlüğünde 14/14 başarılı test gördüm. Çıktının herkes için 10 saniyelik duraklama kullanan ilk test kümesine ait olduğunu belirledim. Oturuma özel duraklama hesaplayan V2 dosyasını hazırladım. Yerel Node.js ortamında yönetici doğrulamasını taklit ederek 18/18 kontrolü geçtim. Duraklamasız, üç saniyede onaylanan ve onaysız örneklerde bitişi sırasıyla 2400, 2403 ve 2410. saniyelerde doğruladım. V2 için Apps Script testi, ekran bağlantısı ve otomatik teslim henüz doğrulanmadı.
+
+## LOG-130 — 2026-12-21
+
+TimerService V2 için timerServiceTest işlevini Apps Script ortamında çalıştırdım. 23.55.59’daki yürütme çıktısında 18 kontrolün tamamının geçtiğini gördüm. Aynı anda bir oturumun 04:59, diğerinin 04:56 göstermesini, tekrar onayın süreyi uzatmamasını ve ikinci duraklamanın engellenmesini doğruladım. Simülasyonda duraklamasız, üç saniye duraklayan ve onay vermeyen oturumlar sırasıyla 2400, 2403 ve 2410. saniyelerde tamamlandı.
+
+Bu test süre hesabını kapsadı. Öğrenci ekranındaki geri sayımı, uyarının zamanlamasını ve süre dolunca sunucuda teslimi henüz doğrulamadım.
