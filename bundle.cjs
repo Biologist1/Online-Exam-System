@@ -8,4 +8,8 @@ for(const n of names)code+=" case '"+n+"':return HtmlService.createHtmlOutput("+
 code+=" default:throw Error('HTML_NAME');\n }\n}\n";
 new (require('vm').Script)(code);
 if(code.includes('JVBERi0')||code.includes('data:image/jpeg;base64,/9j/'))throw Error('PRIVATE_ASSET');
-fs.writeFileSync('PortalDEV.txt',code);
+// Preserve the module placeholder until both student scripts have been inserted.
+const assembled=code.replaceAll('return HtmlService.createHtmlOutput("','return rawPortalHtml_("')+
+  '\nfunction rawPortalHtml_(s){ return {getContent:()=>s,setTitle:t=>HtmlService.createHtmlOutput(s).setTitle(t)} }\n';
+new (require('vm').Script)(assembled);
+fs.writeFileSync('PortalDEV.txt',assembled);
