@@ -2,6 +2,14 @@
 
 Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test durumunu ve sonraki adımları kaydeder. Yerel ve uzak çalışma ortamlarında yapılan işlemler ayrı belirtilir. Proje raporunda kullanılan araçlar ve katkılar ders kılavuzuna uygun olarak açıklanacaktır.
 
+## LOG-162 — 2026-12-31
+
+31 Aralık 2026 tarihinde Google Apps Script ekranındaki saatle 11.07.07’de testPortalDev çalıştırmasını tamamladım. DEV_HTML length=17789 queue=true presence=true ve DEV_READ_OK tables=10 teacher=false student=false modules=OK çıktılarını okudum. On tablonun okunabildiğini ve iki öğrenci modülünün HTML içinde bulunduğunu doğruladım. Etkin hesap için öğretmen eşleşmesi ve aktif öğrenci kaydı bulunmadı. Gerçek kullanıcı girişi, tarayıcıda PDF yükleme, sınıf yükü ve teslim akışı bu okuma testinin kapsamı dışında kaldı. Okuldaki dağıtımı değiştirmedim.
+
+## LOG-161 — 2026-12-31
+
+LOG-159 sonrasında Apps Script yürütme günlüğünü yeniden kontrol ettim. İlk çalıştırmanın 11.06.01’de MODULES hatasıyla sonuçlandığını gördüm. Öğrenci sayfasının HTML içeriğini önceden işlemek yerine kayıt kuyruğunu ve bağlantı bildirimini önce ham içerikte birleştirdim. Ardından HTML çıktısını oluşturdum. Düzeltmeyi hem DEV projesine hem de GitHub paketleme aracına aktardım.
+
 ## LOG-160 — 2026-12-31
 
 45 sentetik öğrenciyle yerel ve sıralı bir deneme yaptım. Her öğrenci için altı cevabı kaydettim, aynı girişe döndüm ve teslim isteğini iki kez gönderdim. 45 sonuç satırı oluştu. Her birinde altı doğru, 14 boş ve 30 puan gördüm. Öğretmen paneli verisinde 45 teslimi doğruladım. Yeni 10 kontrolle dört test dosyasında toplam 81 yerel kontrol geçti. Google servislerini taklit ettiğim için bu sonuçlardan gerçek eşzamanlı kapasite çıkarımı yapmadım.
