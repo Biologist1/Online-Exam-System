@@ -1,0 +1,164 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitapçık • Sınav</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17383a;background:#f5f5ef;font:16px/1.5 system-ui,sans-serif}
+header,.bar,.actions,.options{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{background:#143637;color:white;padding:14px 5%;position:sticky;top:0;z-index:1}
+header b{font:italic bold 26px Georgia}header span{font-size:13px;color:#fee1a4}time{font:bold 22px monospace;font-variant-numeric:tabular-nums}
+main{width:min(94%,1300px);margin:24px auto 60px}h1,h2{font:normal 32px Georgia;margin:10px 0}h2{font-size:25px}
+button,input{font:inherit;border-radius:5px;color:inherit;background:white;border:1px solid #b6c8c2;cursor:pointer;padding:10px 16px}
+button:hover{border-color:#115d51}button:focus-visible{outline:3px solid #d08a34}button:disabled{opacity:.5;cursor:default}
+.primary,.options button[aria-pressed=true]{background:#116355;color:white;border-color:#116355}
+article,aside,dialog{background:white;padding:24px;border:1px solid #daddd6;border-radius:8px}
+#intro,#receipt{max-width:640px;margin:8vh auto;padding:36px}#intro input{width:100%;margin:12px 0}#intro button{margin-top:14px}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:18px;align-items:start}
+#map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0}
+#map button{padding:7px 0;position:relative}#map .filled{background:#d6eee6;border-color:#9ec5b9}
+#map .flag:after{content:"";position:absolute;right:2px;top:2px;width:7px;height:7px;border-radius:50%;background:#b35b13}
+#map [aria-current=true]{outline:2px solid #12584c}#end{width:100%}
+#pic{display:block;width:100%;cursor:zoom-in;margin:20px auto}#prompt{white-space:pre-wrap;font-size:18px}
+.options{justify-content:flex-start;margin:24px 0}.options button{min-width:60px;font-weight:600}.text button{width:100%;text-align:left}
+.actions{border-top:1px solid #e2e5df;padding-top:18px}small,#save{font-size:14px;color:#426461}
+#notice,.warning,#save.warning{color:#9d411c;font-weight:600}#notice:empty{display:none}#timer.warning{color:#ffd198}
+dialog{width:min(490px,96%);color:inherit}dialog::backdrop{background:#112b30ba}#zoom{width:98vw;max-width:1700px}#large{display:block;min-width:1050px;width:100%}#close{position:sticky;top:0;left:0}
+progress{width:100%;accent-color:#116355;height:10px}#mark[aria-pressed=true]{background:#ffebc8}#save{margin:8px 0 20px}
+[hidden]{display:none!important}@media(max-width:850px){#layout{grid-template-columns:1fr}article,aside,#intro{padding:15px}#map{grid-template-columns:repeat(10,1fr)}h1{font-size:25px}header span{font-size:11px}button{padding:9px 11px}.options button{min-width:46px}}
+@media(max-width:480px){#map{grid-template-columns:repeat(5,1fr)}header b{font-size:20px}time{font-size:19px}}
+</style></head><body>
+<header><b>Kitapçık</b><span id="mode"></span><time id="timer">—</time></header>
+<main><p id="notice" role="alert"></p>
+<article id="intro"><small id="label">ÖĞRENCİ GİRİŞİ</small><h1 id="heading">Sınava katıl</h1>
+<p id="info">Sınava kayıtlı Google hesabınla oturum aç. Öğretmeninin verdiği sınav kodunu gir.</p>
+<input id="run" placeholder="Sınav kodu" aria-label="Sınav kodu">
+<p>Sayfayı yenilediğinde süre işlemeye devam eder. Sınav sırasında sekmeden ayrılma. Uyarı sesi çalabilir.</p>
+<button id="begin" class="primary">Başla veya devam et</button></article>
+<section id="exam" hidden><h1 id="title"></h1><p id="save" role="status"></p>
+<div id="layout"><article>
+<div class="bar"><h2 id="number"></h2><button id="mark">Sonra bak</button></div>
+<p id="prompt"></p><img id="pic" alt="Soru ve seçenekler" hidden tabindex="0" role="button">
+<small id="hint">Büyütmek için görsele dokun.</small>
+<div id="options" class="options"></div>
+<div class="actions"><button id="prev">← Önceki</button><button id="clear">Boş bırak</button><button id="next" class="primary">Sonraki →</button></div>
+</article>
+<aside><strong id="count"></strong><progress id="bar"></progress><div id="map"></div>
+<small>Yeşil kutu yanıtladığın, turuncu nokta tekrar bakacağın soruyu gösterir.</small>
+<p id="flags"></p><button id="end" class="primary">Teslimi gözden geçir</button></aside>
+</div></section>
+<article id="receipt" hidden><small id="received"></small><h1 id="result"></h1><p id="details"></p><button id="reset" hidden>Yeni prova başlat</button></article>
+<dialog id="zoom"><button id="close">Kapat</button><img id="large" alt="Büyütülmüş soru"></dialog>
+<dialog id="confirmBox"><h2>Sınavı teslim et</h2><p id="summary"></p><p>Teslimden sonra yanıtlarını değiştiremezsin.</p>
+<div class="bar"><button id="cancel">Geri dön</button><button class="primary" id="confirm">Teslim et</button></div></dialog>
+</main>
+<!--MODULES-->
+<script>
+const sample=/*SAMPLE*/null;
+const el=id=>document.getElementById(id),local=Boolean(sample),store='kitapcik.ultrafen.56.v1'
+let info,queue,state,index=0,flags=new Set(),clock,until,audio,receiptTime,warning=false
+function api(method,...args){
+ return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[method](...args))
+}
+function demoOpen(){
+ let s=JSON.parse(sessionStorage.getItem(store))
+ if(!s){s={attemptId:store,status:'IN_PROGRESS',answers:sample.map(()=>''),revision:0,deadline:Date.now()+2400000}
+ sessionStorage.setItem(store,JSON.stringify(s))}
+ return {title:'8. sınıf Fen Bilimleri · ULTRAFEN 56',items:sample.map((image,i)=>({image,prompt:'Soru '+(i+1),options:[...'ABCD'].map(id=>({id,text:id}))})),initial:{...s,serverTime:Date.now()}}
+}
+function demoSend(cmd){
+ const s=JSON.parse(sessionStorage.getItem(store))
+ if(s.status==='SUBMITTED')return s
+ if(Date.now()<s.deadline){s.answers=cmd.answers.slice();s.revision++}
+ if(cmd.action==='submit'||Date.now()>=s.deadline){s.status='SUBMITTED';s.submittedAt=new Date().toISOString()}
+ sessionStorage.setItem(store,JSON.stringify(s));return s
+}
+async function send(cmd){
+ const r=local?demoSend(cmd):await api('studentCommand',info.initial.attemptId,cmd)
+ if(r.submittedAt)receiptTime=r.submittedAt
+ return r
+}
+function notify(s){
+ state=s
+ if(s.done){
+ clearInterval(clock);el('exam').hidden=true;el('intro').hidden=true
+ for(const id of ['confirmBox','zoom'])if(el(id).open)el(id).close()
+ el('notice').textContent='';el('receipt').hidden=false;el('timer').textContent='—'
+ el('received').textContent=local?'BU CİHAZDA PROVA':'TESLİM ONAYI'
+ el('result').textContent=local?'Prova tamamlandı':'Sınavın teslim edildi'
+ const t=receiptTime||s.submittedAt
+ el('details').textContent=(t?new Date(t).toLocaleString('tr-TR')+' · ':'')+(local?'Cevapların bu sekmede kaldı. Öğretmene gönderilmedi.':'Sunucu teslimini onayladı. Bu sekmeyi kapatabilirsin.')
+ el('reset').hidden=!local;return
+ }
+ const messages={READY:'Sınav açık',LOCAL:'Yanıt bu sekmede • Kayıt bekliyor',SAVED:local?'Bu sekmede kaydedildi':'Sunucu kaydı onayladı',SUBMIT_PENDING:'Teslim onayı bekleniyor. Sekmeyi kapatma.',RETRY_PENDING:'Kayıt onayı alınamadı. Yeniden denenecek. Sekmeyi kapatma.',REVIEW_REQUIRED:'Kayıt uyuşmazlığı var. Sekmeyi açık tut ve öğretmenine bildir.'}
+ el('save').textContent=messages[s.code]+(s.durable===false?' • Tarayıcı yedeği kullanılamıyor.':'')
+ el('save').className=s.blocked||s.code==='RETRY_PENDING'||!s.durable?'warning':''
+ draw()
+}
+function locked(){return state.done||state.blocked||state.finalizing||performance.now()>=until}
+function jump(i){index=i;draw();window.scrollTo(0,0)}
+function draw(){
+ const q=info.items[index],n=info.items.length,num=state.answers.filter(Boolean).length,disabled=locked()
+ el('count').textContent=num+' / '+n+' yanıtlandı';el('bar').max=n;el('bar').value=num
+ el('number').textContent='Soru '+(index+1)+' / '+n
+ el('flags').textContent=flags.size+' işaretli · '+(n-num)+' boş'
+ el('map').replaceChildren();el('options').replaceChildren()
+ info.items.forEach((_,i)=>{
+ const b=document.createElement('button');b.textContent=i+1;b.className=(state.answers[i]?'filled ':'')+(flags.has(i)?'flag':'')
+ b.setAttribute('aria-current',String(index===i));b.onclick=()=>jump(i);el('map').append(b)
+ })
+ el('pic').hidden=el('hint').hidden=!q.image
+ if(q.image&&el('pic').src!==q.image)el('pic').src=q.image
+ el('prompt').hidden=Boolean(q.image);el('prompt').textContent=q.prompt
+ el('options').className=q.image?'options':'options text'
+ for(const o of q.options){
+ const b=document.createElement('button');b.textContent=q.image?o.id:o.id+') '+o.text
+ b.setAttribute('aria-pressed',String(state.answers[index]===o.id));b.disabled=disabled
+ b.onclick=()=>{if(!locked())queue.edit(index,o.id)};el('options').append(b)
+ }
+ el('prev').disabled=!index;el('next').disabled=index===n-1
+ el('mark').setAttribute('aria-pressed',String(flags.has(index)))
+ el('mark').textContent=flags.has(index)?'İşareti kaldır':'Sonra bak'
+ el('clear').disabled=disabled||!state.answers[index];el('end').disabled=el('confirm').disabled=disabled
+}
+function tick(){
+ const left=Math.max(0,Math.ceil((until-performance.now())/1000))
+ el('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')
+ if(left<=300&&!warning){warning=true;el('timer').className='warning';el('notice').textContent='Son 5 dakika. Boş bıraktığın soruları kontrol et.'}
+ if(!left){clearInterval(clock);el('notice').textContent='Süre doldu. Teslim onayı bekleniyor.';if(!state.finalizing)queue.submit()}
+}
+el('begin').onclick=async()=>{
+ const run=el('run').value.trim();if(!local&&!run){el('notice').textContent='Sınav kodunu gir.';return}
+ el('begin').disabled=true;el('notice').textContent=''
+ try{if(window.AudioContext){audio=audio||new AudioContext();audio.resume().catch(()=>{})}}catch(e){}
+ try{
+ info=local?demoOpen():await api('openStudentExam',run)
+ const init=info.initial
+ until=performance.now()+Math.max(0,init.deadline-init.serverTime)
+ el('title').textContent=info.title;el('intro').hidden=true;el('exam').hidden=false
+ queue=local?mountAttemptQueue(init,send,notify):mountMonitoredAttempt(init,send,notify,()=>{el('notice').textContent='Takip bildirimi iletilemedi.'})
+ if(!state.done){clock=setInterval(tick,500);tick()}
+ }catch(e){el('intro').hidden=false;el('exam').hidden=true;el('notice').textContent=local?'Prova açılamadı. Dosyayı tarayıcıda açıp oturum depolamasına izin ver.':'Sınav açılamadı. Kodunu, Google hesabını ve sınavın açık olduğunu kontrol et.';el('begin').disabled=false}
+}
+el('prev').onclick=()=>jump(index-1);el('next').onclick=()=>jump(index+1)
+el('mark').onclick=()=>{if(flags.has(index))flags.delete(index);else flags.add(index);draw()}
+el('clear').onclick=()=>{if(!locked())queue.edit(index,'')}
+el('pic').onclick=()=>{el('large').src=info.items[index].image;el('zoom').showModal()}
+el('pic').onkeydown=e=>{if(e.key==='Enter')el('pic').click()}
+el('close').onclick=()=>el('zoom').close()
+el('end').onclick=()=>{const n=state.answers.filter(Boolean).length
+ el('summary').textContent=n+' yanıtın, '+(state.answers.length-n)+' boş ve '+flags.size+' işaretli sorun var.'
+ el('confirmBox').showModal()}
+el('cancel').onclick=()=>el('confirmBox').close()
+el('confirm').onclick=()=>{el('confirmBox').close();if(!locked())queue.submit()}
+el('reset').onclick=()=>{sessionStorage.removeItem(store);sessionStorage.removeItem('exam.draft.'+store);location.reload()}
+document.addEventListener('visibilitychange',()=>{
+ if(!queue||state.done||state.blocked)return
+ if(!document.hidden){tick();return}
+ el('notice').textContent='Sekmeden ayrıldın. Sınav süresi devam ediyor.'
+ if(audio?.state==='running'){
+ const tone=audio.createOscillator(),gain=audio.createGain()
+ tone.frequency.value=550;gain.gain.value=.045;tone.connect(gain);gain.connect(audio.destination)
+ tone.start();tone.stop(audio.currentTime+.45);queue.alarmStarted?.()
+ }
+})
+el('mode').textContent=local?'PROVA · ÇEVRİMDIŞI':'ÖĞRENCİ'
+if(local){el('heading').textContent='ULTRAFEN Deneme 56';el('label').textContent='8. SINIF • FEN BİLİMLERİ';el('info').textContent='20 görselli soru · 40 dakika. Bu prova yalnızca bu sekmede çalışır. Yanıtların öğretmene gönderilmez.';el('run').hidden=true}
+</script></body></html>
