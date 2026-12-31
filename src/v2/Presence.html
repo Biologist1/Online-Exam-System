@@ -1,0 +1,33 @@
+<script>
+// Start only after authenticated resume. Call alarmStarted when audio actually starts.
+function mountExamPresence(attemptId, onFailure, host=window) {
+  let stopped=false, waiting=false;
+  function send(type) {
+    if(stopped||(type==='PING'&&waiting))return;
+    if(type==='PING')waiting=true;
+    function finish(){if(type==='PING')waiting=false;}
+    host.google.script.run.withSuccessHandler(finish)
+      .withFailureHandler(()=>{finish();if(!stopped)onFailure(type)})
+      .reportExamPresence(attemptId,type);
+  }
+  const changed=()=>send(host.document.hidden?'TAB_HIDDEN':'PING');
+  host.document.addEventListener('visibilitychange',changed);
+  send('PING');
+  const timer=host.setInterval(()=>send('PING'),45000);
+  return {alarmStarted:()=>send('ALARM_STARTED'),destroy(){
+    stopped=true;host.clearInterval(timer);host.document.removeEventListener('visibilitychange',changed);
+  }};
+}
+// Load alongside AttemptQueue.html. The transport is the authenticated save endpoint.
+function mountMonitoredAttempt(initial,transport,notify,onPresenceFailure,host=window){
+  let presence,closed=false;
+  const queue=mountAttemptQueue(initial,transport,state=>{
+    if(state.done||state.blocked){closed=true;presence?.destroy();}
+    notify(state);
+  },host);
+  if(!closed)presence=mountExamPresence(initial.attemptId,onPresenceFailure,host);
+  return {...queue,alarmStarted:()=>presence?.alarmStarted(),destroy(){
+    presence?.destroy();queue.destroy();
+  }};
+}
+</script>
