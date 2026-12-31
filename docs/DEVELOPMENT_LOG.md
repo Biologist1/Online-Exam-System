@@ -1182,3 +1182,21 @@ Kişisel giriş kodu üretme işlevini 00.55.39–00.55.41 arasında çalıştı
 ## LOG-143 — 2026-12-22
 
 00.58.30–00.58.36 arasında provaOtomatikTest işlevini çalıştırdım. Yürütme günlüğünde PROVA BAŞARILI | 6 doğru, 14 boş, 30 puan | Tek otomatik teslim sonucunu gördüm. Bu sonuçla sentetik sunucu testini doğruladım. Gerçek tarayıcıyı, zaman tetikleyicisini, güncel dağıtımı ve eşzamanlı öğrenci yükünü henüz doğrulamadım. Özel sınav sorularını, cevap anahtarlarını ve kişisel verileri açık depoya eklemedim. Genel V2 koduna entegrasyonu bu kayıt kapsamında yapmadım.
+
+## LOG-144 — 2026-12-31
+
+22 ve 24 Aralık’taki okul uygulamasında karşılaştığım sorunları yeniden değerlendirdim. Bazı öğrenciler sınava girerken veya yanıtlarını teslim ederken öğretmen onayı istendiğini bildirdi. Bazı öğrenciler de sunucudan kayıt onayı alamadı. O sırada hangi yanıtların kalıcı olarak kaydedildiğini kesinleştiremedim. Sekme değişikliği ve tekrarlayan alarm kayıtlarında öğrencileri adlarıyla takip etmekte zorlandım.
+
+Önceliği öğrencinin kaldığı yerden devam edebilmesine ve teslim sonucunu görebilmesine verdim. Bağlantı kesildiğinde kayıtlı yanıtların ve kalan sürenin korunmasını, aynı teslim isteği tekrarlandığında tek sonuç oluşmasını sınayacağım. Okulda kullandığım sürüm ile develop dalındaki kodun birebir aynı olduğunu henüz doğrulamadım.
+
+## LOG-145 — 2026-12-31
+
+Öğretmenin elindeki testi yeniden yazmadan sınava dönüştürebilmesi için ChatGPT desteğiyle yerel bir PDF aktarım prototipi hazırladım. PDF.js ile metni çıkardım ve soruları V2’deki validateV2QuestionInput_ işlevinin beklediği biçime dönüştürdüm. Öğretmenin metni düzenleyebileceği, cevap anahtarını ayrı girebileceği ve öğrenciye görünecek soru metinlerini kontrol edebileceği bir ekran tasarladım. İndirilen JSON dosyası cevap anahtarını içerdiği için bu dosyayı yalnızca öğretmen kullanımına ayırdım.
+
+İlk sürümün kapsamını tek sütunlu, seçilebilir metin içeren testlerle sınırladım. Taranmış sayfalar için OCR ve soru görsellerinin aktarımını henüz eklemedim. Prototipi canlı sisteme bağlamadım.
+
+## LOG-146 — 2026-12-31
+
+İki sayfalık, 20 soruluk sentetik bir PDF ile yerel test yaptım. Node.js ortamında tarayıcı öğelerini taklit ederek 20 sorunun ayrıştırıldığını, son sorunun ilk seçeneğinin beklediğim değerle eşleştiğini ve toplam puanın 100 olduğunu doğruladım. Eksik, fazla, boş veya geçersiz cevap anahtarını ve yedi hatalı soru örneğini denedim. Bu örneklerde taslak indirme adımının kapalı kaldığını gördüm.
+
+Test ortamında Chromium başlatılamadığı için gerçek tarayıcıda dosya indirmeyi ve mobil görünümü doğrulayamadım. Bu sonuçları okul uygulamasından ayrı tuttum. Bir sonraki adımda kayıt ve teslim akışını bağlantı kesintisi altında sınayacağım.
