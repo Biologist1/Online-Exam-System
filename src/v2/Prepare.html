@@ -1,0 +1,225 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sınav hazırlığı • Kitapçık</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#162e36;font:16px/1.5 Arial}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{background:#13313a;color:white;padding:16px 5%}header b{font:italic bold 26px Georgia}header span,small{font:12px monospace;letter-spacing:1px}main{max-width:1200px;margin:34px auto;padding:0 4%}h1{font:38px Georgia;margin:6px 0}h2{font:23px Georgia}button,.file{font:bold 14px Arial;padding:13px 17px;border:1px solid #bdc8c4;background:white;color:inherit;cursor:pointer;border-radius:4px}.file,#save{background:#006659;color:white;border-color:#006659}button:disabled{opacity:.45;cursor:default}section{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}article{background:white;padding:22px;border-top:3px solid #153741;min-width:0}textarea,input{font:16px/1.6 Arial;color:#20393e;background:#fafaf7;width:100%;padding:10px;border:1px solid #ccd3cd;margin:6px 0 14px}textarea{height:350px;resize:vertical}#questions{max-height:465px;overflow:auto}p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}hr{border:0;border-top:1px solid #deded8;margin:18px 0}#status{color:#993d16;font-weight:bold}input[type=checkbox]{width:auto}footer{padding:12px 0}#points{width:80px}button:hover{border-color:#006659}@media(max-width:760px){section{grid-template-columns:1fr}h1{font-size:30px}}
+
+[hidden]{display:none!important}#questions img{width:100%;cursor:zoom-in;display:block;margin:14px 0}section.visual{grid-template-columns:265px 1fr}section.visual #questions{max-height:none}#nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:15px 0}#nav button{padding:8px 0}button.active{background:#155956;color:white}dialog{width:97vw;max-width:1600px;border:0}dialog img{width:100%;min-width:900px}dialog::backdrop{background:#102d39bb}select{padding:7px;margin-bottom:14px}.opts{display:flex;gap:8px;margin:20px 0}#questions{overflow-wrap:anywhere}@media(max-width:760px){section.visual{grid-template-columns:1fr}#nav{grid-template-columns:repeat(10,1fr)}}
+</style>
+<header><b>Kitapçık</b><span>ÖĞRETMEN &nbsp; / &nbsp; SINAV HAZIRLIĞI</span></header>
+<main><div class=bar><h1>PDF’den sınav oluştur</h1><div> <label class=file for=pdf tabindex=0>PDF seç</label><input type=file accept=".pdf" id=pdf hidden></div></div>
+<p id=namebox>Tek sütunlu, metin katmanlı PDF seç. Sınavı açtığında sorular sunucuya kaydedilir.</p>
+<dialog id=zoom><button id=close>Görüntüyü kapat</button><img id=large alt="Büyütülmüş soru"></dialog>
+<p id=switcher hidden><button id=mode></button></p><section id=layout><article><div id=tools hidden><small>SORULAR</small><div id=nav></div><label>Seçenekler <select id=letters><option>AB</option><option>ABC</option><option selected>ABCD</option><option>ABCDE</option></select></label><p>Görsele dokunarak büyüt. Deneme seçimleri puanlamaya katılmaz.</p><hr></div><div id=editor><small>01 &nbsp; KAYNAK</small><h2>Metni düzenle</h2>
+<label for=raw>Her soruyu yeni satırda 1., 2. şeklinde başlat.</label>
+<textarea spellcheck=false id=raw placeholder="1. Soru metni&#10;A) İlk seçenek&#10;B) İkinci seçenek"></textarea></div>
+<label>Cevap anahtarı <input id=key placeholder="Örn. B A C D E" autocomplete=off></label>
+<label>Soru başına puan &nbsp;<input type=number id=points min=1 max=100 value=5></label></article>
+<article><small>02 &nbsp; ÖĞRENCİ ÖNİZLEMESİ</small><h2 id=count>Soru listesi</h2><div id=questions></div></article></section>
+<p id=status role=status></p>
+<footer><label><input id=check type=checkbox> Soru sayısını, metinleri, seçenekleri ve anahtarı aslıyla karşılaştırdım.</label><button id=save disabled>V2 taslağını indir</button></footer>
+<p>Taslak cevap anahtarını içerir. Yalnızca öğretmende kalmalı. İndirme sınavı yayımlamaz.</p><article><h2>Sınavı aç</h2><label>Sınav adı<input id="examTitle" maxlength="150"></label><label>Süre (dakika)<input type="number" id="duration" value="40" min="1" max="240"></label>
+<label>Kayıtlı öğrencilerin e-posta adresleri<textarea id="emails" style="height:110px" placeholder="Her satıra bir adres"></textarea></label>
+<p>Süre her öğrencinin ilk girişinde başlar. Yalnızca listede yer alan kayıtlı öğrenciler girebilir. E-posta gönderilmez.</p>
+<button id="publish">Sınavı şimdi aç</button><p id="feedback" role="status"></p></article></main>
+<script type=module>
+Map.prototype.getOrInsertComputed??=function(k,fn){if(!this.has(k))this.set(k,fn(k));return this.get(k)}
+Uint8Array.prototype.toHex??=function(){return Array.from(this,x=>x.toString(16).padStart(2,'0')).join('')}
+const $=id=>document.getElementById(id)
+const [raw,key,pts,check,save,status,questions,pdf]=['raw','key','points','check','save','status','questions','pdf'].map($)
+/** Pure multiple-choice input validation; no database or identity access. */
+function validateV2QuestionInput_(input) {
+  const fields = ['prompt','options','correct_option_id','points'];
+  if (!input || typeof input !== 'object' || Array.isArray(input) ||
+      Object.keys(input).length !== fields.length ||
+      !fields.every(f => Object.prototype.hasOwnProperty.call(input,f))) {
+    throw new Error('INVALID_QUESTION_INPUT');
+  }
+  function text(value, limit, code) {
+    if (typeof value !== 'string' || !value.trim() || value.trim().length > limit) {
+      throw new Error(code);
+    }
+    if (/[\x00-\x09\x0B\x0C\x0E-\x1F\x7F]/.test(value)) {
+      throw new Error('UNSAFE_QUESTION_TEXT');
+    }
+    return value.trim();
+  }
+  const prompt = text(input.prompt,4000,'INVALID_QUESTION_PROMPT');
+  if (!Array.isArray(input.options) || input.options.length < 2 || input.options.length > 5) {
+    throw new Error('INVALID_QUESTION_OPTIONS');
+  }
+  const ids = new Set(), labels = new Set();
+  const options = Array.from(input.options, option => {
+    if (!option || typeof option !== 'object' || Array.isArray(option) ||
+        Object.keys(option).length !== 2 ||
+        !Object.prototype.hasOwnProperty.call(option,'id') ||
+        !Object.prototype.hasOwnProperty.call(option,'text')) {
+      throw new Error('INVALID_QUESTION_OPTIONS');
+    }
+    if (typeof option.id !== 'string' || !/^[A-E]$/.test(option.id)) {
+      throw new Error('INVALID_OPTION_ID');
+    }
+    if (ids.has(option.id)) throw new Error('DUPLICATE_OPTION_ID');
+    const label = text(option.text,1000,'INVALID_OPTION_TEXT');
+    if (labels.has(label)) throw new Error('DUPLICATE_OPTION_TEXT');
+    ids.add(option.id);
+    labels.add(label);
+    return {id:option.id,text:label};
+  });
+  if (!ids.has(input.correct_option_id)) throw new Error('INVALID_CORRECT_OPTION');
+
+  // Validate points using the MVP contract.
+  if (!Number.isInteger(input.points) || input.points < 1 || input.points > 100) { throw new Error('INVALID_QUESTION_POINTS'); }
+
+  return {prompt, options, correct_option_id:input.correct_option_id, points:input.points};
+}
+
+
+
+let draft=[],busy=false
+let slides=[],pos=0,visual=false,choices={}
+const letters=$('letters')
+function setMode(v){
+ visual=v
+ $('layout').className=v?'visual':''
+ $('tools').hidden=!v;$('editor').hidden=v
+ $('switcher').hidden=!slides.length
+ $('mode').textContent=v?'Metin düzenleyiciye geç':'Görselli sorulara dön'
+ save.textContent=v?'Görselli taslağı indir':'V2 taslağını indir'
+}
+$('mode').onclick=()=>{setMode(!visual);render()}
+$('close').onclick=()=>$('zoom').close()
+letters.onchange=()=>{choices={};render()}
+function btn(label,fn,on){let b=document.createElement('button');b.textContent=label;b.onclick=fn;b.className=on?'active':'';return b}
+function show(){
+ const q=slides[pos],answers=key.value.toUpperCase().replace(/[\s,]+/g,''),ids=[...letters.value]
+ const nav=$('nav');nav.replaceChildren()
+ slides.forEach((s,i)=>nav.append(btn(i+1,()=>{pos=i;show()},pos===i)))
+ $('count').textContent='Soru '+(pos+1)+' / '+slides.length+'  ·  Sayfa '+q.page
+ questions.replaceChildren()
+ let im=document.createElement('img');im.src=q.image;im.alt='Soru '+(pos+1);im.onclick=()=>{$('large').src=q.image;$('zoom').showModal()};questions.append(im)
+ let row=document.createElement('div');row.className='opts'
+ ids.forEach(id=>row.append(btn(id,()=>{choices[pos]=id;show()},choices[pos]===id)))
+ questions.append(row)
+ let bar=document.createElement('div');bar.className='bar'
+ if(pos)bar.append(btn('← Önceki',()=>{pos--;show()}))
+ if(pos<slides.length-1)bar.append(btn('Sonraki →',()=>{pos++;show()}))
+ questions.append(bar)
+ const points=Number(pts.value)
+ if(!Number.isInteger(points)||points<1||points>100){status.textContent='Puan 1–100 arasında tam sayı olmalı.';return}
+ if(answers.length!==slides.length||[...answers].some(a=>!ids.includes(a))){status.textContent=slides.length+' soru · '+slides.length*points+' puan. İndirmek için '+slides.length+' geçerli yanıt gir.';return}
+ draft=slides.map((s,i)=>({...s,prompt:'Soru '+(i+1),options:ids.map(id=>({id,text:id})),correct_option_id:answers[i],points}))
+ status.textContent='Görselli JSON • '+slides.length*points+' puan. Her kesiti kontrol et. Görseller eski V2 metin şemasından ayrı saklanır.'
+ check.disabled=false
+}
+async function capture(pages,preset){
+ const limits=[[66,182,329,471,653,806],[32,179,284,431,600,785],[32,149,253,360,580,811],[32,152,271,458,548,803]]
+ for(let [k,{page,marks,view}] of pages.entries()){
+ if(!marks.length)continue
+ status.textContent='Görseller hazırlanıyor… '+(k+1)+' / '+pages.length
+ const scale=Math.min(2.55,1700/view.width,3200/view.height),vp=page.getViewport({scale})
+ const c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height)
+ await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise
+ for(let [j,m] of marks.entries()){
+ const y=preset?limits[k][j]:m.y,end=preset?limits[k][j+1]:(marks[j+1]?.y??view.height)
+ if(end<=y)throw Error('Soru sınırı')
+ const out=document.createElement('canvas');out.width=c.width;out.height=Math.ceil((end-y)*scale)
+ const ctx=out.getContext('2d');ctx.drawImage(c,0,-Math.round(y*scale))
+ if(preset&&m.n===20){ctx.fillStyle='white';ctx.fillRect(317*scale,(685-y)*scale,c.width,c.height)}
+ slides.push({page:k+1,image:out.toDataURL('image/jpeg',0.93)})
+ out.width=0
+ }
+ c.width=0;page.cleanup()
+ }
+}
+
+function render(){
+ check.checked=false;save.disabled=true;check.disabled=true;draft=[];questions.replaceChildren()
+ $('count').textContent='Soru listesi'
+ check.disabled=true;if(busy)return
+ if(visual){show();return}
+ const chunks=raw.value.trim().split(/^\s*(?:Soru\s*)?(\d+)[.)-]\s*/gmi)
+ const answers=key.value.toUpperCase().replace(/[\s,]+/g,'')
+ if(chunks.length<3||chunks[0].trim()){status.textContent='İlk soru 1. ile başlamalı. Başlığı ve yönergeleri ayır.';return}
+ try{
+ for(let i=1;i<chunks.length;i+=2){
+ let n=(i+1)/2,body=chunks[i+1].trim()
+ let [prompt,...parts]=body.split(/(?:^|\s+)([A-F])[.)]\s*/g)
+ if(+chunks[i]!==n||!prompt.trim()||parts.length<4||parts.length>10||/cevap\s*anahtar|cevaplar|doğru\s*cevap/iu.test(body))throw Error(n+'. sorunun numarasını, metnini ve seçeneklerini kontrol et. Anahtarı ayrı alana taşı.')
+ let options=[]
+ for(let k=0;k<parts.length;k+=2){
+ if(parts[k]!=='ABCDE'[k/2])throw Error(n+'. soruda seçenek sırası hatalı.')
+ options.push({id:parts[k],text:parts[k+1].trim()})
+ }
+ let q
+ try{q=validateV2QuestionInput_({prompt,options,points:Number(pts.value),correct_option_id:answers[n-1]||'A'})}
+ catch{throw Error(n+'. soruda seçenekleri, anahtarı ve tam sayı puanı kontrol et.')}
+ draft.push(q)
+ let title=document.createElement('strong');title.textContent=n+'. '+q.prompt;questions.append(title)
+ for(let o of options){let p=document.createElement('p');p.textContent=o.id+') '+o.text;questions.append(p)}
+ questions.append(document.createElement('hr'))
+ }
+ $('count').textContent=draft.length+' soru  /  '+draft.length*Number(pts.value)+' puan'
+ if(answers.length!==draft.length)throw Error('Anahtarda '+answers.length+' yanıt var. '+draft.length+' yanıt gerekli.')
+ status.textContent='Biçim kontrolü tamamlandı. Eksik görsel ve satırları karşılaştır.';check.disabled=false
+ }catch(e){status.textContent=e.message}
+}
+for(let e of [raw,key,pts])e.oninput=render
+check.onchange=()=>save.disabled=check.disabled||!check.checked
+save.onclick=()=>{if(save.disabled)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(visual?{format:'kitapcik-images-1',questions:draft}:draft,null,2)],{type:'application/json'}));a.download=visual?'Ogretmen_Gorselli.json':'Ogretmen_V2.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+document.querySelector('.file').onkeydown=e=>{if(e.key==='Enter')pdf.click()}
+let lib
+
+pdf.onchange=()=>openPdf(pdf.files[0])
+async function openPdf(f,example=false){
+ if(!f||busy)return
+ slides=[];pos=0;choices={};setMode(false);$('letters').value='ABCD'
+ busy=true;raw.value=key.value='';pts.value=5;render();pdf.disabled=raw.disabled=true;status.textContent='PDF okunuyor…';$('namebox').textContent=f.name
+ let doc
+ try{
+ if(f.size>20*1024*1024)throw Error()
+ lib??=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/build/pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/build/pdf.worker.min.mjs'
+ doc=await lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise
+ let lines=[],images=false,next=1;const pages=[]
+ for(let i=1;i<=doc.numPages;i++){
+ const page=await doc.getPage(i),items=(await page.getTextContent()).items
+ let y,line=''
+ const view=page.getViewport({scale:1}),marks=[]
+ for(let t of items){
+ let match=t.str.trim().match(/^(\d+)[.)]/)
+ if(match&&Number(match[1])===next){
+ const [,baseline]=view.convertToViewportPoint(t.transform[4],t.transform[5])
+ marks.push({n:next++,y:Math.max(0,baseline-t.height-4)})
+ }}
+ pages.push({page,marks,view})
+ for(let t of items){if(!t.str?.trim())continue
+ if(y!=null&&Math.abs(t.transform[5]-y)>4){lines.push(line);line=''}
+ line+=(line?' ':'')+t.str.trim();y=t.transform[5]}
+ lines.push(line)
+ images||=(await page.getOperatorList()).fnArray.some(v=>[lib.OPS.paintImageXObject,lib.OPS.paintInlineImageXObject,lib.OPS.constructPath].includes(v))
+ }
+ raw.value=lines.join('\n').replace(/^([A-E]|\d+) +([.)])/gm,'$1$2').trim()
+ if(!raw.value)throw Error()
+ if(pages.some(p=>p.marks.length)){
+ const preset=example||(pages.length===4&&next===21&&pages.every(p=>p.marks.length===5&&Math.abs(p.view.width-595.2)<1)&&raw.value.includes('K ve L maddeleri')&&raw.value.includes('Periyodik cetvelin'))
+ if(preset||images){
+ await capture(pages,preset)
+ pts.value=100%slides.length===0?100/slides.length:1
+ $('namebox').textContent+=' · '+slides.length+' soru · '+(preset?'ULTRAFEN 56':'Otomatik kesim • Başlık, anahtar ve sayfa geçişlerini kontrol et.')
+ setMode(true)
+ }}
+ if(!slides.length&&images)$('namebox').textContent+=' • Görsel sınırları bulunamadı. Yalnız metin görünümü.'
+ busy=false;render()
+ }catch(e){slides=[];setMode(false);console.log(e.message);status.textContent='Metin alınamadı. Şifresiz, metin içeren 20 MB altı PDF seç veya metni yapıştır.'}
+ finally{busy=false;pdf.disabled=raw.disabled=false;pdf.value='';await doc?.destroy()}
+}
+let requestId=crypto.randomUUID()
+$('publish').onclick=()=>{
+ const msg=$('feedback'),button=$('publish')
+ if(busy||save.disabled||!check.checked||!draft.length){msg.textContent='Önce anahtarı gir ve soru kontrolünü onayla.';return}
+ const title=$('examTitle').value.trim(),minutes=Number($('duration').value),emails=$('emails').value.trim().split(/[\s,;]+/).filter(Boolean)
+ if(!title||!Number.isInteger(minutes)||minutes<1||minutes>240||!emails.length){msg.textContent='Adı, süreyi ve sınıf listesini kontrol et.';return}
+ button.disabled=true;msg.textContent='Sınav hazırlanıyor…'
+ google.script.run.withSuccessHandler(code=>{msg.textContent='Sınav açıldı. Öğrenci girişi ve öğretmen takibi için oturum kodu '+code})
+ .withFailureHandler(e=>{button.disabled=false;msg.textContent=String(e.message).includes('ROSTER')?'Listede kayıtlı olmayan veya yinelenen adres var.':'Kayıt doğrulanamadı. Aynı sınavı tekrar deneyebilirsin.'})
+ .createDevRun({title,minutes,emails,requestId,book:visual?{format:'kitapcik-images-1',questions:draft}:draft})
+}
+</script></html>
