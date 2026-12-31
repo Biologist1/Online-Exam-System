@@ -2,6 +2,18 @@
 
 Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test durumunu ve sonraki adımları kaydeder. Yerel ve uzak çalışma ortamlarında yapılan işlemler ayrı belirtilir. Proje raporunda kullanılan araçlar ve katkılar ders kılavuzuna uygun olarak açıklanacaktır.
 
+## LOG-157 — 2026-12-31
+
+node tests/student.cjs komutuyla 24 kontrol çalıştırdım. Tekrar giriş, süre sınırı, yanlış kitapçık, cevap anahtarının ayrılması ve teslimden sonra soruların gizlenmesi gibi durumları sınadım. Diğer iki test dosyasını da yeniden çalıştırdım. Toplam 71 yerel kontrol geçti. Tarayıcı öğelerini ve Google servislerini taklit ettim. Gerçek tarayıcı, Apps Script dağıtımı ve eşzamanlı sınıf yükü doğrulamalarını yapmadım. Öğretmenin PDF taslağını yayımlanmış sürüme bağlama adımını henüz otomatikleştirmedim.
+
+## LOG-156 — 2026-12-31
+
+Geliştirme dalında StudentExam.html ile kayıt kuyruğunu ve bağlantı bildirimlerini birleştirdim. StudentGateway.js içinde etkin Google hesabı ile sınav kaydını eşleştirdim. Aynı öğrenci tekrar geldiğinde mevcut girişini kullanacak şekilde tasarladım. Sunucu tarafında özel görsel taslağı yayımlanmış sorularla karşılaştırıp öğrenciye yalnızca soru metnini, seçenekleri ve varsa görseli ilettim. Eski kişisel giriş kodlarını bu yeni akışa henüz bağlamadım.
+
+## LOG-155 — 2026-12-31
+
+ChatGPT desteğiyle öğrenci ekranını hazırladım. ULTRAFEN 56 denemesinin 20 soru kesitini yalnızca özel prova dosyasında kullandım. Kırk dakikalık sayacı, son beş dakika uyarısını, görsel büyütmeyi, yanıtı silmeyi, soruyu işaretlemeyi ve teslimden önce boş soru sayısını görmeyi ekledim. Çevrimdışı provada yanıtları aynı sekmede tuttum. Bu dosyadan öğretmene yanıt göndermedim.
+
 ## LOG-154 — 2026-12-31
 
 ChatGPT desteğiyle geliştirdiğim paneli sekiz kurgusal öğrenciyle örnekledim. node tests/monitor.cjs ile 24 kontrol, node tests/attempt-sync.cjs ile 23 kontrol çalıştırdım. 47 yerel kontrolün tamamının geçtiğini gördüm. Sheets, etkin hesap, ekran öğeleri ve zamanlayıcılar için test taklitleri kullandım. Özel okul sürümüne dağıtım yapmadım. Gerçek tarayıcı davranışını, etkin hesap erişimini, alarm bağlantısını ve eşzamanlı sınıf yükünü henüz doğrulamadım.
