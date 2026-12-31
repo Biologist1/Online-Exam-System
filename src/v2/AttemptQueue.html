@@ -1,0 +1,103 @@
+<script>
+// Send must bind the authenticated server session to this attempt.
+// Instantiate once per tab, after a successful resume. Call flush every
+// 15 seconds and on reconnect, and destroy on logout.
+function createAttemptQueue(initial, send, notify, storage) {
+  const id=initial.attemptId, key='exam.draft.'+id;
+  let state, pending=null, busy=false, blocked=false, done=false, durable=true;
+  function report(code) {
+    notify({code,durable,busy,blocked,done,finalizing:state.finalizing,
+      answers:state.answers.slice(),revision:state.revision});
+  }
+  function persist() {
+    try {
+      if(done) storage.removeItem(key);
+      else storage.setItem(key,JSON.stringify({...state,pending}));
+      durable=true;
+    } catch(e) { durable=false; }
+  }
+  function equal(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  if(initial.status!=='IN_PROGRESS') throw Error('ATTEMPT_CLOSED');
+  state={answers:initial.answers.slice(),revision:initial.revision,dirty:false,finalizing:false};
+  try {
+    const local=JSON.parse(storage.getItem(key));
+    if(local && (local.dirty||local.pending||local.finalizing)) {
+      if(!Array.isArray(local.answers)||local.answers.length!==initial.answers.length)
+        throw Error('INVALID_CACHE');
+      if(local.revision===initial.revision) {
+        state=local;pending=local.pending;delete state.pending;
+      } else if(local.pending && initial.revision===local.revision+1 &&
+                equal(local.pending.answers,initial.answers)) {
+        state={...local,revision:initial.revision,dirty:!equal(local.answers,initial.answers)};
+        delete state.pending;
+      } else blocked=true;
+    }
+  } catch(e) {durable=false;}
+  function edit(index,value) {
+    if(done||blocked||state.finalizing||!Number.isInteger(index)||index<0||
+       index>=state.answers.length||!['','A','B','C','D','E'].includes(value))return false;
+    state.answers[index]=value;state.dirty=true;persist();report('LOCAL');return true;
+  }
+  async function flush(submit=false) {
+    if(done||blocked||(!submit&&!pending&&!state.dirty&&!state.finalizing))return;
+    if(submit){state.finalizing=true;persist();report('SUBMIT_PENDING');}
+    if(busy)return;
+    busy=true;
+    let code='SAVED';
+    try {
+      while(!done && (pending||state.dirty||state.finalizing)){
+        if(!pending)pending={action:state.finalizing?'submit':'save',
+          answers:state.answers.slice(),revision:state.revision};
+        persist();
+        const r=await send(pending);
+        if(r.attemptId!==id)throw Error('SYNC_DENIED');
+        if(r.status==='SUBMITTED'){done=true;pending=null;code='SUBMITTED';persist();break;}
+        if(pending.action==='submit'||r.status!=='IN_PROGRESS'||!equal(r.answers,pending.answers)||
+            ![pending.revision,pending.revision+1].includes(r.revision))throw Error('SYNC_CONFLICT');
+        state.revision=r.revision;state.dirty=!equal(state.answers,pending.answers);
+        pending=null;persist();
+      }
+    } catch(error) {
+      blocked=/SYNC_(?!BUSY)/.test(String(error));
+      code=blocked?'REVIEW_REQUIRED':'RETRY_PENDING';
+    } finally {busy=false;report(code);}
+  }
+  report(blocked?'REVIEW_REQUIRED':state.dirty||pending||state.finalizing?'RETRY_PENDING':'READY');
+  return {edit,flush,submit:()=>flush(true)};
+}
+
+// transport(command) returns the authenticated server receipt for this attempt.
+// Disconnect listeners when the student leaves this view.
+function mountAttemptQueue(initial, transport, notify, host=window) {
+  const key='exam.draft.'+initial.attemptId;
+  let storage, stopped=false, timer, expiry, q;
+  try {storage=host.sessionStorage;} catch(e) {storage=null;}
+  function clear(){
+    try {storage.removeItem(key);} catch(e) { /* Browser storage unavailable */ }
+  }
+  if(initial.status==='SUBMITTED'){
+    clear();notify({code:'SUBMITTED',done:true,submittedAt:initial.submittedAt});
+    return {destroy:()=>{}};
+  }
+  const retry=()=>{if(!stopped)return q.flush()};
+  function destroy(){
+    stopped=true;
+    host.clearInterval(timer);host.clearTimeout(expiry);
+    host.removeEventListener('online',retry);
+  }
+  let first;
+  q=createAttemptQueue(initial,transport,event=>{
+    if(stopped)return;
+    first=first||event;
+    if(event.done||event.blocked)destroy();
+    notify(event);
+  },storage);
+  if(!stopped){
+    host.addEventListener('online',retry);
+    timer=host.setInterval(retry,15000);
+    expiry=host.setTimeout(()=>{if(!stopped)q.submit()},Math.max(0,initial.deadline-initial.serverTime));
+    if(first.code==='RETRY_PENDING')retry();
+  }
+  return {edit:(i,v)=>!stopped&&q.edit(i,v),submit:()=>!stopped&&q.submit(),destroy};
+}
+</script>
