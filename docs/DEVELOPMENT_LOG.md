@@ -2,6 +2,18 @@
 
 Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test durumunu ve sonraki adımları kaydeder. Yerel ve uzak çalışma ortamlarında yapılan işlemler ayrı belirtilir. Proje raporunda kullanılan araçlar ve katkılar ders kılavuzuna uygun olarak açıklanacaktır.
 
+## LOG-151 — 2026-12-31
+
+Geliştirme dalında node tests/attempt-sync.cjs komutuyla 23 yerel kontrol çalıştırdım ve tamamının geçtiğini gördüm. Teslim yanıtını kaybettirip isteği yinelediğimde tek sonuç elde ettim. Otomatik kayıt sürerken teslimi başlattığımda son değişikliği de sonuçta gördüm. Süre dolumu denemesinde sunucuda kalan altı doğru ve 14 boş yanıttan 30 puan elde ettim. Sheets, tarayıcı belleği, zamanlayıcı ve kilit davranışlarını taklit ettim. Bu denemeleri gerçek sınıf yükünde veya canlı dağıtımda yapmadım. Bir sonraki adımda öğretmen panelinde kayıt zamanını, cevap sayısını ve kesinleşen teslimleri göstereceğim.
+
+## LOG-150 — 2026-12-31
+
+AttemptQueue.html içinde değişen yanıtları aynı sekmenin oturum belleğinde tuttum. 15 saniyede bir yalnızca bekleyen değişiklikleri gönderdim. Bağlantı geri geldiğinde bekleyen isteği yeniden denedim. Teslim onayı ulaşana kadar teslimi beklemede tuttum. Süre dolduktan sonra yapılan ilk eşitlemede sunucunun daha önce kaydettiği cevapları puanlamayı seçtim. Sekmenin kapatılması durumunda henüz iletilmeyen yanıtların kurtarılmasını garanti edemiyorum. Hiçbir istemci dönmezse teslimi tamamlayacak bağımsız sunucu tetikleyicisini henüz bağlamadım.
+
+## LOG-149 — 2026-12-31
+
+Okul uygulamasında karşılaştığım onay sorununu V2 geliştirme ortamında ele aldım. AttemptSync.js içinde öğrencinin kendi açık sınavına öğretmen onayı beklemeden dönebilmesi için sunucunun doğruladığı öğrenci kimliğini ve sınav kaydını kontrol ettim. Eski bir yanıtın daha yeni kaydı ezmesini sürüm kontrolüyle engelledim. Son cevapları, sonucu ve teslim durumunu tek bir Sheets toplu yazma isteğinde birleştirdim. Aynı teslim tekrar geldiğinde mevcut kaydı döndürdüm. Bu modülü özel okul kopyasına bağlamadım.
+
 ## LOG-148 — 2026-12-31
 
 ULTRAFEN 56 denemesini hem gömülü örnek olarak hem de dosya seçme akışı üzerinden Node.js ortamında sınadım. Her iki denemede dört sayfadan 20 soru elde ettim. Oluşturduğum kesitleri görsel olarak inceledim. Geçici bir anahtarla 20 × 5 = 100 puanı ve A–D dışındaki yanıtların reddedildiğini kontrol ettim. Gerçek cevap anahtarını doğrulamadım. Tarayıcı etkileşimlerini ve canlı sınava aktarımı henüz sınamadım.
