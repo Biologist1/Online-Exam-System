@@ -2,6 +2,18 @@
 
 Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test durumunu ve sonraki adımları kaydeder. Yerel ve uzak çalışma ortamlarında yapılan işlemler ayrı belirtilir. Proje raporunda kullanılan araçlar ve katkılar ders kılavuzuna uygun olarak açıklanacaktır.
 
+## LOG-154 — 2026-12-31
+
+ChatGPT desteğiyle geliştirdiğim paneli sekiz kurgusal öğrenciyle örnekledim. node tests/monitor.cjs ile 24 kontrol, node tests/attempt-sync.cjs ile 23 kontrol çalıştırdım. 47 yerel kontrolün tamamının geçtiğini gördüm. Sheets, etkin hesap, ekran öğeleri ve zamanlayıcılar için test taklitleri kullandım. Özel okul sürümüne dağıtım yapmadım. Gerçek tarayıcı davranışını, etkin hesap erişimini, alarm bağlantısını ve eşzamanlı sınıf yükünü henüz doğrulamadım.
+
+## LOG-153 — 2026-12-31
+
+Bağlantı sinyalini son cevap değişikliğinden ayırdım. Öğrenci tarafına 45 saniyelik bağlantı bildirimi, öğretmen paneline 15 saniyelik yenileme ekledim. İki dakikayı aşan sinyalleri gecikmiş olarak gösterdim. Önbellekte bildirim bulamadığımda bağlantı durumunu bilinmiyor olarak bıraktım. Sekmeden ayrılma ve alarm başlangıcı sayılarını ayrı izledim. Sekme olayını tek başına kopya kanıtı olarak yorumlamadım.
+
+## LOG-152 — 2026-12-31
+
+Okulda öğrenci isimlerini ve teslim durumlarını takip etmekte zorlandığım için öğretmen panelini hazırladım. Sınavı açan öğretmenin kimliğini etkin Google hesabı ve sınav sahipliği üzerinden kontrol ettim. Öğrencinin adını, sunucuda kayıtlı yanıt sayısını, son değişikliği ve teslim saatini aynı satıra yerleştirdim. Süresi dolup sonucu bulunmayan girişleri kontrol listesine ayırdım. Öğretmen yanıtına cevap anahtarını ve öğrenci e-postalarını eklemedim.
+
 ## LOG-151 — 2026-12-31
 
 Geliştirme dalında node tests/attempt-sync.cjs komutuyla 23 yerel kontrol çalıştırdım ve tamamının geçtiğini gördüm. Teslim yanıtını kaybettirip isteği yinelediğimde tek sonuç elde ettim. Otomatik kayıt sürerken teslimi başlattığımda son değişikliği de sonuçta gördüm. Süre dolumu denemesinde sunucuda kalan altı doğru ve 14 boş yanıttan 30 puan elde ettim. Sheets, tarayıcı belleği, zamanlayıcı ve kilit davranışlarını taklit ettim. Bu denemeleri gerçek sınıf yükünde veya canlı dağıtımda yapmadım. Bir sonraki adımda öğretmen panelinde kayıt zamanını, cevap sayısını ve kesinleşen teslimleri göstereceğim.
