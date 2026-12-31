@@ -2,6 +2,18 @@
 
 Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test durumunu ve sonraki adımları kaydeder. Yerel ve uzak çalışma ortamlarında yapılan işlemler ayrı belirtilir. Proje raporunda kullanılan araçlar ve katkılar ders kılavuzuna uygun olarak açıklanacaktır.
 
+## LOG-160 — 2026-12-31
+
+45 sentetik öğrenciyle yerel ve sıralı bir deneme yaptım. Her öğrenci için altı cevabı kaydettim, aynı girişe döndüm ve teslim isteğini iki kez gönderdim. 45 sonuç satırı oluştu. Her birinde altı doğru, 14 boş ve 30 puan gördüm. Öğretmen paneli verisinde 45 teslimi doğruladım. Yeni 10 kontrolle dört test dosyasında toplam 81 yerel kontrol geçti. Google servislerini taklit ettiğim için bu sonuçlardan gerçek eşzamanlı kapasite çıkarımı yapmadım.
+
+## LOG-159 — 2026-12-31
+
+ChatGPT desteğiyle PortalDEV.gs dosyasını ayrı Online Exam System V2 - DEV projesine ekledim. Drive’a kaydedildi bildirimini gördüm. testPortalDev işlevini çalıştırmak istediğimde Google yetkilendirme ekranı açıldı. Bu nedenle gerçek bağlantı testi sonucunu alamadım. Okul uygulamasını ve mevcut dağıtımı değiştirmedim.
+
+## LOG-158 — 2026-12-31
+
+Öğretmen hazırlığı, sınav takibi ve öğrenci girişini doGet üzerinden tek uygulamada birleştirdim. Öğretmenin seçtiği kayıtlı öğrenci listesini ve soru biçimini kontrol ettim. Aynı isteğin yeniden gönderilmesinde ikinci bir oturum oluşturmamak için istek kimliğini kullandım. Öğretmenin PDF içeriğini GitHub’a eklemedim.
+
 ## LOG-157 — 2026-12-31
 
 node tests/student.cjs komutuyla 24 kontrol çalıştırdım. Tekrar giriş, süre sınırı, yanlış kitapçık, cevap anahtarının ayrılması ve teslimden sonra soruların gizlenmesi gibi durumları sınadım. Diğer iki test dosyasını da yeniden çalıştırdım. Toplam 71 yerel kontrol geçti. Tarayıcı öğelerini ve Google servislerini taklit ettim. Gerçek tarayıcı, Apps Script dağıtımı ve eşzamanlı sınıf yükü doğrulamalarını yapmadım. Öğretmenin PDF taslağını yayımlanmış sürüme bağlama adımını henüz otomatikleştirmedim.
