@@ -2,6 +2,10 @@
 
 Bu günlük gerçek işlem tarihlerini, teknik kararları, kanıtları, test durumunu ve sonraki adımları kaydeder. Yerel ve uzak çalışma ortamlarında yapılan işlemler ayrı belirtilir. Proje raporunda kullanılan araçlar ve katkılar ders kılavuzuna uygun olarak açıklanacaktır.
 
+## LOG-163 — 2026-12-31
+
+İki hesapla gerçek sınav provasını sonraya bıraktım. Bu adımı tamamlanmış testler arasında saymadım. Literatür taramasını Web of Science Core Collection, Scopus, YÖK Ulusal Tez Merkezi ve TR Dizin üzerinden kendim yürütmeye karar verdim. Her aramada tarihi, sorguyu, filtreleri ve bulunan kayıt sayısını ayrı tutacağım. Ön araştırmada karşıma çıkan yayınları dört veri tabanının sonuçlarına eklemedim. Henüz bu taramaların sonuç sayılarını kaydetmedim.
+
 ## LOG-162 — 2026-12-31
 
 31 Aralık 2026 tarihinde Google Apps Script ekranındaki saatle 11.07.07’de testPortalDev çalıştırmasını tamamladım. DEV_HTML length=17789 queue=true presence=true ve DEV_READ_OK tables=10 teacher=false student=false modules=OK çıktılarını okudum. On tablonun okunabildiğini ve iki öğrenci modülünün HTML içinde bulunduğunu doğruladım. Etkin hesap için öğretmen eşleşmesi ve aktif öğrenci kaydı bulunmadı. Gerçek kullanıcı girişi, tarayıcıda PDF yükleme, sınıf yükü ve teslim akışı bu okuma testinin kapsamı dışında kaldı. Okuldaki dağıtımı değiştirmedim.
