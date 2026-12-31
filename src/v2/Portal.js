@@ -73,6 +73,7 @@ function checkPortalDev_(){
   const teachers=d.Users.filter(u=>u.active===true&&u.role==='TEACHER'&&u.email.toLowerCase()===email&&email);
   const student=d.Users.some(u=>u.active===true&&u.role==='STUDENT');
   const page=studentPage_().getContent();
+  console.log('DEV_HTML length='+page.length+' queue='+page.includes('mountAttemptQueue')+' presence='+page.includes('mountMonitoredAttempt'));
   if(!page.includes('function mountMonitoredAttempt')||!page.includes('function mountAttemptQueue'))throw Error('MODULES');
   console.log('DEV_READ_OK tables='+Object.keys(d).length+' teacher='+Boolean(teachers.length===1)+' student='+student+' modules=OK');
 }
